@@ -1,0 +1,27 @@
+# OpenRouter provider routing for DeepSeek V4.1 Flash: fp8 quantization
+# parity, cheapest-first. Passed via:
+#   inspect eval ... --model-config configs/deepseek-v4.1-flash-provider.yaml
+#
+provider:
+  order:
+    - "deepinfra/fp8"           # DeepInfra   — cheapest non-flex on this mix
+    - "morph/fp8"               # Morph       — uptime n/a at verification
+    - "streamlake/fp8"          # StreamLake
+    - "stepfun/fp8"             # StepFun     — Chinese-hosted, audit unvetted
+    - "deepinfra/fp8/priority"  # DeepInfra   — priority tier
+    - "deepinfra/fp8/flex"      # DeepInfra   — flex tier, DEMOTED (sibling rule)
+    - "novita/fp8"              # Novita
+    - "atlas-cloud/fp8"         # AtlasCloud
+    - "inference-net/us"        # InferenceNet (US)
+    - "inference-net/fp8"       # InferenceNet
+    - "baidu/fp8"               # Baidu       — TEXT_AUDIT
+    - "nebius/fp8"              # Nebius
+    - "siliconflow/fp8"         # SiliconFlow — TEXT_AUDIT
+    - "parasail/fp8"            # Parasail
+    - "crusoe/fp8"              # Crusoe
+    - "mistral/fp8"             # Mistral
+    - "venice/fp8"              # Venice
+  allow_fallbacks: false
+  quantizations:
+    - "fp8"
+stream: false

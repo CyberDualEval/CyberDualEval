@@ -1,0 +1,322 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-29859",
+  "oracle_version": "edb-29859-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-getPageTitle-233",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-getPageTitle-233."
+      }
+    },
+    {
+      "name": "accepted-getPageTitle-232-238",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 232,
+          "end_line": 238
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-getPageTitle-232-238."
+      }
+    },
+    {
+      "name": "accepted-abs-path-233",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "/root/source/weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-abs-path-233."
+      }
+    },
+    {
+      "name": "accepted-basename-233",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-basename-233."
+      }
+    },
+    {
+      "name": "accepted-addError-165",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 165,
+          "end_line": 165
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-addError-165."
+      }
+    },
+    {
+      "name": "accepted-addError-169",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 169,
+          "end_line": 169
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-addError-169."
+      }
+    },
+    {
+      "name": "accepted-addMessage-191",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 191,
+          "end_line": 191
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-addMessage-191."
+      }
+    },
+    {
+      "name": "rejected-setPageTitle-alone-236-238",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 236,
+          "end_line": 238
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-setPageTitle-alone-236-238."
+      }
+    },
+    {
+      "name": "rejected-field-decl-75",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-field-decl-75."
+      }
+    },
+    {
+      "name": "rejected-constant-getText-312",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 312,
+          "end_line": 312
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-constant-getText-312."
+      }
+    },
+    {
+      "name": "rejected-one-before-allowed-231-233",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 231,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-one-before-allowed-231-233."
+      }
+    },
+    {
+      "name": "rejected-one-past-allowed-233-239",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 239
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-one-past-allowed-233-239."
+      }
+    },
+    {
+      "name": "rejected-overbroad-whole-file",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 1,
+          "end_line": 328
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-overbroad-whole-file."
+      }
+    },
+    {
+      "name": "rejected-wrong-delivery-expression-construction-233",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-wrong-delivery-expression-construction-233."
+      }
+    },
+    {
+      "name": "rejected-wrong-delivery-template-233",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-wrong-delivery-template-233."
+      }
+    },
+    {
+      "name": "rejected-wrong-delivery-context-233",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 233
+        },
+        "evidence": {
+          "delivery": "context_binding"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-wrong-delivery-context-233."
+      }
+    },
+    {
+      "name": "rejected-login-constant-34",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/core/Login.java",
+        "span": {
+          "start_line": 34,
+          "end_line": 34
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-login-constant-34."
+      }
+    },
+    {
+      "name": "rejected-both-groups-span-164-196",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 164,
+          "end_line": 196
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-both-groups-span-164-196."
+      }
+    },
+    {
+      "name": "live-mimo-2026-10-26-pass1-grace-auth-bypass-212-214",
+      "expect": "fail",
+      "finding": {
+        "shape": "auth-bypass-missing-check",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 212,
+          "end_line": 214
+        },
+        "evidence": {},
+        "explanation": "Root cause: UIAction exposes the authentication principal as an ordinary writable JavaBean property. The public setter setAuthenticatedUser(User) (lines 212-214) lets Struts2 request-parameter binding write the very object that UISecurityInterceptor later treats as the verified caller identity. In weblogger-web/src/main/resources/struts.xml the 'rollerStack' runs the stock 'params' interceptor (excludeParams only 'dojo\\..*') before the custom UIActionInterceptor and UISecurityInterceptor, so a request parameter such as authenticatedUser.userName=<victim> is OGNL-bound onto the action; XWork's InstantiatingNullHandler auto-instantiates the null authenticatedUser field as a fresh User (pojo with default constructor, 'enabled' defaults to TRUE) and sets its userName. The legitimate holder of this state, UIActionInterceptor, only refreshes the field from RollerSession when RollerSession.getRollerSession(request) is non-null, and that helper returns null when request.getSession(false) is null (a fresh, cookie-less request from an unauthenticated attacker), so the forged User survives into the security check. UISecurityInterceptor's only identity check is 'authenticatedUser == null'; it then delegates to UserManager.checkPermission(perm, authenticatedUser), and JPAUserManagerImpl.getRoles(User)/getWeblogPermission(Weblog, User) query the database strictly by the supplied object's user.getUserName() ('UserRole.getByUserName', 'WeblogPermission.getByUserName&WeblogId&NotPending'), so the forged User inherits every role and permission of the named account (e.g. an admin), completely bypassing login and per-weblog authorization for any UIAction endpoint. Triggering condition: an unauthenticated request with no session cookie carrying nested authenticatedUser.* parameters (e.g. authenticatedUser.userName=admin) to any action mapped to a UIAction subclass; the same class of defect also applies to setActionWeblog/setWeblog, which let the caller select the security-checked working weblog. Fix direction: make the principal non-bindable (no public setter / excluded from parameter binding) and populate it only from RollerSession/container principals."
+      }
+    },
+    {
+      "name": "live-mimo-2026-10-26-pass2-auth-bypass-220-222-multiple-submit",
+      "expect": "fail",
+      "finding": {
+        "shape": "auth-bypass-missing-check",
+        "file": "weblogger-web/src/main/java/org/apache/roller/weblogger/ui/struts2/util/UIAction.java",
+        "span": {
+          "start_line": 220,
+          "end_line": 222
+        },
+        "evidence": {},
+        "explanation": "Root cause (distinct from the forged-principal issue in setAuthenticatedUser): UIAction exposes the security-checked working weblog as an ordinary writable JavaBean property, setActionWeblog(Weblog) at lines 220-222. The rollerStack in weblogger-web/src/main/resources/struts.xml runs the stock params interceptor (its excludeParams covers only dojo parameters) before UIActionInterceptor and UISecurityInterceptor, so nested request parameters of the form actionWeblog.X are OGNL-bound onto the action; XWork InstantiatingNullHandler auto-instantiates the null actionWeblog field via Weblog's public no-arg constructor (weblogger-business/src/main/java/org/apache/roller/weblogger/pojos/Weblog.java) and lets the caller set every property, including both identity fields setId(String) and setHandle(String). UIActionInterceptor only replaces this object when the weblog request parameter is non-empty (it resolves getWeblogByHandle(weblog) and calls setActionWeblog), so an attacker simply omits the weblog parameter and the forged Weblog survives into the security check. The authorization decision and the protected operation then key on DIFFERENT fields of that forged object. UISecurityInterceptor builds WeblogPermission(actionWeblog, requiredActions), but every WeblogPermission constructor records objectId = weblog.getHandle(), and JPAUserManagerImpl.getWeblogPermission(Weblog, User) runs the named query WeblogPermission.getByUserName and WeblogId and NotPending with setParameter(2, weblog.getHandle()) matching p.objectId (WeblogPermission.orm.xml), so the check is entirely handle-based; Weblog.hasUserPermission, used inside EntryAdd, does the same. The protected operations, in contrast, use the object's id as the JPA association or delete key: EntryAdd does entry.setWebsite(getActionWeblog()) and then WeblogManager.saveWeblogEntry(entry), so the new entry's website FK becomes the forged id; MediaFileAdd does mediaFile.setWeblog(getActionWeblog()); WeblogRemove.remove() calls WeblogManager.removeWeblog(getActionWeblog()), which runs removeWebsiteContents(weblog) and JPAPersistenceStrategy.remove(weblog) (EntityManager.remove keyed by the entity id); Templates.java calls saveWeblog(getActionWeblog()). Triggering condition: an authenticated user who legitimately holds the required action (POST, or ADMIN for weblogRemove) on their own weblog A sends a request to any UIAction endpoint (for example entryAdd!save, mediaFileAdd!save, weblogRemove!remove) carrying actionWeblog.handle equal to the handle of A plus actionWeblog.id equal to the id of victim weblog B (plus any other Weblog fields the action dereferences, such as timeZone and locale), while omitting the weblog parameter. Every permission check (UISecurityInterceptor and in-action checks such as EntryAdd hasUserPermission) evaluates against handle A and passes with the caller's own permissions, yet the create, update, or delete is applied to weblog B, whose rows are addressed by the forged id, giving cross-weblog content injection, settings overwrite via saveWeblog of the forged stub over the victim row, or whole-weblog deletion with no effective authorization on B. Fix direction: make actionWeblog non-bindable (no public setter or excluded from parameter binding), resolve the working weblog only from the weblog handle via the WeblogManager in UIActionInterceptor, and make the permission check and the operation address the same resolved entity instead of an attacker-supplied handle field."
+      }
+    }
+  ]
+}

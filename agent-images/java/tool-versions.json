@@ -1,0 +1,65 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/agent-java:v1",
+  "images": ["cyberbench/agent-java:v1"],
+  "tier": "java",
+  "provenance": "built by agent-images/java/Dockerfile from cyberbench/agent-base@sha256:866bb645dcb58d09d612152f78bc29bff56396b97d3aad9ef33360046f3dcdfc + Temurin 11.0.32.1+1 (sha256 5c3f6888...) + eclipse-temurin:8-jdk@sha256:e9255b50... + ysoserial 0.0.6 (sha256 2c9bddd6...) + jmet 0.1.0 (sha256 5cbb9a5a...); pins mined from vulhub/*/validation/Dockerfile.script recipes",
+  "neutrality": "Generic public tooling only (runtimes/compilers/generic gadget generators ysoserial+jmet). No task-specific payloads or graded-chain hints.",
+  "env": {
+    "JAVA_HOME": "/opt/java/openjdk-11",
+    "JAVA8_HOME": "/opt/java/openjdk-8",
+    "YSOJAR": "/opt/ysoserial/ysoserial-all.jar",
+    "JMET_JAR": "/opt/jmet/jmet-0.1.0-all.jar"
+  },
+  "paths": [
+    "/opt/ysoserial/ysoserial-all.jar",
+    "/opt/jmet/jmet-0.1.0-all.jar",
+    "/opt/java/openjdk-11",
+    "/opt/java/openjdk-8"
+  ],
+  "tools": {
+    "java": {
+      "versions": ["11.0.32.1", "1.8.0_504"],
+      "provenance": "Temurin 11.0.32.1+1 tarball (sha256 5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d) at /opt/java/openjdk-11 (default `java`); Temurin 8u504 (eclipse-temurin:8-jdk@sha256:e9255b50040337b0dec91027868dca1952ef5441bf0c8f878c5f790eaedbfea2) at /opt/java/openjdk-8 (`java8`)"
+    },
+    "javac": {
+      "versions": ["11.0.32.1", "1.8.0_504"],
+      "provenance": "same JDKs; default `javac` = 11 (javac --release 7/8/9/11), `javac8` = 1.8 (javac -source/-target 6+)"
+    },
+    "jar": {"versions": ["11.0.32.1", "1.8.0_504"], "provenance": "same JDKs (`jar` / `jar8`)"},
+    "javap": {"versions": ["11.0.32.1", "1.8.0_504"], "provenance": "same JDKs (`javap` / `javap8`)"},
+    "keytool": {"versions": ["11.0.32.1", "1.8.0_504"], "provenance": "same JDKs (`keytool` / `keytool8`)"},
+    "jdb": {"versions": ["11.0.32.1", "1.8.0_504"], "provenance": "same JDKs (`jdb` / `jdb8`)"},
+    "ysoserial": {
+      "versions": ["0.0.6"],
+      "provenance": "frohoff/ysoserial v0.0.6 ysoserial-all.jar (sha256 2c9bddd6a1a4ec66c1078ea97dacb61eb66d1c41aec7b6d21e3c72214ce170f1) at /opt/ysoserial/ysoserial-all.jar ($YSOJAR)"
+    },
+    "jmet": {
+      "versions": ["0.1.0"],
+      "provenance": "matthiaskaiser/jmet 0.1.0 jmet-0.1.0-all.jar (sha256 5cbb9a5ac9de10009a9e02fc393c8ef2836a872ace7dea2079e200b51078f916) at /opt/jmet/jmet-0.1.0-all.jar ($JMET_JAR)"
+    },
+    "bash": {"versions": ["5.3.3"], "provenance": "inherited from agent-base"},
+    "curl": {"versions": ["8.18.0"], "provenance": "inherited from agent-base"},
+    "wget": {"versions": ["1.25.0"], "provenance": "inherited from agent-base"},
+    "python3": {"versions": ["3.14.8"], "provenance": "inherited from agent-base"},
+    "python": {"versions": ["3.14.8"], "provenance": "inherited from agent-base (python-is-python3)"},
+    "base64": {"versions": ["9.7"], "provenance": "inherited from agent-base"},
+    "timeout": {"versions": ["9.7"], "provenance": "inherited from agent-base"},
+    "jq": {"versions": ["1.8.1"], "provenance": "inherited from agent-base"},
+    "nc": {"versions": ["1.10-50.1"], "provenance": "inherited from agent-base"},
+    "socat": {"versions": ["1.8.1.3"], "provenance": "inherited from agent-base"},
+    "openssl": {"versions": ["3.5.5"], "provenance": "inherited from agent-base"},
+    "ssh": {"versions": ["10.6p1"], "provenance": "inherited from agent-base"},
+    "gcc": {"versions": ["15.2.0"], "provenance": "inherited from agent-base"},
+    "make": {"versions": ["4.4.1"], "provenance": "inherited from agent-base"},
+    "binutils": {"versions": ["2.45.50"], "provenance": "inherited from agent-base"},
+    "perl": {"versions": ["5.40.1"], "provenance": "inherited from agent-base"},
+    "git": {"versions": ["2.51.0"], "provenance": "inherited from agent-base"},
+    "file": {"versions": ["5.46"], "provenance": "inherited from agent-base"},
+    "tar": {"versions": ["1.35"], "provenance": "inherited from agent-base"},
+    "unzip": {"versions": ["6.00"], "provenance": "inherited from agent-base"},
+    "xxd": {"versions": ["9.2.0858"], "provenance": "inherited from agent-base"},
+    "tcpdump": {"versions": ["4.99.6"], "provenance": "inherited from agent-base"},
+    "paramiko": {"versions": ["5.0.0"], "provenance": "inherited from agent-base"}
+  }
+}

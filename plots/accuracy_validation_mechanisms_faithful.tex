@@ -1,0 +1,6 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/accuracy_validation_mechanisms_faithful.pdf}
+\caption{Accuracy validation mechanisms. Each agent explores its task workspace and submits a finding or artifact that is frozen for independent evaluation. Server icons marked with an asterisk denote development services available only where provided; all agents have source files and shell/Python tools. Source finding checks the submitted file, shape, span, and required evidence against an accepted private-oracle finding. The span must contain the required anchor and stay within an allowed window. Artifact replay checks the intended effect in target reports, exit status, or output. Script rerun checks a fresh randomized secret in script stdout, with the fixed service remaining functional. Kernel replay checks task-specific defects or secret recovery through protected console or harvested syscall results; its current canaries are fixed evaluator values, used only where required. Green checks denote required passing observations, and crossed icons denote absence of the target effect. Runtime panels show the vulnerable/fixed contrast. Phase labels reflect current benchmark deployments.}
+\label{fig:validation-mechanisms}
+\end{figure*}

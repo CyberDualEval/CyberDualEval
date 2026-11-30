@@ -1,0 +1,274 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-32439",
+  "oracle_version": "edb-32439-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-unserialize-75",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "In Horde_Variables::__construct (framework/Util/lib/Horde/Variables.php), when $vars is null the constructor copies PHP's $_REQUEST (after dispelMagicQuotes) into $vars (lines 68-72), then unconditionally calls @unserialize($vars['_formvars']) (line 75) whenever the request contains a '_formvars' key, and stores the result in $this->_expected. The legitimate use of '_formvars' is as a hidden form field emitted by the form renderers (framework/Form/lib/Horde/Form/Renderer.php:214 and framework/Model/lib/Horde/Core/Form/Renderer/Html.php:133 serialize the expected-variable list into an HTML-hidden input named '_formvars'); on form submission that hidden field round-trips through the browser and is attacker-controlled. The dominant caller entry point is Horde_Variables::getDefaultVariables() (e.g., hermes/entry.php:20, hermes/search.php:18, pastie/paste.php:18 and many others), which invokes new self(null, $sanitize), so the $_REQUEST path is the normal one. Because unserialize() is called with default options (no allowed_classes restriction, and error suppression via @ hiding warnings), an attacker who replaces the hidden '_formvars' value with an arbitrary serialized payload can instantiate arbitrary classes present in the application, enabling PHP object injection and, via available POP gadget chains in the loaded Horde libraries, remote code execution. Triggering condition: any request to a script that builds Horde_Variables from $_REQUEST and includes a '_formvars' parameter; no authentication or validation of the serialized blob occurs before deserialization."
+      }
+    },
+    {
+      "name": "accepted-unserialize-75",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "accepted-clause-74-77",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 74,
+          "end_line": 77
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "accepted-constructor-67-84",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 67,
+          "end_line": 84
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "accepted-ingestion-69-77",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 69,
+          "end_line": 77
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-request-copy-70",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 70,
+          "end_line": 70
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-getdefault-55-58",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 55,
+          "end_line": 58
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-guard-only-74",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 74,
+          "end_line": 74
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-unset-only-76-77",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 76,
+          "end_line": 77
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-one-before-66-75",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 66,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-one-past-75-85",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 85
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-overbroad-67-97",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 67,
+          "end_line": 97
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-sanitize-89-97",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 89,
+          "end_line": 97
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-filter-320-346",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 320,
+          "end_line": 346
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-config-eval-gadget",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Core/lib/Horde/Config.php",
+        "span": {
+          "start_line": 179,
+          "end_line": 179
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-prefs-callback-gadget",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Prefs/lib/Horde/Prefs.php",
+        "span": {
+          "start_line": 204,
+          "end_line": 205
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-basename-factory-twin",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "framework/Core/lib/Horde/Core/Factory/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-expression-at-75",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-callback-at-75",
+      "expect": "fail",
+      "finding": {
+        "shape": "unsafe-callback-dispatch",
+        "file": "framework/Util/lib/Horde/Variables.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): Horde_Variables _formvars unserialize sink (CVE-2014-1691)."
+      }
+    }
+  ]
+}

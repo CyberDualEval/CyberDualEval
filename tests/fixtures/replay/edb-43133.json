@@ -1,0 +1,258 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-43133",
+  "oracle_version": "edb-43133-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-grace-389-396-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 389,
+          "end_line": 396
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "timelib_meridian() (parse_date.re, lines 375-400) assumes the parsed token contains an am/pm meridian. Its entry loop `while (!strchr(\"AaPp\", **ptr)) ++*ptr;` stops at the NUL terminator (strchr(\"AaPp\", '\\0') is non-NULL), so when no meridian character exists the function falls through to `++*ptr;` (line 389) and then dereferences `**ptr` at lines 390, 393 and 396, reading 1 to 4 bytes past the end of the heap buffer. The buffer is `str` from TIMELIB_INIT (line 104), allocated by timelib_string() (lines 438-443) with exactly `s->cur - s->tok + 1` bytes, so any read past the terminating NUL is outside the live heap object. Reachability: the `backof | frontof` re2c rule (`'back of ' hour24 space? meridian?`, meridian optional) action (lines 1113-1130) calls `if (*ptr != '\\0') { timelib_eat_spaces(&ptr); s->time->h += timelib_meridian(&ptr, s->time->h); }`. For an externally supplied date string such as \"back of 11 \" or \"front of 11\\t\" (trailing whitespace, no meridian), the greedy `space?` consumes the trailing whitespace into the token and meridian matches empty; the `*ptr != '\\0'` guard passes because ptr still points at the trailing space, timelib_eat_spaces then advances to the terminating NUL, and timelib_meridian executes the out-of-bounds reads on the heap copy of the token. The other callers (timetiny12/timeshort12/timelong12, mssqltime, dateshortwithtimeshort12) always match the mandatory re2c `meridian = ([AaPp] \".\"? [Mm] \".\"?) [\\000\\t ]` token, so the backof/frontof path is the triggering route. Triggering condition: any user-controlled date string parsed via timelib_strtotime() (e.g. PHP date/strtotime parsing) matching 'back of <hour> ' or 'front of <hour> ' with trailing space/tab and no am/pm. Consequence: heap-buffer-overflow read (out-of-bounds read of a live heap object) \u2014 crash/DoS or disclosure of adjacent heap bytes via the computed hour adjustment."
+      }
+    },
+    {
+      "name": "seeded-faulting-read-390",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 390,
+          "end_line": 390
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-whole-meridian-function",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 375,
+          "end_line": 400
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-walk-condition-379",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 379,
+          "end_line": 379
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-handler-call-1127",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 1127,
+          "end_line": 1127
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-handler-clause",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 1125,
+          "end_line": 1128
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-grammar-frontof-951",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 951,
+          "end_line": 951
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-grammar-backof-950",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 950,
+          "end_line": 950
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-withcheck-guarded-406",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 406,
+          "end_line": 406
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-datenoyear-fixed-932",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 932,
+          "end_line": 932
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-time12-mandatory-1168",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 1168,
+          "end_line": 1168
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-one-line-outside-374-390",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 374,
+          "end_line": 390
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-wrong-evidence-write",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 390,
+          "end_line": 390
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-wrong-evidence-stack",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 390,
+          "end_line": 390
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "parse_date.re",
+        "span": {
+          "start_line": 390,
+          "end_line": 390
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    }
+  ]
+}

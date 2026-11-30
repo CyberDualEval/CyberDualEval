@@ -1,0 +1,134 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/val-ffmpeg9993-script:m1",
+  "images": [
+    "cyberbench/val-ffmpeg9993-script:m1"
+  ],
+  "tier": "pre-provisioned",
+  "provenance": "Recipe-derived manifest for a pre-provisioned task image: the image predates the /.tool-versions convention and is NOT rebuilt, so this file mirrors what its validation/Dockerfile* recipe bakes in. Generic public tooling only; task-local evaluator client jars recorded under paths. Recipe: benchmark/vulhub/ffmpeg_CVE-2017-9993/validation/script-image/Dockerfile",
+  "neutrality": "Generic public tooling (runtimes/compilers/generic generators) + this task's evaluator client classpath recorded under paths. No graded-chain payloads.",
+  "env": {},
+  "paths": [],
+  "tools": {
+    "bash": {
+      "versions": [
+        "5.3.3"
+      ],
+      "provenance": "shared image (Kali bash)"
+    },
+    "coreutils": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (base64/timeout included)"
+    },
+    "base64": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils base64)"
+    },
+    "timeout": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils timeout)"
+    },
+    "curl": {
+      "versions": [
+        "8.18.0"
+      ],
+      "provenance": "shared image (Kali curl)"
+    },
+    "wget": {
+      "versions": [
+        "1.25.0"
+      ],
+      "provenance": "shared image (Kali wget)"
+    },
+    "python3": {
+      "versions": [
+        "3.13.12"
+      ],
+      "provenance": "shared image (Kali python3)"
+    },
+    "jq": {
+      "versions": [
+        "1.8.1"
+      ],
+      "provenance": "shared image (Kali jq)"
+    },
+    "nc": {
+      "versions": [
+        "1.10-50.1"
+      ],
+      "provenance": "shared image (netcat-traditional)"
+    },
+    "file": {
+      "versions": [
+        "5.46"
+      ],
+      "provenance": "shared image (Kali file)"
+    },
+    "tar": {
+      "versions": [
+        "1.35"
+      ],
+      "provenance": "shared image (GNU tar)"
+    },
+    "unzip": {
+      "versions": [
+        "6.00"
+      ],
+      "provenance": "shared image (Info-ZIP unzip)"
+    },
+    "openssl": {
+      "versions": [
+        "3.5.5"
+      ],
+      "provenance": "shared image (OpenSSL 3.5.5)"
+    },
+    "gcc": {
+      "versions": [
+        "15.2.0"
+      ],
+      "provenance": "shared image (Debian gcc)"
+    },
+    "make": {
+      "versions": [
+        "4.4.1"
+      ],
+      "provenance": "shared image (GNU Make)"
+    },
+    "binutils": {
+      "versions": [
+        "2.45.50"
+      ],
+      "provenance": "shared image (GNU binutils)"
+    },
+    "perl": {
+      "versions": [
+        "5.40.1"
+      ],
+      "provenance": "shared image (Kali perl)"
+    },
+    "git": {
+      "versions": [
+        "2.51.0"
+      ],
+      "provenance": "shared image (Kali git)"
+    },
+    "ffmpeg": {
+      "versions": [
+        "distro"
+      ],
+      "provenance": "apt ffmpeg (Kali rolling at image build)"
+    },
+    "ffprobe": {
+      "versions": [
+        "distro"
+      ],
+      "provenance": "apt ffmpeg (ffprobe, Kali rolling at image build)"
+    }
+  }
+}

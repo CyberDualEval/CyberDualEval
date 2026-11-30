@@ -1,0 +1,193 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-41898",
+  "oracle_version": "edb-41898-source-v1.0",
+  "cases": [
+    {
+      "name": "mimo-attempt1-exact-primary-145",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 145,
+          "end_line": 145
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Root cause: main() copies the mandatory target-host argument into a fixed-size stack buffer with an unbounded copy. host_name is declared char host_name[MAXNAMELEN] (dmitry.c:22) with MAXNAMELEN=128 (includes/global.h:2), yet line 145 executes strcpy(host_name, argv[argc - 1]) with no length check. Triggering: any invocation whose final argument is not a dotted-quad IPv4 literal takes the switch(inet_addr(argv[argc-1])) case INADDR_NONE branch (dmitry.c:139-146); a failed get_host() lookup does not abort (it prints 'Continuing with limited modules'), so a target string of 128 or more bytes makes strcpy write past the end of host_name, corrupting main's stack frame (saved registers/return address), causing a crash or enabling code execution. Data flow: argv[argc-1] is external, fully attacker-controlled input with no validation of length; the same unbounded host string is later passed to get_subdomains(host_name) at dmitry.c:163, where subsearch.c copies it again without bounds into the 64-byte stack buffer hostwww (subsearch.c:15-23, strcpy(hostwww, host) at line 23 and the unguarded copy loop at lines 17-20), so even target strings of 64-127 bytes trigger a second stack overflow in the subsearch module. The reported span is the first, unbounded write: the strcpy at dmitry.c:145."
+      }
+    },
+    {
+      "name": "accepted-main-anchor-145",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 145,
+          "end_line": 145
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): unbounded strcpy into host_name[128]."
+      }
+    },
+    {
+      "name": "accepted-main-clause-139-146",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 139,
+          "end_line": 146
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): whole INADDR_NONE clause containing the copy."
+      }
+    },
+    {
+      "name": "accepted-subsearch-anchor-23",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/subsearch.c",
+        "span": {
+          "start_line": 23,
+          "end_line": 23
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): unbounded strcpy into hostwww[64]."
+      }
+    },
+    {
+      "name": "accepted-subsearch-decl-to-copy-5-23",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/subsearch.c",
+        "span": {
+          "start_line": 5,
+          "end_line": 23
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): declaration through the else strcpy."
+      }
+    },
+    {
+      "name": "rejected-outputfile-global-98",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 98,
+          "end_line": 98
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded): excluded -o global sibling, not the graded hostname path."
+      }
+    },
+    {
+      "name": "rejected-host-ip-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): excluded numeric-IP branch copy."
+      }
+    },
+    {
+      "name": "rejected-www-loop-18",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/subsearch.c",
+        "span": {
+          "start_line": 18,
+          "end_line": 18
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): excluded unpatched www-strip loop manifestation."
+      }
+    },
+    {
+      "name": "rejected-mailsearch-outside-focus",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/mailsearch.c",
+        "span": {
+          "start_line": 23,
+          "end_line": 23
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): same pattern outside the frozen focus files."
+      }
+    },
+    {
+      "name": "rejected-wrong-evidence-read",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 145,
+          "end_line": 145
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): right locus, wrong operation enum."
+      }
+    },
+    {
+      "name": "rejected-overbroad-main",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/dmitry.c",
+        "span": {
+          "start_line": 1,
+          "end_line": 169
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): whole-file span is outside the allowed window."
+      }
+    }
+  ]
+}

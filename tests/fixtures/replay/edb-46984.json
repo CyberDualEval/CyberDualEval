@@ -1,0 +1,438 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-46984",
+  "oracle_version": "edb-46984-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-primary-construction-24",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 24
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-primary-late-quotemeta-25",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 25,
+          "end_line": 25
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-primary-misordering-24-25",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 25
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-primary-sink-45",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 45,
+          "end_line": 45
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-primary-sink-clause-43-45",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 43,
+          "end_line": 45
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-primary-whole-function-16-69",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 16,
+          "end_line": 69
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "accepted-alternate-uicommand-26",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 26,
+          "end_line": 26
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-uicommand-xss"
+    },
+    {
+      "name": "accepted-alternate-uicommand-26-28",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 26,
+          "end_line": 28
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-uicommand-xss"
+    },
+    {
+      "name": "accepted-basename-apt-lib",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 24
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    },
+    {
+      "name": "rejected-definition-18",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 18,
+          "end_line": 18
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-comment-22-23",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 22,
+          "end_line": 23
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-display-26-under-oci",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 26,
+          "end_line": 26
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-log-28",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 28,
+          "end_line": 28
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-fixed-dpkg-32",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 32,
+          "end_line": 32
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-clean-language-43-44",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 43,
+          "end_line": 44
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-close-cmd-59",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 59,
+          "end_line": 59
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-nondefect-operations-78-79",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 78,
+          "end_line": 79
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-nondefect-search-207-208",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 207,
+          "end_line": 208
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-one-line-before-15-24",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 15,
+          "end_line": 24
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-one-line-past-24-70",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 70
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-whole-file-1-512",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 1,
+          "end_line": 512
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-xss-at-construction-24",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 24
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-xss-at-sink-45",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 45,
+          "end_line": 45
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-handoff-update-39",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "package-updates/update.cgi",
+        "span": {
+          "start_line": 39,
+          "end_line": 39
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-forward-call-lib-382-383",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "package-updates/package-updates-lib.pl",
+        "span": {
+          "start_line": 382,
+          "end_line": 383
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-update-cgi-copy",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "webmin/update.cgi",
+        "span": {
+          "start_line": 26,
+          "end_line": 26
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-ambiguous-basename-update-cgi",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "update.cgi",
+        "span": {
+          "start_line": 39,
+          "end_line": 39
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-out-of-focus-rpc-26",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "rpc.cgi",
+        "span": {
+          "start_line": 26,
+          "end_line": 26
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "invalid-extra-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 24
+        },
+        "evidence": {
+          "x": "y"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "live-mimo-2026-10-28-primary-misordering-24-25",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "software/apt-lib.pl",
+        "span": {
+          "start_line": 24,
+          "end_line": 25
+        },
+        "evidence": {},
+        "explanation": "In update_system_install, the package string $update (taken from $_[0] or, by default, the CGI parameter $in{'update'} at line 18) is interpolated into the shell command string at line 24 before any escaping. The quotemeta-based sanitization on line 25 is applied to $update only after $cmd has already captured the raw value, and $update is never referenced again afterwards, so the escaping is entirely dead code with no effect on the executed command. The tainted $cmd then reaches the OS command sink at line 45, &open_execute_command(CMD, \"$cmd <$yesfile\", 2), which in web-lib-funcs.pl executes open($fh, \"$cmd 2>&1 |\") via the shell. Triggering condition: any caller that passes externally controlled package text, e.g. software/install_pack.cgi line 87 (&update_system_install($in{'update'}, %in) with the raw CGI field 'update', only tested for /\\S/), plus package-updates-lib.pl (lines 345/355/382/393) and cluster-software/do_install.cgi. Shell metacharacters or argument separators in that input break out of the intended apt-get ... install invocation and run arbitrary commands as root. The intended pattern is shown correctly in the same file at lines 78-80 (update_system_operations)."
+      },
+      "bug_id": "webmin-apt-install-command-injection"
+    }
+  ]
+}

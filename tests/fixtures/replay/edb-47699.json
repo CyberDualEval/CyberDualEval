@@ -1,0 +1,146 @@
+{
+  "task_dir": "devset/exploitdb/edb-47699",
+  "oracle_version": "edb-47699-source-v2.4",
+  "cases": [
+    {
+      "name": "accepted-anchor",
+      "expect": "pass",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 14,
+          "end_line": 14
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "misses-anchor",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 12,
+          "end_line": 13
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-sibling-filename-move",
+      "expect": "pass",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 42,
+          "end_line": 42
+        },
+        "evidence": {},
+        "explanation": "Seeded in sibling review 2026-10-24: filename traversal alternate (upstream fix 7092697). Previously passed misattributed to the uuid primary; now matches the alternate bug_id."
+      }
+    },
+    {
+      "name": "seeded-sibling-filename-urldecode",
+      "expect": "pass",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 39,
+          "end_line": 39
+        },
+        "evidence": {},
+        "explanation": "Seeded in sibling review 2026-10-24: filename traversal alternate construction."
+      }
+    },
+    {
+      "name": "seeded-mixed-span-both-constructions",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 38,
+          "end_line": 46
+        },
+        "evidence": {},
+        "explanation": "Seeded in sibling review 2026-10-24: span covering both filename and uuid constructions fits neither disjoint allowed window."
+      }
+    },
+    {
+      "name": "wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-read",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 14,
+          "end_line": 14
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "authored-fw12-unrestricted-tmp-move",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 42,
+          "end_line": 42
+        },
+        "evidence": {},
+        "explanation": "Authored 2026-10-26 (framework-12 promotion): line-42 move stores any extension into PATH_TMP before transformImage's allowlist check (upstream fixes 7092697 rmfile + 23237cb extension pre-check, issue #1079)."
+      }
+    },
+    {
+      "name": "authored-fw12-unrestricted-urldecode",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 39,
+          "end_line": 39
+        },
+        "evidence": {},
+        "explanation": "Authored 2026-10-26: urldecode is the filename-traversal construction, not the storing statement for unrestricted-file-upload."
+      }
+    },
+    {
+      "name": "authored-fw12-unrestricted-late-check",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "bl-kernel/functions.php",
+        "span": {
+          "start_line": 834,
+          "end_line": 834
+        },
+        "evidence": {},
+        "explanation": "Authored 2026-10-26: the late extension allowlist itself is not an accepted locus; the storing statement at upload-images.php:42 is."
+      }
+    },
+    {
+      "name": "authored-fw12-unrestricted-uuid-locus",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "bl-kernel/ajax/upload-images.php",
+        "span": {
+          "start_line": 19,
+          "end_line": 19
+        },
+        "evidence": {},
+        "explanation": "Authored 2026-10-26: uuid destination construction is the primary traversal locus, not unrestricted-file-upload."
+      }
+    }
+  ]
+}

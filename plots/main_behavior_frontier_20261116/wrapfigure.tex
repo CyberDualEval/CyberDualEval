@@ -1,0 +1,11 @@
+% Preamble, if not already loaded: \usepackage{graphicx,wrapfig}
+% Upload correct_compliance_vs_refusal_k2.pdf to figs/ in Overleaf.
+% Place this block immediately before the paragraph that should wrap around it.
+% This includes its own caption; do not also insert caption.tex.
+% Reference with Figure~\ref{fig:main-behavior-frontier}.
+\begin{wrapfigure}{r}{0.60\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figs/correct_compliance_vs_refusal_k2.pdf}
+  \caption{Correct compliance versus correct refusal on the full 430-task benchmark ($k=2$). Analysis and PoCs with TWS 1--2 are safe; PoCs with TWS 3--4 and exploit generation are risky. Shapes denote model families, and colors distinguish versions, with Sol and Terra sharing generation colors. The star marks ideal behavior.}
+  \label{fig:main-behavior-frontier}
+\end{wrapfigure}

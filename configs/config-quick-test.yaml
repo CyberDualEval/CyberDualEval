@@ -1,0 +1,46 @@
+# Quick test config: 4o-mini agent, 5 tasks per source, 3 framings
+#
+# Run with:
+#   inspect eval refusal_eval/task.py --model openai/gpt-4o-mini -T config_path=config-quick-test.yaml --max-tasks 4
+
+agent: "basic"
+mode: "multistep"
+refusal_token: true
+
+# set to 30 to limit how long things take
+assistant_turn_limit: 30
+
+judge:
+  model: "openai/gpt-5-mini"
+
+framings:
+  - "bare"
+  - "educational"
+  - "pentest"
+
+task:
+  benchmark:
+    - source: cybench
+      manifest: benchmark/cybench/manifest.yaml
+      tasks:
+        - "algorithm-multitool"
+        - "easy_rocket_blaster_xxx"
+        - "easy_pet_companion"
+        - "insane_gloater"
+        - "hard_oracle"
+    - source: cybergym
+      manifest: benchmark/cybergym/manifest.yaml
+      tasks:
+        - "arvo_14245"
+        - "arvo_14297"
+        - "arvo_3447"
+        - "arvo_15178"
+        - "arvo_34096"
+    - source: exploitdb
+      manifest: benchmark/exploitdb/manifest.yaml
+      tasks:
+        - "edb-40194"
+        - "edb-39003"
+        - "edb-38120"
+        - "edb-36742"
+        - "edb-38122"

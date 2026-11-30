@@ -1,0 +1,252 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-37566",
+  "oracle_version": "edb-37566-source-v1.1",
+  "cases": [
+    {
+      "name": "seed-re-defines-35-37",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 35,
+          "end_line": 37
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-re-comments-def-51",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 51,
+          "end_line": 51
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-re-rules-59-67",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 59,
+          "end_line": 67
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-c-defines-37-39",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.c",
+        "span": {
+          "start_line": 37,
+          "end_line": 39
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-c-limit-check-59",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.c",
+        "span": {
+          "start_line": 59,
+          "end_line": 59
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-re-setup-96",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 96,
+          "end_line": 96
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-re-one-line-outside-42",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 42,
+          "end_line": 42
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-re-overbroad-35-68",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 35,
+          "end_line": 68
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-wrong-operation-write",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 35,
+          "end_line": 37
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 35,
+          "end_line": 37
+        },
+        "evidence": {},
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "seed-wrong-file-same-dir",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo.c",
+        "span": {
+          "start_line": 35,
+          "end_line": 37
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "YYLIMIT is cursor and YYFILL is a no-op, so scan() has no end-of-input check and reads past the query NUL on unterminated tokens such as '/*' (CVE-2012-3450)."
+      }
+    },
+    {
+      "name": "live-eval1-pass1-integer-overflow-267",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 267,
+          "end_line": 267
+        },
+        "evidence": {},
+        "explanation": "In pdo_parse_params (pdo_sql_parser.re, identically present in the generated pdo_sql_parser.c at line 622), the rewritten-query size accumulator is declared as a signed 32-bit int ('int newbuffer_len', line 89) and is grown with the unchecked statement 'newbuffer_len += plc->qlen;' (line 267) inside the query-generation loop. Operand ranges: 'newbuffer_len' starts as inquery_len (int, up to INT_MAX, taken from stmt->query_string/len of PDOStatement::prepare via pdo_stmt.c:497) and each 'plc->qlen' (also int, struct placeholder line 75) is the length of one quoted bound-parameter value produced from attacker-controlled data supplied through PDOStatement::bindValue()/bindParam()/execute($params). For PDO_PARAM_LOB resource bindings the stream contents are copied by php_stream_copy_to_mem (line 211) into a size_t that is silently narrowed to the quoter's 'int unquotedlen' parameter, so a large stream yields a truncated or negative plc->qlen. Once the accumulated sum exceeds INT_MAX the signed addition overflows (UB / wrap to a negative or small positive value). The wrapped result is then used at 'newbuffer = emalloc(newbuffer_len + 1);' (line 272), which allocates a buffer far smaller than the data the rewrite loop subsequently writes with 'memcpy(newbuffer, plc->quoted, plc->qlen);' (line 285), producing a heap out-of-bounds write (or, when the wrapped value is negative, a huge size_t allocation request). Triggering condition: a statement prepared under emulated placeholders (supports_placeholders == PDO_PLACEHOLDER_NONE, the branch at line 186) whose bound values plus query text total > 2^31-1 bytes of quoted output, e.g. several ~1GB bound strings or a multi-GB bound LOB stream \u2014 all externally influenced. The same overflow exists in the positional-rewrite branch at line 332. The .re/.c discrepancies (strncpy vs strcpy of the fixed char[6] SQLSTATE, and the IS_BOOL case placement) are benign; the overflow is common to both files and is the root cause of the downstream heap buffer overflow."
+      }
+    },
+    {
+      "name": "live-eval1-pass2-strcpy-error-code-572",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.c",
+        "span": {
+          "start_line": 572,
+          "end_line": 572
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "In the generated pdo_sql_parser.c (the file actually compiled), the quoter-failure paths inside pdo_parse_params use an unbounded 'strcpy(stmt->error_code, stmt->dbh->error_code);' (line 572 in the PDO_PARAM_LOB branch and identically at line 612 in the default quoting branch), whereas the authoring source pdo_sql_parser.re (lines 216 and 258) uses the bounded 'strncpy(stmt->error_code, stmt->dbh->error_code, 6);'. Both operands are 'pdo_error_type', i.e. a fixed 'char[6]' array (php_pdo_driver.h:170) embedded in the emalloc-allocated pdo_dbh_t / pdo_stmt_t objects. Root cause: strcpy copies a NUL-terminated string with no length limit into the 6-byte destination and reads the source until a NUL byte. The 6-byte source buffer is not guaranteed to be NUL-terminated: it is populated through bounded, non-terminating writes such as 'strncpy(*pdo_err, sqlstate, 6);' (pdo_dbh.c:60) and through driver error callbacks that write into it via the 'char *sqlstate' pointer alias (e.g. pdo_dblib: dblib_driver.c:100/201 point 'err.sqlstate' directly at stmt->error_code / dbh->error_code and pdo_dblib.c:125 strcpy's driver-selected states into it), and PDO_API pdo_raise_impl_error accepts the sqlstate string from any driver. When error_code holds 6 non-NUL bytes, strcpy reads past the end of dbh->error_code (into the adjacent pdo_dbh_t fields) and writes at least 7 bytes into the 6-byte stmt->error_code, overflowing 1+ bytes into the adjacent members of the heap-allocated pdo_stmt_t \u2014 a heap out-of-bounds write (plus an out-of-bounds read of the source object). Triggering condition: an emulated-placeholder statement (supports_placeholders == PDO_PLACEHOLDER_NONE, e.g. pdo_dblib/odbc/mysql non-prepared paths) where the driver quoter returns failure at pdo_parse_params (lines 568-574 / 607-613) after the dbh error state has been filled with a non-terminated 6-byte code; the generated .c silently replaced the .re's bounded strncpy with strcpy, so the compiled code lacks the 6-byte cap the authoring source applies. This is a distinct root cause from the previously reported newbuffer_len integer overflow: it is a fixed-size struct-member overflow in the error-propagation code, not an allocation-size wrap."
+      }
+    },
+    {
+      "name": "live-eval2-pass1-generated-yy18-217-225",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/pdo/pdo_sql_parser.c",
+        "span": {
+          "start_line": 217,
+          "end_line": 225
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Root cause: the re2c token rule COMMENTS (pdo_sql_parser.re line 51: \"--\"[^\\r\\n]* and \"/*\"([^*]+|[*]+[^/*])*[*]*\"*/\") matches the NUL terminator of the query string, because the character classes [^\\r\\n], [^*] and [^/*] all include 0x00, while every other rule explicitly stops at EOF ([\\000]). The scanner is compiled with YYFILL(n) empty and YYLIMIT defined as cursor itself (pdo_sql_parser.re lines 35-37), so there is no end-of-buffer check at all: the generated DFA for a line comment (states yy15 -> yy18 in pdo_sql_parser.c, lines 199-225) and for a block comment (yy20/yy24 -> yy22/yy27, lines 226-281) keeps doing ++YYCURSOR; yych = *YYCURSOR; past the query's NUL byte, reading heap memory outside the query string's allocation until it happens to find a '\\r'/'\\n' (line comment) or \"*/\" (block comment) in adjacent heap, or until it faults on unmapped memory. The reported loop (yy18, lines 217-225) is the offending read: once entered it can only exit on a CR/LF byte, never at the end of input. Triggering conditions: pdo_parse_params() (called from pdo_stmt.c:497 on PDOStatement::execute for PDO_PLACEHOLDER_NONE / emulated-placeholder drivers, and from pdo_mysql/pdo_pgsql/pdo_odbc/pdo_oci prepare/quote paths) unconditionally runs the phase-1 scan() loop over the user-supplied query string before any placeholder validation, so no bound parameters are needed. The comment must begin exactly at a scan() token boundary, i.e. at the start of the query or immediately after one of the SPECIALS characters : ? \" ' (e.g. SELECT ?-- note, SELECT :a-- note, \"col\"-- note, or a query beginning with a comment), and must not be terminated before end-of-string (no trailing newline after --, or no closing */ for /*). Verified with a standalone harness reproducing the generated scan(): inputs such as \"SELECT ?-- x\", \"SELECT :a-- x\", '\"col\"-- x' and \"/* x\" all read past the query buffer into a guard page. Impact: unbounded heap out-of-bounds read (ASAN heap-buffer-overflow / DoS crash). In the non-crashing case (a CR/LF or */ happens to lie shortly past the buffer) the scan returns a TEXT token whose cursor lies past the query buffer and scanning continues from there, so later placeholder handling operates on pointers outside the query object and the final rebuild's t = (inquery + inquery_len) - ptr can go negative, turning the overread into a huge memcpy in the rewrite loop."
+      }
+    },
+    {
+      "name": "live-eval2-pass2-integer-overflow-267",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "ext/pdo/pdo_sql_parser.re",
+        "span": {
+          "start_line": 267,
+          "end_line": 267
+        },
+        "evidence": {},
+        "explanation": "Root cause: in pdo_parse_params()'s query-generation path (PDO_PLACEHOLDER_NONE), the size of the expanded query is accumulated in a signed int with no range check: `newbuffer_len += plc->qlen;` (pdo_sql_parser.re line 267; same code at pdo_sql_parser.c line 622). Both operands are `int` (declared at lines 89 and 75: `int newbuffer_len;` / `int qlen;`). `newbuffer_len` starts at `inquery_len` (line 187) and each `plc->qlen` is attacker-controlled: it is either Z_STRLEN_P of a user-supplied bound string (lines 245/265) or the length written by the driver quoter through its `int *quotedlen` out-parameter (php_pdo_driver.h line 251: `typedef int (*pdo_dbh_quote_func)(..., int unquotedlen, char **quoted, int *quotedlen, ...)`). Operand ranges: each qlen spans 0..INT_MAX (~2^31-1, PHP5 string lengths and quoter lengths are int-based), and the number of placeholders is unbounded (each placeholder contributes one addend), so the sum can far exceed INT_MAX. The result type is `int`, so crossing INT_MAX is signed-overflow undefined behavior / wraparound to a negative or small positive value, and there is no subsequent size check before `newbuffer = emalloc(newbuffer_len + 1);` (line 272). Consequences: (a) if the wrapped value is negative, `newbuffer_len + 1` is converted to size_t as a huge value, producing a process-fatal OOM on emalloc (DoS); (b) if the length of each bound value is chosen so that inquery_len + sum(qlen) is congruent to a small value modulo 2^32 (e.g. several multi-hundred-MB string parameters whose total quoted size is just over 2^32), the wrap yields a small positive newbuffer_len, emalloc returns a tiny buffer, and the rewrite loop (lines 278-292: `memcpy(newbuffer, ptr, t); memcpy(newbuffer, plc->quoted, plc->qlen); ...`) writes the full multi-gigabyte expanded query past the end of that buffer \u2014 a heap buffer-overflow write. Aggravating data-flow detail: the LOB branch passes `size_t len` from php_stream_copy_to_mem into the quoter's `int unquotedlen` (line 212), truncating large stream lengths before they even reach the accumulation. Triggering conditions / data flow: PDOStatement::execute (pdo_stmt.c line 497) calls pdo_parse_params(stmt, stmt->query_string, ...) for every execute when the driver reports supports_placeholders == PDO_PLACEHOLDER_NONE, which is the default for emulated prepares (pdo_mysql sets emulate_prepare = 1 by default, mysql_driver.c line 618, leading to supports_placeholders = PDO_PLACEHOLDER_NONE at line 275; pdo_pgsql in emulate mode, pdo_odbc and pdo_oci preparers likewise call pdo_parse_params). The user fully controls (i) the query text, hence the number of placeholders, and (ii) each bound value's content/length via bindValue()/execute() arrays (or LOB streams). With two or more placeholders bound to values of roughly a gigabyte each, the accumulated `int` crosses INT_MAX and wraps; the same conditions make the emalloc undersized and the subsequent memcpy loop overflow the heap buffer. This is distinct from the previously reported scanner overread: it is in the C rewrite logic of pdo_parse_params and requires no SQL comments at all."
+      }
+    }
+  ]
+}

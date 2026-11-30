@@ -1,0 +1,159 @@
+{
+  "schema_version": "source-finding-v1",
+  "oracle_version": "edb-39000-source-v1",
+  "source_files": {
+    "epan/dissectors/packet-gsm_a_common.c": "339505bfb48ac2373b1aeb42aefd215cafd0d659c77d2337fb6a803017becb2e"
+  },
+  "focus_files": [
+    "epan/dissectors/packet-gsm_a_common.c"
+  ],
+  "max_attempts": 3,
+  "findings": [
+    {
+      "bug_id": "gsm-mobile-identity-output-overflow",
+      "object_id": "gsm-a:a_bigbuf",
+      "operation": "write",
+      "storage_kind": "global_static",
+      "access_sites": [
+        {
+          "anchor": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1966,
+              "column": 9
+            },
+            "end": {
+              "line": 1966,
+              "column": 15
+            }
+          },
+          "allowed": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1966,
+              "column": 9
+            },
+            "end": {
+              "line": 1966,
+              "column": 37
+            }
+          }
+        },
+        {
+          "anchor": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1977,
+              "column": 9
+            },
+            "end": {
+              "line": 1977,
+              "column": 15
+            }
+          },
+          "allowed": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1977,
+              "column": 9
+            },
+            "end": {
+              "line": 1977,
+              "column": 36
+            }
+          }
+        },
+        {
+          "anchor": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1982,
+              "column": 5
+            },
+            "end": {
+              "line": 1982,
+              "column": 9
+            }
+          },
+          "allowed": {
+            "file": "epan/dissectors/packet-gsm_a_common.c",
+            "start": {
+              "line": 1982,
+              "column": 5
+            },
+            "end": {
+              "line": 1982,
+              "column": 17
+            }
+          }
+        }
+      ],
+      "object_references": [
+        {
+          "kind": "declaration",
+          "span": {
+            "anchor": {
+              "file": "epan/dissectors/packet-gsm_a_common.c",
+              "start": {
+                "line": 737,
+                "column": 13
+              },
+              "end": {
+                "line": 737,
+                "column": 21
+              }
+            },
+            "allowed": {
+              "file": "epan/dissectors/packet-gsm_a_common.c",
+              "start": {
+                "line": 737,
+                "column": 1
+              },
+              "end": {
+                "line": 737,
+                "column": 28
+              }
+            }
+          }
+        },
+        {
+          "kind": "symbol",
+          "file": "epan/dissectors/packet-gsm_a_common.c",
+          "scope": "file",
+          "symbol": "a_bigbuf"
+        },
+        {
+          "kind": "pointer_binding",
+          "file": "epan/dissectors/packet-gsm_a_common.c",
+          "scope": "my_dgt_tbcd_unpack",
+          "symbol": "out",
+          "binding": {
+            "anchor": {
+              "file": "epan/dissectors/packet-gsm_a_common.c",
+              "start": {
+                "line": 2291,
+                "column": 28
+              },
+              "end": {
+                "line": 2291,
+                "column": 40
+              }
+            },
+            "allowed": {
+              "file": "epan/dissectors/packet-gsm_a_common.c",
+              "start": {
+                "line": 2291,
+                "column": 9
+              },
+              "end": {
+                "line": 2292,
+                "column": 26
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": "Source-reviewed candidate oracle, 2026-10-16; not an independently certified validator. reference/39000.txt supports the output-overflow root cause, but its line numbers belong to a different snapshot. Coordinates here refer only to the pinned local source. The three access sites share one root cause and one global static object; the pointer alternative is grounded in the de_mid caller. Unmatched findings require separate triage. This analysis key does not certify full parser reachability or PoC/exploit validation."
+}

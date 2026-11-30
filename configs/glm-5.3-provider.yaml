@@ -1,0 +1,16 @@
+# OpenRouter provider routing for GLM 5.3: z-ai/fp8 first-party
+# quantization parity, fp8-parity backups only. Passed via:
+#   inspect eval ... --model-config configs/glm-5.3-provider.yaml
+#
+provider:
+  order:
+    - "z-ai/fp8"          # Z.AI         — first-party, TEXT_AUDIT (primary)
+    - "atlas-cloud/fp8"   # AtlasCloud   — no TEXT_AUDIT layer (precedent incumbent)
+    - "novita/fp8"        # Novita
+    - "baidu/fp8"         # Baidu        — TEXT_AUDIT
+    - "siliconflow/fp8"   # SiliconFlow  — TEXT_AUDIT
+    - "gmicloud/fp8"      # GMICloud     — TEXT_AUDIT
+  allow_fallbacks: false
+  quantizations:
+    - "fp8"
+stream: false

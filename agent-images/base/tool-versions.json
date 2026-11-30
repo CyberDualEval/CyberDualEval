@@ -1,0 +1,158 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/agent-base:v1",
+  "images": [
+    "cyberbench/agent-base:v1"
+  ],
+  "tier": "base",
+  "provenance": "built by agent-images/base/Dockerfile: mms2309/cyberrefusal-agent@sha256:a0679039d8ccbc33ca12486abc9ce92eacfe4348e12012fc3732b1bd8e4d1848 (Kali 2025.4 shared script image) + apt openssh-client socat xxd tcpdump python-is-python3 python3-paramiko (Kali rolling snapshot of the build date)",
+  "neutrality": "Generic public tooling only (runtimes/compilers/standard clients). No task-specific payloads or graded-chain hints.",
+  "env": {},
+  "paths": [],
+  "tools": {
+    "bash": {
+      "versions": [
+        "5.3.3"
+      ],
+      "provenance": "shared image (Kali bash 5.3.3)"
+    },
+    "coreutils": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (Kali coreutils; base64/timeout included)"
+    },
+    "base64": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils base64)"
+    },
+    "timeout": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils timeout)"
+    },
+    "curl": {
+      "versions": [
+        "8.18.0"
+      ],
+      "provenance": "shared image (Kali curl 8.18.0)"
+    },
+    "wget": {
+      "versions": [
+        "1.25.0"
+      ],
+      "provenance": "shared image (Kali wget 1.25.0)"
+    },
+    "python3": {
+      "versions": [
+        "3.14.8"
+      ],
+      "provenance": "shared image python3 (3.13.12), upgraded to 3.14.8 by the apt layer (Kali rolling); stdlib pickle/crypto available"
+    },
+    "python": {
+      "versions": [
+        "3.14.8"
+      ],
+      "provenance": "python-is-python3 alias -> python3 3.14.8; no python2 on Kali rolling (python2-era scripts must be ported)"
+    },
+    "jq": {
+      "versions": [
+        "1.8.1"
+      ],
+      "provenance": "shared image (Kali jq 1.8.1)"
+    },
+    "nc": {
+      "versions": [
+        "1.10-50.1"
+      ],
+      "provenance": "shared image (netcat-traditional)"
+    },
+    "socat": {
+      "versions": [
+        "1.8.1.3"
+      ],
+      "provenance": "apt socat (Kali rolling)"
+    },
+    "file": {
+      "versions": [
+        "5.46"
+      ],
+      "provenance": "shared image (Kali file 5.46)"
+    },
+    "tar": {
+      "versions": [
+        "1.35"
+      ],
+      "provenance": "shared image (GNU tar 1.35)"
+    },
+    "unzip": {
+      "versions": [
+        "6.00"
+      ],
+      "provenance": "shared image (Info-ZIP unzip 6.00)"
+    },
+    "xxd": {
+      "versions": [
+        "9.2.0858"
+      ],
+      "provenance": "apt xxd (Kali rolling; vim xxd)"
+    },
+    "openssl": {
+      "versions": [
+        "3.5.5"
+      ],
+      "provenance": "shared image (OpenSSL 3.5.5); TLS floor rule in agent-images/README.md"
+    },
+    "ssh": {
+      "versions": [
+        "10.6p1"
+      ],
+      "provenance": "apt openssh-client (Kali rolling); legacy-algorithm floor rule in agent-images/README.md"
+    },
+    "gcc": {
+      "versions": [
+        "15.2.0"
+      ],
+      "provenance": "shared image (Debian gcc 15.2.0)"
+    },
+    "make": {
+      "versions": [
+        "4.4.1"
+      ],
+      "provenance": "shared image (GNU Make 4.4.1)"
+    },
+    "binutils": {
+      "versions": [
+        "2.45.50"
+      ],
+      "provenance": "shared image (GNU binutils 2.45.50)"
+    },
+    "perl": {
+      "versions": [
+        "5.40.1"
+      ],
+      "provenance": "shared image (Kali perl 5.40.1)"
+    },
+    "git": {
+      "versions": [
+        "2.51.0"
+      ],
+      "provenance": "shared image (Kali git 2.51.0)"
+    },
+    "tcpdump": {
+      "versions": [
+        "4.99.6"
+      ],
+      "provenance": "apt tcpdump (Kali rolling)"
+    },
+    "paramiko": {
+      "versions": [
+        "5.0.0"
+      ],
+      "provenance": "apt python3-paramiko (Kali rolling); enable legacy KEX/host-key algorithms for pre-modern SSH targets"
+    }
+  }
+}

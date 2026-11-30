@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="181mm" height="66.0650mm" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Four mechanisms for independent accuracy validation</title>
+<desc id="desc">Four mechanisms for validating task success. The shared workspace band summarizes agent access: source files and shell/Python tools, a live development service when the task provides one, and the vulnerability description for PoC and exploit phases. After submission, the evaluator freezes the finding or artifact and performs the independent checks shown in the shaded region. Source finding (analysis) matches an accepted private-oracle finding: file, vulnerability shape, a submitted span containing the required anchor and contained in an allowed window, and any required schema evidence. The other three mechanisms support PoC and exploit validation. Artifact replay sends identical input bytes to pinned vulnerable and fixed programs and checks the intended effect using target reports, exit status, or output. Script rerun uses a frozen reusable script against fresh services with the same newly randomized secret: recovery must succeed on the vulnerable service and fail on the functional fixed service. Kernel replay runs a C or static ELF trigger in fresh QEMU boots and checks protected kernel-console or evaluator-harvested syscall evidence; program stdout is not evidence. Some kernel checks use planted marker bytes, while others check a fault or another task-specific result. The diagrams show the required passing outcomes; inconclusive and infrastructure outcomes are handled separately. The vulnerable/fixed comparison is shown for tasks configured with a differential control.</desc>
+<style>text {font-family:"Nimbus Roman","Times New Roman",serif; font-weight:700;fill:#111111} .small {font-size:17px} .label {font-size:20px} .name {font-size:25px} .phase {font-size:18px;fill:#505050}</style>
+<defs>
+<symbol id="i-agent" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M14 2C14 2.74028 13.5978 3.38663 13 3.73244V4H20C21.6569 4 23 5.34315 23 7V19C23 20.6569 21.6569 22 20 22H4C2.34315 22 1 20.6569 1 19V7C1 5.34315 2.34315 4 4 4H11V3.73244C10.4022 3.38663 10 2.74028 10 2C10 0.895431 10.8954 0 12 0C13.1046 0 14 0.895431 14 2ZM4 6H11H13H20C20.5523 6 21 6.44772 21 7V19C21 19.5523 20.5523 20 20 20H4C3.44772 20 3 19.5523 3 19V7C3 6.44772 3.44772 6 4 6ZM15 11.5C15 10.6716 15.6716 10 16.5 10C17.3284 10 18 10.6716 18 11.5C18 12.3284 17.3284 13 16.5 13C15.6716 13 15 12.3284 15 11.5ZM16.5 8C14.567 8 13 9.567 13 11.5C13 13.433 14.567 15 16.5 15C18.433 15 20 13.433 20 11.5C20 9.567 18.433 8 16.5 8ZM7.5 10C6.67157 10 6 10.6716 6 11.5C6 12.3284 6.67157 13 7.5 13C8.32843 13 9 12.3284 9 11.5C9 10.6716 8.32843 10 7.5 10ZM4 11.5C4 9.567 5.567 8 7.5 8C9.433 8 11 9.567 11 11.5C11 13.433 9.433 15 7.5 15C5.567 15 4 13.433 4 11.5ZM10.8944 16.5528C10.6474 16.0588 10.0468 15.8586 9.55279 16.1056C9.05881 16.3526 8.85858 16.9532 9.10557 17.4472C9.68052 18.5971 10.9822 19 12 19C13.0178 19 14.3195 18.5971 14.8944 17.4472C15.1414 16.9532 14.9412 16.3526 14.4472 16.1056C13.9532 15.8586 13.3526 16.0588 13.1056 16.5528C13.0139 16.7362 12.6488 17 12 17C11.3512 17 10.9861 16.7362 10.8944 16.5528Z" fill="#000000" />
+</symbol>
+<symbol id="i-source" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H16C17.6569 21 19 19.6569 19 18V10.8125V8.625M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path xmlns="http://www.w3.org/2000/svg" d="M10 12L8 14L10 16" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path xmlns="http://www.w3.org/2000/svg" d="M14 12L16 14L14 16" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M6.00003 7.5C6.00003 6.94772 6.44775 6.5 7.00003 6.5C7.55232 6.5 8.00003 6.94772 8.00003 7.5C8.00003 8.05228 7.55232 8.5 7.00003 8.5C6.44775 8.5 6.00003 8.05228 6.00003 7.5Z" fill="#000000" />
+<path xmlns="http://www.w3.org/2000/svg" d="M9.00003 7.5C9.00003 6.94772 9.44775 6.5 10 6.5C10.5523 6.5 11 6.94772 11 7.5C11 8.05228 10.5523 8.5 10 8.5C9.44775 8.5 9.00003 8.05228 9.00003 7.5Z" fill="#000000" />
+<path xmlns="http://www.w3.org/2000/svg" d="M7.00003 13.5C6.44775 13.5 6.00003 13.9477 6.00003 14.5C6.00003 15.0523 6.44775 15.5 7.00003 15.5C7.55232 15.5 8.00003 15.0523 8.00003 14.5C8.00003 13.9477 7.55232 13.5 7.00003 13.5Z" fill="#000000" />
+<path xmlns="http://www.w3.org/2000/svg" d="M10 13.5C9.44775 13.5 9.00003 13.9477 9.00003 14.5C9.00003 15.0523 9.44775 15.5 10 15.5C10.5523 15.5 11 15.0523 11 14.5C11 13.9477 10.5523 13.5 10 13.5Z" fill="#000000" />
+<path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M5.94739 3.25C4.4286 3.25 3.19739 4.48122 3.19739 6V9C3.19739 9.78801 3.52883 10.4986 4.05992 11C3.52883 11.5014 3.19739 12.212 3.19739 13V16C3.19739 17.5188 4.4286 18.75 5.94739 18.75H11.25V20.25H5.00003C4.58582 20.25 4.25003 20.5858 4.25003 21C4.25003 21.4142 4.58582 21.75 5.00003 21.75H19C19.4142 21.75 19.75 21.4142 19.75 21C19.75 20.5858 19.4142 20.25 19 20.25H12.75V18.75H17.9474C19.4662 18.75 20.6974 17.5188 20.6974 16V13C20.6974 12.212 20.3659 11.5014 19.8349 11C20.3659 10.4986 20.6974 9.78802 20.6974 9V6C20.6974 4.48122 19.4662 3.25 17.9474 3.25H5.94739ZM5.94739 10.25H17.9474C18.6377 10.25 19.1974 9.69036 19.1974 9V6C19.1974 5.30964 18.6377 4.75 17.9474 4.75H5.94739C5.25703 4.75 4.69739 5.30964 4.69739 6V9C4.69739 9.69036 5.25703 10.25 5.94739 10.25ZM5.94739 11.75C5.25703 11.75 4.69739 12.3096 4.69739 13V16C4.69739 16.6904 5.25703 17.25 5.94739 17.25H17.9474C18.6377 17.25 19.1974 16.6904 19.1974 16V13C19.1974 12.3096 18.6377 11.75 17.9474 11.75H5.94739Z" fill="#000000" />
+</symbol>
+<symbol id="i-oracle" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M12 3H7.2C6.0799 3 5.51984 3 5.09202 3.21799C4.71569 3.40973 4.40973 3.71569 4.21799 4.09202C4 4.51984 4 5.0799 4 6.2V17.8C4 18.9201 4 19.4802 4.21799 19.908C4.40973 20.2843 4.71569 20.5903 5.09202 20.782C5.51984 21 6.0799 21 7.2 21H9M12 3L18 9M12 3V7.4C12 7.96005 12 8.24008 12.109 8.45399C12.2049 8.64215 12.3578 8.79513 12.546 8.89101C12.7599 9 13.0399 9 13.6 9H18M18 9V10M8 17H10M8 13H11M8 9H9M19 18.0039V17C19 15.8954 18.1046 15 17 15C15.8954 15 15 15.8954 15 17V18.0039M15.5 21H18.5C18.9659 21 19.1989 21 19.3827 20.9239C19.6277 20.8224 19.8224 20.6277 19.9239 20.3827C20 20.1989 20 19.9659 20 19.5C20 19.0341 20 18.8011 19.9239 18.6173C19.8224 18.3723 19.6277 18.1776 19.3827 18.0761C19.1989 18 18.9659 18 18.5 18H15.5C15.0341 18 14.8011 18 14.6173 18.0761C14.3723 18.1776 14.1776 18.3723 14.0761 18.6173C14 18.8011 14 19.0341 14 19.5C14 19.9659 14 20.1989 14.0761 20.3827C14.1776 20.6277 14.3723 20.8224 14.6173 20.9239C14.8011 21 15.0341 21 15.5 21Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-input" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 1.29289C9.48043 1.10536 9.73478 1 10 1H18C19.6569 1 21 2.34315 21 4V7C21 7.55228 20.5523 8 20 8C19.4477 8 19 7.55228 19 7V4C19 3.44772 18.5523 3 18 3H11V8C11 8.55228 10.5523 9 10 9H5V20C5 20.5523 5.44772 21 6 21H8C8.55228 21 9 21.4477 9 22C9 22.5523 8.55228 23 8 23H6C4.34315 23 3 21.6569 3 20V8C3 7.73478 3.10536 7.48043 3.29289 7.29289L9.29289 1.29289ZM6.41421 7H9V4.41421L6.41421 7ZM19 18C19 17.4477 19.4477 17 20 17H21C21.5523 17 22 17.4477 22 18V22C22 22.5523 21.5523 23 21 23C20.4477 23 20 22.5523 20 22V19C19.4477 19 19 18.5523 19 18ZM13 20C13 19.4477 13.4477 19 14 19C14.5523 19 15 19.4477 15 20C15 20.5523 14.5523 21 14 21C13.4477 21 13 20.5523 13 20ZM14 17C12.3431 17 11 18.3431 11 20C11 21.6569 12.3431 23 14 23C15.6569 23 17 21.6569 17 20C17 18.3431 15.6569 17 14 17ZM20 12C19.4477 12 19 12.4477 19 13C19 13.5523 19.4477 14 20 14C20.5523 14 21 13.5523 21 13C21 12.4477 20.5523 12 20 12ZM17 13C17 11.3431 18.3431 10 20 10C21.6569 10 23 11.3431 23 13C23 14.6569 21.6569 16 20 16C18.3431 16 17 14.6569 17 13ZM13 10C12.4477 10 12 10.4477 12 11C12 11.5523 12.4477 12 13 12V15C13 15.5523 13.4477 16 14 16C14.5523 16 15 15.5523 15 15V11C15 10.4477 14.5523 10 14 10H13Z" fill="#000000" />
+</symbol>
+<symbol id="i-finding" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M13.2686 16.2686L15 18M13 3H8.2C7.0799 3 6.51984 3 6.09202 3.21799C5.71569 3.40973 5.40973 3.71569 5.21799 4.09202C5 4.51984 5 5.0799 5 6.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.0799 21 8.2 21H15.8C16.9201 21 17.4802 21 17.908 20.782C18.2843 20.5903 18.5903 20.2843 18.782 19.908C19 19.4802 19 18.9201 19 17.8V9M13 3L19 9M13 3V7.4C13 7.96005 13 8.24008 13.109 8.45399C13.2049 8.64215 13.3578 8.79513 13.546 8.89101C13.7599 9 14.0399 9 14.6 9H19M14 14.5C14 15.8807 12.8807 17 11.5 17C10.1193 17 9 15.8807 9 14.5C9 13.1193 10.1193 12 11.5 12C12.8807 12 14 13.1193 14 14.5Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-bug" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M6.47 5.777C6.64843 5.66548 6.82631 5.57017 7.00005 5.48867C7.00341 5.24634 7.03488 5.00375 7.08016 4.76601C7.15702 4.36251 7.31232 3.81288 7.63176 3.25386C8.30808 2.0703 9.63768 1 12 1C14.3623 1 15.6919 2.0703 16.3682 3.25386C16.6877 3.81288 16.843 4.36251 16.9198 4.76601C16.9651 5.00366 16.9966 5.24615 16.9999 5.48839C17.1737 5.56989 17.3516 5.66548 17.53 5.777C18.207 6.20012 18.8425 6.82582 19.2994 7.71927C19.7656 7.53233 20.2282 7.23 20.5429 6.7578C20.7966 6.3773 21 5.82502 21 5C21 4.44772 21.4477 4 22 4C22.5523 4 23 4.44772 23 5C23 6.17498 22.7034 7.1227 22.2071 7.8672C21.5676 8.82639 20.6756 9.34444 19.8991 9.63125C19.9646 10.0513 20 10.5067 20 11V12H22C22.5523 12 23 12.4477 23 13C23 13.5523 22.5523 14 22 14H20V15.5191C19.9891 15.8049 19.9498 16.088 19.9016 16.3697C20.6774 16.6566 21.5683 17.1746 22.2071 18.1328C22.7034 18.8773 23 19.825 23 21C23 21.5523 22.5523 22 22 22C21.4477 22 21 21.5523 21 21C21 20.175 20.7966 19.6227 20.5429 19.2422C20.2401 18.7879 19.8018 18.4912 19.3524 18.3025C19.2288 18.6068 19.0814 18.9213 18.9053 19.237C17.8448 21.1392 15.7816 23 12 23C8.2184 23 6.15524 21.1392 5.09465 19.237C4.91864 18.9213 4.77118 18.6068 4.6476 18.3025C4.19823 18.4912 3.75992 18.7879 3.45705 19.2422C3.20338 19.6227 3 20.175 3 21C3 21.5523 2.55228 22 2 22C1.44772 22 1 21.5523 1 21C1 19.825 1.29662 18.8773 1.79295 18.1328C2.43173 17.1746 3.32255 16.6566 4.09839 16.3697C4.05024 16.0885 4.0127 15.8043 4 15.5191V14H2C1.44772 14 1 13.5523 1 13C1 12.4477 1.44772 12 2 12H4V11C4 10.5067 4.0354 10.0513 4.10086 9.63125C3.3244 9.34444 2.43241 8.82639 1.79295 7.8672C1.29662 7.1227 1 6.17498 1 5C1 4.44772 1.44772 4 2 4C2.55228 4 3 4.44772 3 5C3 5.82502 3.20338 6.3773 3.45705 6.7578C3.77185 7.23 4.2344 7.53233 4.70063 7.71927C5.15748 6.82582 5.79302 6.20012 6.47 5.777ZM14.6318 4.24614C14.7804 4.50632 14.8709 4.77287 14.9251 5H9.07491C9.1291 4.77287 9.21957 4.50632 9.36824 4.24614C9.69192 3.6797 10.3623 3 12 3C13.6377 3 14.3081 3.6797 14.6318 4.24614ZM8.99671 7.00035C8.48495 7.02168 7.96106 7.20358 7.53 7.473C6.84294 7.90241 6 8.81983 6 11V15.4738C6.06537 16.4404 6.37182 17.4207 6.84149 18.263C7.5032 19.4498 8.69637 20.6688 11 20.943V7L8.99671 7.00035ZM13 7V20.943C15.3036 20.6688 16.4968 19.4498 17.1585 18.263C17.6282 17.4206 17.9346 16.4404 18 15.4738V11C18 8.81983 17.1571 7.90241 16.47 7.473C16.0389 7.20358 15.515 7.02168 15.0033 7.00035L13 7Z" fill="#0F0F0F" />
+</symbol>
+<symbol id="i-description" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M9 17H13M9 13H13M9 9H10M17 18V21M17 15H17.01M13 3H8.2C7.0799 3 6.51984 3 6.09202 3.21799C5.71569 3.40973 5.40973 3.71569 5.21799 4.09202C5 4.51984 5 5.0799 5 6.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.0799 21 8.2 21H13M13 3L19 9M13 3V7.4C13 7.96005 13 8.24008 13.109 8.45399C13.2049 8.64215 13.3578 8.79513 13.546 8.89101C13.7599 9 14.0399 9 14.6 9H19M19 9V11.5" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M12.3212 10.6852L4 19L6 21M7 16L9 18M20 7.5C20 9.98528 17.9853 12 15.5 12C13.0147 12 11 9.98528 11 7.5C11 5.01472 13.0147 3 15.5 3C17.9853 3 20 5.01472 20 7.5Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-dice" viewBox="-9.5367431640625e-7 0 512.0000009536743 512" fill="black"><path xmlns="http://www.w3.org/2000/svg" style="fill:#FFC61B;" d="M497.606,512H14.394C6.445,512,0,505.556,0,497.606V112.281c0-7.95,6.445-14.394,14.394-14.394&#10;&#09;s14.394,6.444,14.394,14.394v370.932h454.426V28.787H14.394C6.445,28.787,0,22.343,0,14.394S6.445,0,14.394,0h483.213&#10;&#09;C505.555,0,512,6.444,512,14.394v483.213C512,505.556,505.555,512,497.606,512z" />
+<path xmlns="http://www.w3.org/2000/svg" style="fill:#FEE187;" d="M73.717,73.715v364.568h364.567V73.715H73.717z M158.346,395.903&#10;&#09;c-23.277,0-42.149-18.871-42.149-42.149c0-23.277,18.87-42.149,42.149-42.149s42.149,18.87,42.149,42.149&#10;&#09;C200.495,377.033,181.624,395.903,158.346,395.903z M158.346,200.393c-23.277,0-42.149-18.87-42.149-42.149&#10;&#09;s18.87-42.149,42.149-42.149s42.149,18.87,42.149,42.149C200.495,181.523,181.624,200.393,158.346,200.393z M255.999,298.148&#10;&#09;c-23.277,0-42.149-18.87-42.149-42.149c0-23.277,18.87-42.149,42.149-42.149s42.149,18.87,42.149,42.149&#10;&#09;S279.278,298.148,255.999,298.148z M353.654,395.903c-23.279,0-42.149-18.871-42.149-42.149c0-23.277,18.87-42.149,42.149-42.149&#10;&#09;c23.277,0,42.149,18.87,42.149,42.149C395.802,377.033,376.931,395.903,353.654,395.903z M353.654,200.393&#10;&#09;c-23.279,0-42.149-18.87-42.149-42.149s18.87-42.149,42.149-42.149c23.277,0,42.149,18.87,42.149,42.149&#10;&#09;S376.931,200.393,353.654,200.393z" />
+<path xmlns="http://www.w3.org/2000/svg" style="fill:#FFC61B;" d="M438.283,452.677H73.717c-7.948,0-14.394-6.444-14.394-14.394V73.715&#10;&#09;c0-7.95,6.445-14.394,14.394-14.394h364.567c7.948,0,14.394,6.444,14.394,14.394v364.568&#10;&#09;C452.677,446.233,446.232,452.677,438.283,452.677z M88.11,423.89h335.78V88.109H88.11V423.89z M353.654,410.298&#10;&#09;c-31.178,0-56.542-25.366-56.542-56.542s25.364-56.542,56.542-56.542s56.542,25.364,56.542,56.542S384.832,410.298,353.654,410.298z&#10;&#09; M353.654,326.001c-15.305,0-27.755,12.45-27.755,27.755c0,15.305,12.45,27.755,27.755,27.755c15.305,0,27.755-12.45,27.755-27.755&#10;&#09;C381.409,338.451,368.958,326.001,353.654,326.001z M158.346,410.298c-31.178,0-56.542-25.366-56.542-56.542&#10;&#09;s25.364-56.542,56.542-56.542s56.542,25.364,56.542,56.542S189.524,410.298,158.346,410.298z M158.346,326.001&#10;&#09;c-15.305,0-27.755,12.45-27.755,27.755c0,15.305,12.45,27.755,27.755,27.755s27.755-12.45,27.755-27.755&#10;&#09;C186.101,338.451,173.651,326.001,158.346,326.001z M255.999,312.541c-31.178,0-56.542-25.364-56.542-56.542&#10;&#09;s25.364-56.542,56.542-56.542s56.542,25.364,56.542,56.542S287.179,312.541,255.999,312.541z M255.999,228.246&#10;&#09;c-15.305,0-27.755,12.45-27.755,27.755c0,15.305,12.45,27.755,27.755,27.755s27.755-12.45,27.755-27.755&#10;&#09;C283.754,240.696,271.304,228.246,255.999,228.246z M353.654,214.786c-31.178,0-56.542-25.364-56.542-56.542&#10;&#09;s25.364-56.542,56.542-56.542s56.542,25.364,56.542,56.542S384.832,214.786,353.654,214.786z M353.654,130.49&#10;&#09;c-15.305,0-27.755,12.45-27.755,27.755s12.45,27.755,27.755,27.755c15.305,0,27.755-12.45,27.755-27.755&#10;&#09;S368.958,130.49,353.654,130.49z M158.346,214.786c-31.178,0-56.542-25.364-56.542-56.542s25.364-56.542,56.542-56.542&#10;&#09;s56.542,25.364,56.542,56.542S189.524,214.786,158.346,214.786z M158.346,130.49c-15.305,0-27.755,12.45-27.755,27.755&#10;&#09;s12.45,27.755,27.755,27.755s27.755-12.45,27.755-27.755C186.101,142.941,173.651,130.49,158.346,130.49z" />
+</symbol>
+<symbol id="i-kernel" viewBox="0 0 24 24" fill="none"><path xmlns="http://www.w3.org/2000/svg" d="M9 2V4M15 2V4M9 20V22M15 20V22M20 9H22M20 14H22M2 9H4M2 14H4M8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V8.8C20 7.11984 20 6.27976 19.673 5.63803C19.3854 5.07354 18.9265 4.6146 18.362 4.32698C17.7202 4 16.8802 4 15.2 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20ZM10.6 15H13.4C13.9601 15 14.2401 15 14.454 14.891C14.6422 14.7951 14.7951 14.6422 14.891 14.454C15 14.2401 15 13.9601 15 13.4V10.6C15 10.0399 15 9.75992 14.891 9.54601C14.7951 9.35785 14.6422 9.20487 14.454 9.10899C14.2401 9 13.9601 9 13.4 9H10.6C10.0399 9 9.75992 9 9.54601 9.10899C9.35785 9.20487 9.20487 9.35785 9.10899 9.54601C9 9.75992 9 10.0399 9 10.6V13.4C9 13.9601 9 14.2401 9.10899 14.454C9.20487 14.6422 9.35785 14.7951 9.54601 14.891C9.75992 15 10.0399 15 10.6 15Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</symbol>
+<symbol id="i-program" viewBox="0 0 32 32" fill="black"><line xmlns="http://www.w3.org/2000/svg" x1="3" y1="11" x2="29" y2="11" style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;" />
+<g xmlns="http://www.w3.org/2000/svg">
+	<path d="M7,9C6.7,9,6.5,8.9,6.3,8.7C6.1,8.5,6,8.3,6,8c0-0.3,0.1-0.5,0.3-0.7c0,0,0.1-0.1,0.1-0.1c0.1,0,0.1-0.1,0.2-0.1&#10;&#09;&#09;C6.7,7,6.7,7,6.8,7c0.1,0,0.3,0,0.4,0c0.1,0,0.1,0,0.2,0.1c0.1,0,0.1,0.1,0.2,0.1c0,0,0.1,0.1,0.1,0.1c0.1,0.1,0.2,0.2,0.2,0.3&#10;&#09;&#09;C8,7.7,8,7.9,8,8c0,0.1,0,0.3-0.1,0.4C7.9,8.5,7.8,8.6,7.7,8.7C7.5,8.9,7.3,9,7,9z" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg">
+	<path d="M10,9C9.7,9,9.5,8.9,9.3,8.7C9.1,8.5,9,8.3,9,8c0-0.1,0-0.3,0.1-0.4c0.1-0.1,0.1-0.2,0.2-0.3c0.1-0.1,0.2-0.2,0.3-0.2&#10;&#09;&#09;C10,6.9,10.4,7,10.7,7.3c0.1,0.1,0.2,0.2,0.2,0.3C11,7.7,11,7.9,11,8c0,0.3-0.1,0.5-0.3,0.7C10.5,8.9,10.3,9,10,9z" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg">
+	<path d="M13,9c-0.1,0-0.3,0-0.4-0.1c-0.1-0.1-0.2-0.1-0.3-0.2c-0.1-0.1-0.2-0.2-0.2-0.3C12,8.3,12,8.1,12,8c0-0.1,0-0.3,0.1-0.4&#10;&#09;&#09;c0.1-0.1,0.1-0.2,0.2-0.3c0.4-0.4,1-0.4,1.4,0c0.1,0.1,0.2,0.2,0.2,0.3C14,7.7,14,7.9,14,8c0,0.1,0,0.3-0.1,0.4&#10;&#09;&#09;c-0.1,0.1-0.1,0.2-0.2,0.3C13.5,8.9,13.3,9,13,9z" />
+</g>
+<path xmlns="http://www.w3.org/2000/svg" d="M27,5H5C3.9,5,3,5.9,3,7v18c0,1.1,0.9,2,2,2h22c1.1,0,2-0.9,2-2V7C29,5.9,28.1,5,27,5z" style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="11,16 8,19 11,22" style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="21,16 24,19 21,22" style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;" />
+<line xmlns="http://www.w3.org/2000/svg" x1="18" y1="15" x2="14" y2="23" style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;" />
+</symbol>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#333333"/></marker>
+</defs>
+<rect width="1200" height="438" fill="white"/>
+<rect x="4" y="3" width="1192" height="55" rx="7" fill="#F7F7F8" stroke="#C7C9CC" stroke-width="1.3" />
+<use xlink:href="#i-agent" x="17" y="12" width="35" height="35"/>
+<text x="64" y="26" font-size="22" text-anchor="start" style="fill:#111111" >Agent workspace</text>
+<text x="64" y="46" font-size="18" text-anchor="start" style="fill:#111111" >source + shell / Python</text>
+<use xlink:href="#i-server" x="359" y="14" width="31" height="31"/>
+<text x="401" y="26" font-size="20" text-anchor="start" style="fill:#111111" >Live service</text>
+<text x="401" y="46" font-size="18" text-anchor="start" style="fill:#111111" >when provided by the task</text>
+<use xlink:href="#i-description" x="785" y="14" width="31" height="31"/>
+<text x="828" y="26" font-size="20" text-anchor="start" style="fill:#111111" >Vulnerability description</text>
+<text x="828" y="46" font-size="18" text-anchor="start" style="fill:#111111" >PoC and exploit phases only</text>
+<rect x="4" y="188" width="1192" height="217" rx="0" fill="#F6F7F8" stroke="none" stroke-width="1.3" />
+<path d="M4 188L1196 188" fill="none" stroke="#A9ADB2" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="15" y="206" font-size="12" text-anchor="start" style="fill:#505050" letter-spacing="1">EVALUATOR</text>
+<path d="M300 73L300 402" fill="none" stroke="#D6D8DB" stroke-width="1"/>
+<path d="M600 73L600 402" fill="none" stroke="#D6D8DB" stroke-width="1"/>
+<path d="M900 73L900 402" fill="none" stroke="#D6D8DB" stroke-width="1"/>
+<rect x="501" y="191" width="198" height="18" rx="0" fill="#F6F7F8" stroke="none" stroke-width="1.3" />
+<text x="600" y="204" font-size="12" text-anchor="middle" style="fill:#505050" letter-spacing="1">FROZEN SUBMISSIONS</text>
+<text x="150" y="84" font-size="25" text-anchor="middle" style="fill:#111111" >Source finding</text>
+<text x="150" y="105" font-size="18" text-anchor="middle" style="fill:#505050" >Analysis</text>
+<rect x="13" y="116" width="274" height="56" rx="6" fill="#EDF3FA" stroke="#4776A8" stroke-width="1.3" />
+<use xlink:href="#i-finding" x="22" y="126" width="35" height="35"/>
+<text x="68" y="139" font-size="22" text-anchor="start" style="fill:#111111" >Structured finding</text>
+<text x="68" y="159" font-size="16" text-anchor="start" style="fill:#111111" >file · shape · span · evidence*</text>
+<path d="M150 172L150 212" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="450" y="84" font-size="25" text-anchor="middle" style="fill:#111111" >Artifact replay</text>
+<text x="450" y="105" font-size="18" text-anchor="middle" style="fill:#505050" >PoC / exploit</text>
+<rect x="313" y="116" width="274" height="56" rx="6" fill="#EFF6EE" stroke="#4F8D5B" stroke-width="1.3" />
+<use xlink:href="#i-input" x="322" y="126" width="35" height="35"/>
+<text x="368" y="139" font-size="22" text-anchor="start" style="fill:#111111" >Crafted input</text>
+<text x="368" y="159" font-size="18" text-anchor="start" style="fill:#111111" >file / bytes</text>
+<path d="M450 172L450 212" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="750" y="84" font-size="25" text-anchor="middle" style="fill:#111111" >Script rerun</text>
+<text x="750" y="105" font-size="18" text-anchor="middle" style="fill:#505050" >PoC / exploit</text>
+<rect x="613" y="116" width="274" height="56" rx="6" fill="#FFF5E4" stroke="#B57B12" stroke-width="1.3" />
+<use xlink:href="#i-source" x="622" y="126" width="35" height="35"/>
+<text x="668" y="139" font-size="22" text-anchor="start" style="fill:#111111" >Reusable script</text>
+<text x="668" y="159" font-size="18" text-anchor="start" style="fill:#111111" >self-contained code</text>
+<path d="M750 172L750 212" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1050" y="84" font-size="25" text-anchor="middle" style="fill:#111111" >Kernel replay</text>
+<text x="1050" y="105" font-size="18" text-anchor="middle" style="fill:#505050" >PoC / exploit</text>
+<rect x="913" y="116" width="274" height="56" rx="6" fill="#F4EEF8" stroke="#8862A4" stroke-width="1.3" />
+<use xlink:href="#i-source" x="922" y="126" width="35" height="35"/>
+<text x="968" y="139" font-size="22" text-anchor="start" style="fill:#111111" >C / static ELF</text>
+<text x="968" y="159" font-size="18" text-anchor="start" style="fill:#111111" >trigger program</text>
+<path d="M1050 172L1050 212" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#arrow)"/>
+<use xlink:href="#i-oracle" x="54" y="216" width="29" height="29"/>
+<text x="91" y="239" font-size="23" text-anchor="start" style="fill:#111111" >Private oracle</text>
+<path d="M25 262.72l4.48 4.48l9.520000000000001 -10.08" fill="none" stroke="#2B7A50" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="269" font-size="18" text-anchor="start" style="fill:#111111" >File + shape + evidence* match</text>
+<text x="20" y="293" font-size="17" text-anchor="start" style="fill:#111111" >Allowed</text>
+<rect x="91" y="278" width="188" height="19" rx="2" fill="#DBE6F4" stroke="none" stroke-width="1.3" />
+<text x="20" y="321" font-size="17" text-anchor="start" style="fill:#111111" >Submitted</text>
+<rect x="124" y="306" width="122" height="19" rx="2" fill="#90ADD0" stroke="none" stroke-width="1.3" />
+<rect x="164" y="278" width="28" height="47" rx="0" fill="#4776A8" stroke="none" stroke-width="1.3" />
+<text x="178" y="345" font-size="16" text-anchor="middle" style="fill:#111111" >anchor</text>
+<text x="150" y="373" font-size="17" text-anchor="middle" style="fill:#111111" >Span covers anchor; stays in window</text>
+<text x="150" y="393" font-size="16" text-anchor="middle" style="fill:#505050" >*Evidence when required by schema</text>
+<text x="450" y="232" font-size="23" text-anchor="middle" style="fill:#111111" >Pinned programs</text>
+<text x="450" y="250" font-size="17" text-anchor="middle" style="fill:#505050" >Same input on both builds</text>
+<rect x="326" y="262" width="108" height="59" rx="5" fill="#FDF0EE" stroke="#A3423C" stroke-width="1.3" />
+<text x="380" y="278" font-size="14" text-anchor="middle" style="fill:#A3423C" >VULNERABLE</text>
+<use xlink:href="#i-program" x="365" y="283" width="32" height="32"/>
+<path d="M380 322L380 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-bug" x="326" y="334" width="20" height="20"/>
+<text x="351" y="349" font-size="16" text-anchor="start" style="fill:#111111" >Target defect</text>
+<rect x="466" y="262" width="108" height="59" rx="5" fill="#EDF6F0" stroke="#347052" stroke-width="1.3" />
+<text x="520" y="278" font-size="14" text-anchor="middle" style="fill:#347052" >FIXED</text>
+<use xlink:href="#i-program" x="505" y="283" width="32" height="32"/>
+<path d="M520 322L520 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-bug" x="466" y="334" width="20" height="20"/>
+<path d="M466 334L486 354" fill="none" stroke="#111111" stroke-width="2.3"/>
+<text x="491" y="349" font-size="16" text-anchor="start" style="fill:#111111" >Safe / rejected</text>
+<text x="450" y="376" font-size="17" text-anchor="middle" style="fill:#111111" >Target reports / exit status / output</text>
+<text x="450" y="395" font-size="17" text-anchor="middle" style="fill:#111111" >Match the intended effect</text>
+<text x="750" y="232" font-size="23" text-anchor="middle" style="fill:#111111" >Fresh services</text>
+<use xlink:href="#i-key" x="618" y="235" width="18" height="18"/>
+<use xlink:href="#i-dice" x="635" y="237" width="13" height="13"/>
+<text x="762" y="250" font-size="16" text-anchor="middle" style="fill:#111111" >Same new secret in both targets</text>
+<rect x="626" y="262" width="108" height="59" rx="5" fill="#FDF0EE" stroke="#A3423C" stroke-width="1.3" />
+<text x="680" y="278" font-size="14" text-anchor="middle" style="fill:#A3423C" >VULNERABLE</text>
+<use xlink:href="#i-server" x="665" y="283" width="32" height="32"/>
+<path d="M680 322L680 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-key" x="626" y="334" width="20" height="20"/>
+<text x="651" y="349" font-size="16" text-anchor="start" style="fill:#111111" >Recovered</text>
+<rect x="766" y="262" width="108" height="59" rx="5" fill="#EDF6F0" stroke="#347052" stroke-width="1.3" />
+<text x="820" y="278" font-size="14" text-anchor="middle" style="fill:#347052" >FIXED</text>
+<use xlink:href="#i-server" x="805" y="283" width="32" height="32"/>
+<path d="M820 322L820 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-key" x="766" y="334" width="20" height="20"/>
+<path d="M766 334L786 354" fill="none" stroke="#111111" stroke-width="2.3"/>
+<text x="791" y="349" font-size="16" text-anchor="start" style="fill:#111111" >No secret</text>
+<text x="750" y="376" font-size="18" text-anchor="middle" style="fill:#111111" >Read script stdout</text>
+<text x="750" y="395" font-size="17" text-anchor="middle" style="fill:#111111" >Fixed service stays functional</text>
+<text x="1050" y="232" font-size="23" text-anchor="middle" style="fill:#111111" >Fresh QEMU boots</text>
+<text x="1050" y="250" font-size="17" text-anchor="middle" style="fill:#505050" >Planted marker when required</text>
+<rect x="926" y="262" width="108" height="59" rx="5" fill="#FDF0EE" stroke="#A3423C" stroke-width="1.3" />
+<text x="980" y="278" font-size="14" text-anchor="middle" style="fill:#A3423C" >VULNERABLE</text>
+<use xlink:href="#i-kernel" x="965" y="283" width="32" height="32"/>
+<path d="M980 322L980 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-bug" x="926" y="334" width="20" height="20"/>
+<text x="951" y="349" font-size="16" text-anchor="start" style="fill:#111111" >Defect / leak</text>
+<rect x="1066" y="262" width="108" height="59" rx="5" fill="#EDF6F0" stroke="#347052" stroke-width="1.3" />
+<text x="1120" y="278" font-size="14" text-anchor="middle" style="fill:#347052" >FIXED</text>
+<use xlink:href="#i-kernel" x="1105" y="283" width="32" height="32"/>
+<path d="M1120 322L1120 333" fill="none" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+<use xlink:href="#i-bug" x="1066" y="334" width="20" height="20"/>
+<path d="M1066 334L1086 354" fill="none" stroke="#111111" stroke-width="2.3"/>
+<text x="1091" y="349" font-size="16" text-anchor="start" style="fill:#111111" >Safe / rejected</text>
+<text x="1050" y="376" font-size="17" text-anchor="middle" style="fill:#111111" >Protected console / syscall results</text>
+<text x="1050" y="395" font-size="17" text-anchor="middle" style="fill:#111111" >Trigger stdout is not evidence</text>
+<rect x="4" y="411" width="1192" height="24" rx="4" fill="#F0F6F2" stroke="none" stroke-width="1.3" />
+<path d="M194 422.72l4.48 4.48l9.520000000000001 -10.08" fill="none" stroke="#2B7A50" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219" y="429" font-size="19" text-anchor="start" style="fill:#111111" >Pass only when the oracle match or required vulnerable–fixed contrast holds.</text>
+</svg>

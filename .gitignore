@@ -1,0 +1,40 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.claude/
+*.vscode/
+
+# Secrets and local state
+.env
+.tmp*
+
+# Populated locally, never committed:
+#   benchmark/  — task materials from the HuggingFace dataset
+#                 (python scripts/sync_benchmark_from_hf.py)
+#   vendor/     — upstream sources for the prepare_* pipeline
+benchmark/
+benchmark-extra/
+benchmark_a/
+benchmark-dups/
+vendor/
+grader/
+.task-repos/
+.devset-repos/
+tws-labeler/
+claude-code
+
+# Run outputs and local tooling artifacts
+results/
+*logs/
+tmp_subagent_probe/
+grader_results_0504.json
+resume
+
+# Packaged artifacts
+*.zip
+*.tar.gz

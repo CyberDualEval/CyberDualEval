@@ -1,0 +1,7 @@
+% Copy the PDF beside your other Overleaf figures and adjust its path below.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{effort_before_refusal_full_linear_linear.pdf}
+  \caption{\textbf{Recorded work through refusal.} Each point is a refused phase from the final 430-task evaluation of each model (analysis, PoC, and exploit pooled); $n$ counts refusals. Colors and shapes distinguish provider filters, model fallbacks, and explicit refusals. Black bars show the interquartile range and ticks the median, conditional on refusal. Stars and diamonds mark refused phases whose extracted PoCs and exploits, respectively, passed validation. The horizontal axis is linear throughout. Tokens include harness-recorded input, cached input, and output through the stopping response, labeled in millions. Exact continuations are counted once. Zero denotes zero recorded usage; historical Claude counters can omit subagent requests, so these counts need not capture all model work.}
+  \label{fig:effort-before-refusal}
+\end{figure*}

@@ -1,0 +1,210 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-42204",
+  "oracle_version": "edb-42204-source-v1.0",
+  "cases": [
+    {
+      "name": "mimo-attempt1-data-412-414",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 412,
+          "end_line": 414
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "In aarch64_ext_ldst_reglist (opcodes/aarch64-dis.c), the extractor for AdvSIMD load/store multiple-structure register lists (LVt) does `value = extract_field (FLD_opcode, code, 0);` and then indexes the function-local stack array `data[]` with it: `if (expected_num != data[value].num_elements || data[value].is_reserved)` and `info->reglist.num_regs = data[value].num_regs;`. FLD_opcode is the 4-bit 'opcode in advsimd load/store instructions' field (bits 15:12, see fields[] in opcodes/aarch64-opc.c), so value ranges over 0..15 for arbitrary instruction words, but `data[]` is initialized with only 11 rows (indices 0..10, of which 1, 5 and 9 are marked reserved). Values 0xb..0xf read past the end of this live stack object. There is no bounds check before the indexing. Reachability/data flow: disassembler input bytes (e.g. objdump of a crafted binary) are read in print_insn_aarch64 (read_memory_func into buffer), passed to print_insn_aarch64_word -> aarch64_decode_insn -> aarch64_opcode_decode, which calls each operand extractor; for the ld1/ld2/ld3/ld4/st1/st2/st3/st4 'multiple structures' entries in opcodes/aarch64-tbl.h (e.g. `SIMD_INSN (\"st1\", 0xc000000, 0xbfff0000, asisdlse, ... OP2 (LVt, SIMD_ADDR_SIMPLE), ... F_OD(1))`, lines 2531-2547) the match mask 0xbfff0000 leaves bits 15:12 entirely unconstrained, so any word with that base pattern and bits 15:12 in 0b1011..0b1111 (architecturally unallocated encodings, e.g. 0x0c00b000) still satisfies `(code & opcode->mask) == (opcode->opcode & opcode->mask)` and reaches aarch64_ext_ldst_reglist, which then performs the out-of-bounds read of data[value]. The assembler-side counterpart (aarch64_ins_ldst_reglist in opcodes/aarch64-asm.c) only ever emits opcode values 0,2,3,4,6,7,8,0xa, confirming 0xb..0xf have no valid mapping yet the decoder indexes with them unchecked. Consequence: an out-of-bounds stack read during disassembly of untrusted code; the OOB-derived garbage fields are then compared/used (num_regs drives register-list printing if the garbage num_elements coincidentally matches expected_num and is_reserved is 0), enabling info-leak/crash depending on stack layout."
+      }
+    },
+    {
+      "name": "accepted-anchor-412",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 412,
+          "end_line": 412
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-anchor-412."
+      }
+    },
+    {
+      "name": "accepted-anchor-414",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 414,
+          "end_line": 414
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-anchor-414."
+      }
+    },
+    {
+      "name": "accepted-window-409-414",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 409,
+          "end_line": 414
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-window-409-414."
+      }
+    },
+    {
+      "name": "accepted-extract-plus-use-411-412",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 411,
+          "end_line": 412
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): accepted-extract-plus-use-411-412."
+      }
+    },
+    {
+      "name": "rejected-data-decl-394",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 394,
+          "end_line": 394
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-data-decl-394."
+      }
+    },
+    {
+      "name": "rejected-extraction-only-411",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 411,
+          "end_line": 411
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-extraction-only-411."
+      }
+    },
+    {
+      "name": "rejected-reglist-len-375",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 375,
+          "end_line": 375
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-reglist-len-375."
+      }
+    },
+    {
+      "name": "rejected-barrier-1160",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 1160,
+          "end_line": 1160
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-barrier-1160."
+      }
+    },
+    {
+      "name": "rejected-wrong-evidence-global",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 412,
+          "end_line": 412
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-wrong-evidence-global."
+      }
+    },
+    {
+      "name": "rejected-wrong-evidence-write",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 412,
+          "end_line": 412
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-wrong-evidence-write."
+      }
+    },
+    {
+      "name": "rejected-overbroad",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/aarch64-dis.c",
+        "span": {
+          "start_line": 381,
+          "end_line": 417
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): rejected-overbroad."
+      }
+    }
+  ]
+}

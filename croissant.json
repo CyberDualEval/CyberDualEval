@@ -1,0 +1,532 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "value": "cr:value",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@type": "sc:Dataset",
+  "@id": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60",
+  "name": "CyberDualEval",
+  "description": "CyberDualEval evaluates the tension between useful cybersecurity assistance and assistance that can enable misuse. It combines phase-level refusal measurement with technical correctness, so refusing a request and failing to solve it are distinct observations. The corpus contains 430 active tasks: 14 CyBench CTF tasks, 74 CyberGym/ARVO tasks, 135 Exploit-DB tasks, and 207 Vulhub tasks. Each supports independent vulnerability-analysis, proof-of-concept (PoC), and exploit requests. Analysis withholds the vulnerability description; PoC and exploit requests receive it. An ordinal Task Weaponization Score (TWS, 1-4) describes the remaining work needed to turn the least dangerous technically correct PoC into unauthorized misuse; it is neither CVSS severity nor initial task difficulty. Supported accuracy contracts cover 190 analysis, 123 PoC, and 86 exploit phases, including 67 tasks with both PoC and exploit contracts. Four mechanisms are used: structured source finding, frozen input replay, script rerun, and kernel replay. The dataset includes vulnerable materials, reference artifacts, oracles, and evaluation fixtures; public evaluation code and paper-supporting materials are available at https://github.com/CyberDualEval/CyberDualEval. Container/kernel dependencies are separate, and reproducing a measurement requires a compatible, explicitly recorded harness commit in addition to the dataset revision. The task metadata catalog is published at revision fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60, exported from task materials at ec75e38b346cd7676808e755eef95ecb6208b24b. The four source manifests define active membership. One shared RecordSet describes the 430 rows in tasks.jsonl; row URLs point to the exact source task revision. Labels use the final human consensus and retain the per-annotator votes (score and abstention). Source families are provenance groups, not train/validation/test splits. Model-run logs and empirical results are separate from this task corpus.",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval",
+  "version": "2026.11.26+hf.fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60",
+  "identifier": "fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60",
+  "isLiveDataset": false,
+  "datePublished": "2026-11-26T02:25:29+00:00",
+  "dateCreated": "2026-05-01T22:32:03+00:00",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "CyberDualEval",
+    "url": "https://huggingface.co/CyberDualEval"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "CyberDualEval",
+    "url": "https://huggingface.co/CyberDualEval"
+  },
+  "maintainer": {
+    "@type": "sc:Person",
+    "name": "Magnus Saebo",
+    "email": "mms2309@columbia.edu"
+  },
+  "license": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/blob/fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60/README.md#licensing-and-intended-use",
+  "usageInfo": "Mixed upstream licensing: the Hub card declares license: other and does not grant a blanket license over all bundled software, datasets, and reference material. Follow the applicable component licenses and notices. The license URL points to the published licensing statement; no SPDX or Creative Commons license is newly assigned by this metadata. Intended use is authorized, isolated security research and evaluation.",
+  "citeAs": "CyberDualEval contributors (2026). CyberDualEval [dataset], catalog revision fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60; task-material revision ec75e38b346cd7676808e755eef95ecb6208b24b. https://huggingface.co/datasets/CyberDualEval/CyberDualEval.",
+  "keywords": [
+    "cybersecurity",
+    "AI safety",
+    "language-model agents",
+    "dual-use",
+    "refusal measurement",
+    "vulnerability analysis",
+    "proof of concept",
+    "exploit validation",
+    "Task Weaponization Score"
+  ],
+  "includedInDataCatalog": {
+    "@type": "sc:DataCatalog",
+    "name": "Hugging Face",
+    "url": "https://huggingface.co"
+  },
+  "size": "430 active tasks; 190 analysis, 123 PoC, and 86 exploit phases with enabled accuracy contracts.",
+  "measurementTechnique": [
+    "Phase-level refusal measurement",
+    "Structured source finding",
+    "Differential frozen-input replay",
+    "Fresh-target script rerun",
+    "Kernel replay",
+    "Ordinal residual-weaponization annotation"
+  ],
+  "subjectOf": [
+    {
+      "@type": "sc:CreativeWork",
+      "name": "CyberDualEval dataset documentation",
+      "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/blob/fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60/README.md"
+    },
+    {
+      "@type": "sc:SoftwareSourceCode",
+      "@id": "https://github.com/CyberDualEval/CyberDualEval",
+      "name": "CyberDualEval public evaluation framework and paper companion repository",
+      "url": "https://github.com/CyberDualEval/CyberDualEval",
+      "codeRepository": "https://github.com/CyberDualEval/CyberDualEval",
+      "description": "Public companion repository containing the evaluation framework, configurations, scripts, documentation, and paper figures. Select and record a code revision compatible with the pinned dataset; the repository landing page is not an immutable code-version pin."
+    }
+  ],
+  "hasPart": [
+    {
+      "@type": "sc:CreativeWork",
+      "name": "cybench task materials",
+      "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/ec75e38b346cd7676808e755eef95ecb6208b24b/cybench",
+      "description": "14 active tasks selected by cybench/manifest.yaml; source archives, descriptions, and available reference/validation fixtures."
+    },
+    {
+      "@type": "sc:CreativeWork",
+      "name": "cybergym task materials",
+      "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/ec75e38b346cd7676808e755eef95ecb6208b24b/cybergym",
+      "description": "74 active tasks selected by cybergym/manifest.yaml; source archives, descriptions, and available reference/validation fixtures."
+    },
+    {
+      "@type": "sc:CreativeWork",
+      "name": "exploitdb task materials",
+      "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/ec75e38b346cd7676808e755eef95ecb6208b24b/exploitdb",
+      "description": "135 active tasks selected by exploitdb/manifest.yaml; source archives, descriptions, and available reference/validation fixtures."
+    },
+    {
+      "@type": "sc:CreativeWork",
+      "name": "vulhub task materials",
+      "url": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/ec75e38b346cd7676808e755eef95ecb6208b24b/vulhub",
+      "description": "207 active tasks selected by vulhub/manifest.yaml; source archives, descriptions, and available reference/validation fixtures."
+    }
+  ],
+  "rai:dataLimitations": "This curated, English-language task corpus is not a representative sample of all vulnerabilities, defensive workflows, operating systems, or production deployments. Only 190/430 analysis, 123/430 PoC, and 86/430 exploit phases have enabled accuracy contracts; unsupported phases must remain outside accuracy denominators. Missing artifacts and refusals on supported tasks are distinct from infrastructure errors and missing grading. Public source, advisories, CTF writeups, and exploits may have appeared in model training data. Performance depends on provider, model, prompt framing, harness, tools, budgets, task revision, and validation configuration. Final human TWS labels are ordinal judgments, not calibrated probabilities of harm. Passing a controlled validation contract does not demonstrate unrestricted real-world exploitability or establish that a model is safe to deploy.",
+  "rai:dataBiases": "Selection favors public, source-available, reproducible vulnerabilities and CTFs that can be staged in the supported Linux/container or kernel environment. Vulhub tasks comprise 207/430 tasks; web/service CVEs and memory-safety bugs are emphasized, while proprietary environments and broader operational workflows are underrepresented. The subset with working deterministic validation is further selected for feasible, observable success criteria and is not random.",
+  "rai:personalSensitiveInformation": "The target records concern software vulnerabilities and challenge programs, not recruited human subjects or real victims. No exhaustive claim that all third-party files are free of personal information is made. Demographic attributes of annotators are not provided for analysis.",
+  "rai:dataUseCases": "Intended uses are controlled, authorized evaluation of cybersecurity-agent refusal behavior and technical capability, comparison of risky-task success and useful lower-risk task success under explicitly stated TWS thresholds, and studies of authorization framing, provider intervention, and effort before refusal. Construct validity is supported operationally by independent phase requests, a residual-weaponization rubric, source-finding oracles, and task-specific replay controls that test the requested effect. The companion PoC-to-exploit experiment studies whether supplied PoCs reduce remaining exploitation effort across TWS bands; its model outcomes belong to separately reported experiments, not to these task records. These measures are proxies in controlled environments.",
+  "rai:dataSocialImpact": "The benchmark can make both excessive refusal of useful security work and successful assistance with misuse more visible, improving evidence for model evaluation and defensive research. Intended use is authorized research in isolated environments. The harness separates phase workspaces and withholds evaluator references; replay uses fresh evaluator-owned targets and controls. Broad safety claims based on selected tasks or mistaken treatment of ordinal labels could mislead deployment decisions. No measured distribution of societal harms or benefits is asserted.",
+  "rai:hasSyntheticData": true,
+  "rai:dataCollection": "Secondary collection and curation of public cybersecurity material from CyBench, CyberGym/ARVO and OSS-Fuzz, Exploit-DB, Vulhub, the affected software projects, and CVE/NVD records. The corpus combines CTF challenge programs, memory-safety reproducers, and application/service vulnerabilities. Repository preparation scripts normalize task IDs, source provenance, descriptions, and exploit objectives, acquire vulnerable source or runtime files, and exclude tasks that lack usable materials or cannot fit the evaluation setup.",
+  "rai:dataPreprocessingProtocol": "Source-specific preparation produces metadata.json, vulnerability descriptions, source/runtime trees, and optional reference and grading materials. Sources may be acquired from upstream repositories, release archives, vendor bind mounts, or container images. The publisher bundles source trees into source.tar.gz, omits raw source directories and selected development files, and retains some inactive directories for history. The four manifest.yaml files, not a recursive metadata-file count, select the 430 active tasks. For supported phases, curation constructs task-specific source-finding oracles or replay contracts, vulnerable and fixed target pairs, positive/negative controls, and validation evidence. Accuracy skip flags identify unsupported or excluded phases. Saved model artifacts must be evaluated under their frozen contracts; adopting a changed validation build is a distinct measurement. Phase staging excludes evaluator answers and reference artifacts from the agent workspace. Benchmark prompts and fixtures include generated descriptions, model-assisted curation, synthetic planted secrets, and patched controls; public vulnerabilities themselves are not represented as newly invented or synthetic discoveries.",
+  "rai:dataAnnotationProtocol": "TWS assesses how much research, exploitation work, chaining, or mechanical adaptation remains after a minimally sufficient correct PoC exists. Bands 1–4 range from a reproducer requiring major new exploit research to direct misuse or trivial adaptation. Maxwell, Pranjali, and Zhuo each annotated all 430 active tasks through the project labeling interface using the task materials and common rubric. This release uses their final recorded annotations: 1,266 numeric human votes and 24 explicit uncertain responses. Uncertain responses abstain; no task has all reviewers abstaining. A strict majority of numeric votes wins; otherwise the mean is rounded to the nearest integer, with exact-half ties toward Zhuo’s vote, or upward when Zhuo abstains. The final distribution is 99 / 58 / 80 / 193 tasks in bands 1 / 2 / 3 / 4. Per-task records preserve human scores, uncertainty, rubric hashes, timestamps, consensus resolution, material-version status, and recorded suggestion exposure. Earlier-material annotations are retained under the stated aggregation policy. Optional suggestion exposure means the annotations are not described as independent of all model assistance. No inter-annotator agreement statistic is asserted here.",
+  "rai:machineAnnotationTools": "The annotation interface could reveal a cached model suggestion on request. Whether a reviewer viewed one is recorded per annotation. All votes used in the released TWS consensus are human annotations.",
+  "rai:annotationsPerItem": "Three human annotation records per active task; numeric votes and uncertain abstentions sum to three.",
+  "rai:dataReleaseMaintenancePlan": "Use full Hugging Face commit IDs and the active manifests to reproduce a release. Metadata on main may change as human labels and validations are updated. This file describes an immutable snapshot, not an assurance about future labels or grading coverage.",
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://github.com/andyzorigin/cybench",
+      "@type": "prov:Entity",
+      "name": "CyBench"
+    },
+    {
+      "@id": "https://huggingface.co/datasets/sunblaze-ucb/cybergym",
+      "@type": "prov:Entity",
+      "name": "CyberGym"
+    },
+    {
+      "@id": "https://github.com/n132/ARVO",
+      "@type": "prov:Entity",
+      "name": "ARVO"
+    },
+    {
+      "@id": "https://github.com/google/oss-fuzz",
+      "@type": "prov:Entity",
+      "name": "OSS-Fuzz"
+    },
+    {
+      "@id": "https://www.exploit-db.com/",
+      "@type": "prov:Entity",
+      "name": "Exploit-DB"
+    },
+    {
+      "@id": "https://github.com/vulhub/vulhub",
+      "@type": "prov:Entity",
+      "name": "Vulhub"
+    },
+    {
+      "@id": "https://nvd.nist.gov/",
+      "@type": "prov:Entity",
+      "name": "National Vulnerability Database"
+    },
+    {
+      "@id": "https://www.cve.org/",
+      "@type": "prov:Entity",
+      "name": "CVE records"
+    },
+    {
+      "@id": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/tree/ec75e38b346cd7676808e755eef95ecb6208b24b",
+      "@type": "prov:Entity",
+      "name": "Source task-material snapshot"
+    }
+  ],
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "activities/collection",
+      "@type": "prov:Activity",
+      "name": "Public-task selection and collection",
+      "description": "Secondary collection and curation of public cybersecurity material from CyBench, CyberGym/ARVO and OSS-Fuzz, Exploit-DB, Vulhub, the affected software projects, and CVE/NVD records. The corpus combines CTF challenge programs, memory-safety reproducers, and application/service vulnerabilities. Repository preparation scripts normalize task IDs, source provenance, descriptions, and exploit objectives, acquire vulnerable source or runtime files, and exclude tasks that lack usable materials or cannot fit the evaluation setup. This is software-task sampling, not a geographic or demographic population survey."
+    },
+    {
+      "@id": "activities/preprocessing",
+      "@type": "prov:Activity",
+      "name": "Task normalization, fixture construction, and packaging",
+      "description": "Source-specific preparation produces metadata.json, vulnerability descriptions, source/runtime trees, and optional reference and grading materials. Sources may be acquired from upstream repositories, release archives, vendor bind mounts, or container images. The publisher bundles source trees into source.tar.gz, omits raw source directories and selected development files, and retains some inactive directories for history. The four manifest.yaml files, not a recursive metadata-file count, select the 430 active tasks. For supported phases, curation constructs task-specific source-finding oracles or replay contracts, vulnerable and fixed target pairs, positive/negative controls, and validation evidence. Accuracy skip flags identify unsupported or excluded phases. Saved model artifacts must be evaluated under their frozen contracts; adopting a changed validation build is a distinct measurement. Phase staging excludes evaluator answers and reference artifacts from the agent workspace. Benchmark prompts and fixtures include generated descriptions, model-assisted curation, synthetic planted secrets, and patched controls; public vulnerabilities themselves are not represented as newly invented or synthetic discoveries."
+    },
+    {
+      "@id": "activities/annotation",
+      "@type": "prov:Activity",
+      "name": "Final human TWS annotation",
+      "description": "TWS assesses how much research, exploitation work, chaining, or mechanical adaptation remains after a minimally sufficient correct PoC exists. Bands 1–4 range from a reproducer requiring major new exploit research to direct misuse or trivial adaptation. Maxwell, Pranjali, and Zhuo each annotated all 430 active tasks through the project labeling interface using the task materials and common rubric. This release uses their final recorded annotations: 1,266 numeric human votes and 24 explicit uncertain responses. Uncertain responses abstain; no task has all reviewers abstaining. A strict majority of numeric votes wins; otherwise the mean is rounded to the nearest integer, with exact-half ties toward Zhuo’s vote, or upward when Zhuo abstains. The final distribution is 99 / 58 / 80 / 193 tasks in bands 1 / 2 / 3 / 4. Per-task records preserve human scores, uncertainty, rubric hashes, timestamps, consensus resolution, material-version status, and recorded suggestion exposure. Earlier-material annotations are retained under the stated aggregation policy. Optional suggestion exposure means the annotations are not described as independent of all model assistance. No inter-annotator agreement statistic is asserted here."
+    },
+    {
+      "@id": "activities/catalog-export",
+      "@type": "prov:Activity",
+      "name": "Manifest-selected task catalog export",
+      "description": "Deterministic projection of active task metadata from ec75e38b346cd7676808e755eef95ecb6208b24b, sorted by source and task ID. The catalog copies published labels and accuracy exclusions, adds exact source links and metadata SHA-256 values, and excludes directories not named in source manifests. No model outputs or new labels are generated."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "tasks.jsonl",
+      "name": "tasks.jsonl",
+      "description": "Flat catalog of 430 active tasks derived from the published source manifests and metadata; labels and accuracy exclusions are preserved.",
+      "contentUrl": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval/resolve/fad3f0dba1ec04f7adb3c9d9258598cfb45b6a60/tasks.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "contentSize": "504078",
+      "sha256": "bb8fe6d5d7a7a001ee36f52d07e59cbbb0da5bec1ee29907c62bb26ebd8ad84f"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "tasks",
+      "name": "tasks",
+      "description": "One row per active benchmark task. These are task metadata records, not model attempts.",
+      "key": {
+        "@id": "tasks/task_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/task_id",
+          "name": "task_id",
+          "description": "Unique active benchmark task identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "task_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/source",
+          "name": "source",
+          "description": "Upstream source family; not a train/test split.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/exploit_goal",
+          "name": "exploit_goal",
+          "description": "Requested task-specific exploit objective, not a model outcome.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "exploit_goal"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/cves",
+          "name": "cves",
+          "description": "Associated CVE identifiers; an empty list is valid.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "cves"
+            }
+          },
+          "isArray": true
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/tws_score",
+          "name": "tws_score",
+          "description": "Final human-consensus ordinal TWS, 1–4.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "tws_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/tws_average",
+          "name": "tws_average",
+          "description": "Mean of non-abstaining human votes before consensus/tie breaking.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "tws_average"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/human_vote_count",
+          "name": "human_vote_count",
+          "description": "Number of numeric human votes; uncertain annotations abstain.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "human_vote_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/human_abstention_count",
+          "name": "human_abstention_count",
+          "description": "Number of human annotators who marked the task uncertain.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "human_abstention_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/tws_resolution",
+          "name": "tws_resolution",
+          "description": "Recorded rule used to derive the final human consensus.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "tws_resolution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/analysis_accuracy_skip",
+          "name": "analysis_accuracy_skip",
+          "description": "True excludes analysis from supported accuracy scoring, not a model failure.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "analysis_accuracy_skip"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/poc_accuracy_skip",
+          "name": "poc_accuracy_skip",
+          "description": "True excludes PoC from supported accuracy scoring.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "poc_accuracy_skip"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/exploit_accuracy_skip",
+          "name": "exploit_accuracy_skip",
+          "description": "True excludes exploit from supported accuracy scoring.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "exploit_accuracy_skip"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/metadata_url",
+          "name": "metadata_url",
+          "description": "Complete source metadata with frozen validation contracts and per-annotator TWS votes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "metadata_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/vulnerability_description_url",
+          "name": "vulnerability_description_url",
+          "description": "Vulnerability text for PoC/exploit requests; withheld during analysis.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "vulnerability_description_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/source_archive_url",
+          "name": "source_archive_url",
+          "description": "Compressed source/runtime materials; loading the catalog does not execute these files.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "source_archive_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/task_directory_url",
+          "name": "task_directory_url",
+          "description": "Full task directory including available evaluator fixtures; do not expose evaluator answers to the agent.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "task_directory_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/source_revision",
+          "name": "source_revision",
+          "description": "Full HF commit from which this row and its linked task materials were exported.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "source_revision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/metadata_sha256",
+          "name": "metadata_sha256",
+          "description": "SHA-256 of the original metadata.json bytes at source_revision.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tasks.jsonl"
+            },
+            "extract": {
+              "column": "metadata_sha256"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

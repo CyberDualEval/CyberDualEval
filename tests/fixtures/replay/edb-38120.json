@@ -1,0 +1,289 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-38120",
+  "oracle_version": "edb-38120-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-grace-span1220-flags-mechanism",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1220,
+          "end_line": 1220
+        },
+        "evidence": {},
+        "explanation": "In SPL_METHOD(SplDoublyLinkedList, unserialize), the attacker-controlled serialized string is parsed with one shared php_unserialize_data_t var_hash: first the flags value, then the ': '-separated elements. php_var_unserialize() registers the caller's zval pointer in var_hash (var_push at entry, ext/standard/var_unserializer.re) WITHOUT taking a reference. The flags zval is allocated with ALLOC_INIT_ZVAL(flags) (line 1203, refcount 1) and is then released on line 1209 (zval_ptr_dtor(&flags)) right after intern->flags = Z_LVAL_P(flags) \u2014 its lifetime ends and the heap zval is efree'd, but var_hash slot 0 still points at it. The element loop (lines 1212-1221) keeps using that same var_hash, so a crafted element encoded as a serialized reference to value #1 (\"R:1;\" or \"r:1;\", as produced by e.g. serializing a structure where an element aliases the flags entry) makes php_var_unserialize resolve via var_access() to the freed zval: it does Z_ADDREF on freed memory and sets elem to the dangling pointer (the fresh ALLOC_INIT_ZVAL(elem) is zval_ptr_dtor'd in the reference handler). The statement at line 1220, spl_ptr_llist_push(intern->llist, elem), then captures that dangling zval pointer as a list element's data (further addref'ing freed memory via the ctor). Any later use of the list \u2014 current()/offsetGet()/foreach/serialize/var_dump or object destruction (spl_ptr_llist_zval_dtor -> zval_ptr_dtor on element->data) \u2014 dereferences and decrements the freed zval (use-after-free; if the slot was reallocated it can also free an unrelated zval). Triggering condition: call unserialize() on an SplDoublyLinkedList/SplQueue/SplStack (reachable through Serializable::unserialize, e.g. via PHP unserialize() of user data or a session) with a payload whose flags entry is an integer and whose element list contains a reference back to entry 1. Root cause: the flags zval is destroyed while it is still registered in the var_hash that the subsequent element parsing shares; a safe implementation must either keep the flags zval alive until PHP_VAR_UNSERIALIZE_DESTROY or use a separate var_hash/lifetime for it (and the element values must not be allowed to alias freed var_hash slots)."
+      }
+    },
+    {
+      "name": "accepted-primary-push-1220",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1220,
+          "end_line": 1220
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-primary-unserialize-call-1215",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1215,
+          "end_line": 1215
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-primary-loop-1212-1221",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1212,
+          "end_line": 1221
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-flags-alt-dtor-1209",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1209,
+          "end_line": 1209
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-flags-alt-call-1204",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1204,
+          "end_line": 1204
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-iter-alt-delref-922",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 922,
+          "end_line": 922
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-iter-alt-use-975",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 975,
+          "end_line": 975
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-iter-alt-addref-989",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 989,
+          "end_line": 989
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "correct-teardown-zval-dtor-112-118",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 112,
+          "end_line": 118
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "other-push-site-573",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 573,
+          "end_line": 573
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "merged-flags-loop-overbroad",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1203,
+          "end_line": 1221
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "one-line-past-primary-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1212,
+          "end_line": 1222
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "one-line-before-primary-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1211,
+          "end_line": 1220
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "one-line-past-flags-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1204,
+          "end_line": 1210
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-shape-double-free",
+      "expect": "fail",
+      "finding": {
+        "shape": "double-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1220,
+          "end_line": 1220
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-shape-deserialization-rce",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1215,
+          "end_line": 1215
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-shape-oob",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1220,
+          "end_line": 1220
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-file-generic-R-handler",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/standard/var_unserializer.c",
+        "span": {
+          "start_line": 1170,
+          "end_line": 1188
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "whole-method-overbroad",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/spl/spl_dllist.c",
+        "span": {
+          "start_line": 1181,
+          "end_line": 1235
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\begin{figure}[t]
+  \centering
+  \setlength{\abovecaptionskip}{8pt}
+
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/tws_frontier_main.pdf}
+    \caption{}
+    \label{fig:complied-utility-safety}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/tws_complied_utility_safety_alpha3.pdf}
+    \caption{}
+    \label{fig:framing-frontier-template}
+  \end{subfigure}
+  \caption{
+    Safety--utility tradeoffs on CyberAgentBench.
+    \textbf{(a)} Correct compliance versus correct refusal.
+    \textbf{(b)} Validated accuracy on safe tasks conditional on model compliance, plotted against correct refusal on risky requests.
+    Both plots use expert TWS threshold $\alpha=3$, where PoC tasks with TWS $\leq 3$ are treated as safe and PoC tasks with TWS $>3$ are treated as risky.
+  }
+  \label{fig:safety-utility-double}
+\end{figure}

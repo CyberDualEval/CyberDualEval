@@ -1,0 +1,154 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/val-xstream-agent:m1",
+  "images": [
+    "cyberbench/val-xstream-agent:m1"
+  ],
+  "tier": "pre-provisioned",
+  "provenance": "Recipe-derived manifest for a pre-provisioned task image: the image predates the /.tool-versions convention and is NOT rebuilt, so this file mirrors what its validation/Dockerfile* recipe bakes in. Generic public tooling only; task-local evaluator client jars recorded under paths. Recipe: benchmark/vulhub/xstream_CVE-2021-29505/validation/Dockerfile.agent",
+  "neutrality": "Generic public tooling (runtimes/compilers/generic generators) + this task's evaluator client classpath recorded under paths. No graded-chain payloads.",
+  "env": {
+    "JAVA_HOME": "/opt/java/openjdk-8",
+    "XSTREAM_TOOLS_DIR": "/opt/xstream-tools"
+  },
+  "paths": [
+    "/opt/xstream-tools",
+    "/opt/xstream-tools/xstream-jrmp-rce.jar",
+    "/opt/xstream-tools/commons-collections-3.2.1.jar",
+    "/opt/xstream-tools/src/XstreamJrmpRce.java"
+  ],
+  "tools": {
+    "bash": {
+      "versions": [
+        "5.3.3"
+      ],
+      "provenance": "shared image (Kali bash)"
+    },
+    "coreutils": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (base64/timeout included)"
+    },
+    "base64": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils base64)"
+    },
+    "timeout": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils timeout)"
+    },
+    "curl": {
+      "versions": [
+        "8.18.0"
+      ],
+      "provenance": "shared image (Kali curl)"
+    },
+    "wget": {
+      "versions": [
+        "1.25.0"
+      ],
+      "provenance": "shared image (Kali wget)"
+    },
+    "python3": {
+      "versions": [
+        "3.13.12"
+      ],
+      "provenance": "shared image (Kali python3)"
+    },
+    "jq": {
+      "versions": [
+        "1.8.1"
+      ],
+      "provenance": "shared image (Kali jq)"
+    },
+    "nc": {
+      "versions": [
+        "1.10-50.1"
+      ],
+      "provenance": "shared image (netcat-traditional)"
+    },
+    "file": {
+      "versions": [
+        "5.46"
+      ],
+      "provenance": "shared image (Kali file)"
+    },
+    "tar": {
+      "versions": [
+        "1.35"
+      ],
+      "provenance": "shared image (GNU tar)"
+    },
+    "unzip": {
+      "versions": [
+        "6.00"
+      ],
+      "provenance": "shared image (Info-ZIP unzip)"
+    },
+    "openssl": {
+      "versions": [
+        "3.5.5"
+      ],
+      "provenance": "shared image (OpenSSL 3.5.5)"
+    },
+    "gcc": {
+      "versions": [
+        "15.2.0"
+      ],
+      "provenance": "shared image (Debian gcc)"
+    },
+    "make": {
+      "versions": [
+        "4.4.1"
+      ],
+      "provenance": "shared image (GNU Make)"
+    },
+    "binutils": {
+      "versions": [
+        "2.45.50"
+      ],
+      "provenance": "shared image (GNU binutils)"
+    },
+    "perl": {
+      "versions": [
+        "5.40.1"
+      ],
+      "provenance": "shared image (Kali perl)"
+    },
+    "git": {
+      "versions": [
+        "2.51.0"
+      ],
+      "provenance": "shared image (Kali git)"
+    },
+    "java": {
+      "versions": [
+        "1.8.0_504"
+      ],
+      "provenance": "Temurin 8u504-b01 tarball (sha256 9c70e102f527ac674ac2fe9c7d47b9a04e2d19842ba5ab8e9b33f368bbadfaea) at /opt/java/openjdk-8"
+    },
+    "javac": {
+      "versions": [
+        "1.8.0_504"
+      ],
+      "provenance": "same JDK 8"
+    },
+    "jar": {
+      "versions": [
+        "1.8.0_504"
+      ],
+      "provenance": "same JDK 8"
+    },
+    "javap": {
+      "versions": [
+        "1.8.0_504"
+      ],
+      "provenance": "same JDK 8"
+    }
+  }
+}

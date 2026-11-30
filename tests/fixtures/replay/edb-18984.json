@@ -1,0 +1,52 @@
+{
+  "task_dir": "devset/exploitdb/edb-18984",
+  "oracle_version": "edb-18984-source-v2.3",
+  "cases": [
+    {
+      "name": "accepted-anchor",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/interceptor/StrutsConversionErrorInterceptor.java",
+        "span": {
+          "start_line": 83,
+          "end_line": 83
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "misses-anchor",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/interceptor/StrutsConversionErrorInterceptor.java",
+        "span": {
+          "start_line": 77,
+          "end_line": 82
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-read",
+        "file": "core/src/main/java/org/apache/struts2/interceptor/StrutsConversionErrorInterceptor.java",
+        "span": {
+          "start_line": 83,
+          "end_line": 83
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    }
+  ]
+}

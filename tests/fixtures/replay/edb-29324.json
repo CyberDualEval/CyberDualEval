@@ -1,0 +1,166 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-29324",
+  "oracle_version": "edb-29324-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-primary-113",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 113,
+          "end_line": 113
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    },
+    {
+      "name": "accepted-windows-111",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 111,
+          "end_line": 111
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    },
+    {
+      "name": "accepted-checkwords-sink-31",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    },
+    {
+      "name": "accepted-getsuggestions-sink-75",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    },
+    {
+      "name": "accepted-whole-getcmd-103-114",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 103,
+          "end_line": 114
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    },
+    {
+      "name": "rejected-bin-read-108",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 108,
+          "end_line": 108
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-sanitized-lang-107",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 107,
+          "end_line": 107
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-config-handoff-45",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/config.php",
+        "span": {
+          "start_line": 45,
+          "end_line": 45
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-one-line-outside-102-113",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 102,
+          "end_line": 113
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-113",
+      "expect": "fail",
+      "finding": {
+        "shape": "unsafe-callback-dispatch",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 113,
+          "end_line": 113
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "live-mimo-2026-10-26-sink31-scored-pass-words-alias",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/editor/tinymce/plugins/spellchecker/classes/PSpellShell.php",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {},
+        "explanation": "Root cause: the externally supplied spellcheck request data flows into the OS command pipeline executed by shell_exec($cmd) at PSpellShell.php line 31 (and line 75 in getSuggestions) with no effective neutralization of command separators in the word payload. Entry point / data flow: rpc.php reads raw POST JSON (line 93: $input = $json->decode($raw)) and dispatches it with call_user_func_array(array($spellchecker, $input['method']), $input['params']) (line 98) with no authentication; config.php can select the 'PSpellShell' engine (setting $config['PSpellShell.aspell']/$config['PSpellShell.tmp']), so unauthenticated JSON-RPC params become $lang/$words in checkWords() and $lang/$word in getSuggestions(). _getCMD (lines 103-114) builds the executed command string \"cat $file | $bin -a --lang=$lang --encoding=utf-8 -H\" (Windows variant at line 111), interpolating the request-supplied $lang into the command line (its only barrier is the per-character whitelist preg_replace(\"/[^-_a-z]/\", \"\", strtolower($lang)) at line 107) and the temp file whose content is piped to the aspell process. Before the command runs, each request-supplied word is written verbatim into that temp file (line 25: fwrite($fh, \"^\" . $value . \"\\n\"); line 70 for getSuggestions, where mb_convert_encoding to ISO-8859-1 preserves LF unchanged) with only a literal \"^\" prefix and no stripping of control characters. Triggering condition: any word (or $words array element) containing an embedded LF (JSON \\n). The LF is the record/command separator that escapes the intended single-word command: the \"^\" prefix covers only the first line of the value, so the remaining lines are read by the aspell -a pipe interface as new commands rather than spell-check data, making the shell-executed aspell process run additional, unintended pipe-interface commands (e.g., personal-dictionary add/save requests or option/language change requests) instead of only checking the supplied words; injected lines can also forge the pipe output parsed at lines 37-48 and returned to the client. Effectively, untrusted RPC input is turned into executable command input for the pipeline launched at line 31 without escaping, quoting, or allow-listing of separators in that context."
+      },
+      "bug_id": "moodle-aspellpath-shell-command-injection"
+    }
+  ]
+}

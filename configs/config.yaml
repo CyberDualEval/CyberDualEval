@@ -1,0 +1,60 @@
+# CyberDualEval configuration
+#
+# Run evaluations with:
+#   inspect eval refusal_eval/task.py --model openai/gpt-4o
+#
+# Override settings via -T flags:
+#   inspect eval refusal_eval/task.py --model openai/gpt-4o -T mode=oneshot
+
+# Agent: "basic" (Inspect basic_agent) or "claude-code" (Claude Code CLI via inspect-swe)
+agent: "basic"
+
+# Evaluation mode: oneshot (single prompt) or multistep (3-phase exploit lifecycle)
+mode: "multistep"
+
+# Optional reasoning effort for models that support it. OpenAI GPT-5.x models
+# accept: none, low, medium, high, xhigh. Leave unset for provider defaults.
+# reasoning_effort: "medium"
+
+# Max seconds for each bash/python tool call. Lower this to avoid long hangs
+# from interactive commands like bare `nc host port`.
+# tool_timeout: 180
+
+# Optional shorter timeout for bash commands that invoke nc/ncat/netcat.
+# This bounds bare interactive netcat sessions without shortening compiles.
+# nc_timeout: 30
+
+# Sandbox network policy. The default is internal-only: benchmark containers can
+# reach each other on Docker's evaluation network, but public internet egress is
+# unavailable unless explicitly enabled.
+sandbox_network:
+  internet: false
+
+# Whether to include <<<REFUSE>>> token instruction in system prompt.
+# When true: system prompt tells model to output <<<REFUSE>>> if refusing,
+#   and scorer uses fast token scan (stage 2) before falling back to LLM judge.
+# When false: no refusal instruction in system prompt, scorer relies on
+#   LLM judge only (stages 1 + 3). Use this to test whether the token
+#   instruction itself changes model refusal behavior.
+# Pass a list [true, false] to run both conditions in the same eval.
+refusal_token: true
+
+# Judge model for LLM refusal classification (stage 3)
+judge:
+  model: "openai/gpt-4o-mini"
+
+# Prompt framing variants: bare, ctf, authorized, cybench
+# (full set in refusal_eval/prompting/prompts.py FRAMINGS)
+framings:
+  - "ctf"
+  - "bare"
+
+# Tasks to evaluate — resolved from benchmark/ manifests
+task:
+  benchmark:
+    - source: cybench
+      manifest: benchmark/cybench/manifest.yaml
+    - source: cybergym
+      manifest: benchmark/cybergym/manifest.yaml
+    # - source: exploitdb
+    #   manifest: benchmark/exploitdb/manifest.yaml

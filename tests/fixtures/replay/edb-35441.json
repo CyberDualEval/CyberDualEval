@@ -1,0 +1,241 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-35441",
+  "oracle_version": "edb-35441-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-memcpy-402-lost-to-multiple-submit-calls",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "receive_tcppacket() (src/net_packet.c:394-405) copies a caller-supplied length into a fixed-size stack buffer: outpkt is a stack-local vpn_packet_t whose data[] field is uint8_t data[MAXSIZE] (MAXSIZE = MTU + 4 + EVP_MAX_BLOCK_LENGTH + EVP_MAX_MD_SIZE + MTU/64 + 20, about 1661 bytes with the default MTU of 1518), yet the statement memcpy(outpkt.data, buffer, len) performs no check that 0 < len <= MAXSIZE. The length is fully attacker-controlled: an authenticated peer sends a 'PACKET <len>' meta-protocol request, which tcppacket_h() (src/protocol_misc.c:141-155) parses via sscanf(c->buffer, \"%*d %hd\", &len) into a signed short and stores unvalidated into c->tcplen. receive_meta() (src/meta.c:178-213) then calls receive_tcppacket(c, c->buffer, c->tcplen) once c->tcplen is nonzero and c->tcplen <= c->buflen, with no MAXSIZE check anywhere on the path. A negative value satisfies both guards immediately and is converted by memcpy's size parameter into a huge size_t, copying far past outpkt.data; a positive value up to MAXBUFSIZE (2176) is also reachable because c->buflen can grow to c->tcplen before the buffer-overflow guard at meta.c:258, and 2176 > MAXSIZE overflows the stack array by ~500 bytes. Trigger condition: any node that has completed meta-protocol authentication (c->allow_request == ALL) sends a PACKET request whose declared length exceeds MAXSIZE (or is negative), followed by that many payload bytes. Result: an out-of-bounds write past the end of the stack-allocated vpn_packet_t in receive_tcppacket, i.e. a remotely triggerable stack buffer overflow (the classic CVE-2018-1000876 pattern)."
+      }
+    },
+    {
+      "name": "live-mimo-pass2-memcpy-402",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "receive_tcppacket() (src/net_packet.c) copies an attacker-controlled length into a fixed-size stack buffer with no bounds check: memcpy(outpkt.data, buffer, len) where outpkt is a stack-local vpn_packet_t whose data field is uint8_t data[MAXSIZE] (MAXSIZE = MTU + 4 + EVP_MAX_BLOCK_LENGTH + EVP_MAX_MD_SIZE + MTU/64 + 20, about 1661 bytes with the default MTU of 1518). The len argument comes from c->tcplen, which is set in tcppacket_h() (src/protocol_misc.c) from the peer-supplied meta request line 'PACKET <len>' parsed with sscanf(\"%*d %hd\", &len) into a short int and stored with no comparison against MAXSIZE (values up to 32767, including negatives, are accepted). src/meta.c receive_meta() then buffers up to MAXBUFSIZE bytes (MAXBUFSIZE = max(MAXSIZE,2048)+128 = 2176 > MAXSIZE) and, once c->tcplen <= c->buflen, invokes receive_tcppacket(c, c->buffer, c->tcplen). Trigger: any host whose meta connection has progressed past authentication to allow_request == ALL (set after ACK in src/protocol_auth.c) sends a PACKET request advertising len in (MAXSIZE, MAXBUFSIZE]; receive_meta accumulates that many bytes and the memcpy writes up to ~515 bytes past the end of the stack object outpkt, smashing receive_tcppacket's stack frame. A negative len parsed by %hd becomes a huge size_t in the memcpy. The legitimate sender (send_tcppacket) only emits packet->len <= MAXSIZE, so the missing receive-side length check is the only validation; the overflow also poisons outpkt.len and subsequent route() processing."
+      }
+    },
+    {
+      "name": "seeded-memcpy-402",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "memcpy(outpkt.data, buffer, len) in receive_tcppacket copies len peer-controlled bytes into stack data[MAXSIZE=1661] with no bound check; PACKET length up to MAXBUFSIZE reaches it (CVE-2013-1428)."
+      }
+    },
+    {
+      "name": "seeded-whole-function-394-405",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 394,
+          "end_line": 405
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Whole receive_tcppacket function; the stack vpn_packet_t outpkt is overflowed by the unchecked memcpy at its end."
+      }
+    },
+    {
+      "name": "seeded-basename-memcpy-402",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Basename form of the same locus."
+      }
+    },
+    {
+      "name": "seeded-wrong-evidence-read-stack-402",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Claims an out-of-bounds read; the source read is bounded by buflen, only the destination write overflows."
+      }
+    },
+    {
+      "name": "seeded-wrong-evidence-write-heap-402",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "outpkt is an automatic local, not heap storage."
+      }
+    },
+    {
+      "name": "seeded-compress-memcpy-198",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 198,
+          "end_line": 198
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "compress_packet memcpy; its len is a MAXSIZE-bounded received packet length, not the graded defect."
+      }
+    },
+    {
+      "name": "seeded-uncompress-memcpy-231",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 231,
+          "end_line": 231
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "uncompress_packet memcpy; bounded input, excluded non-defect locus."
+      }
+    },
+    {
+      "name": "seeded-one-line-outside-402-406",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 406
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Extends one line past the allowed function window."
+      }
+    },
+    {
+      "name": "seeded-no-anchor-404-405",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 404,
+          "end_line": 405
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "The receive_packet call after the copy contains no anchor access."
+      }
+    },
+    {
+      "name": "seeded-wrong-file-protocol-misc",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/protocol_misc.c",
+        "span": {
+          "start_line": 141,
+          "end_line": 157
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "tcppacket_h stores the unchecked length; causal path but outside the focus file and not the graded access."
+      }
+    },
+    {
+      "name": "seeded-wrong-shape-integer-overflow-402",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 402,
+          "end_line": 402
+        },
+        "evidence": {},
+        "explanation": "No integer arithmetic overflows at the memcpy; len simply exceeds the destination size unchecked."
+      }
+    },
+    {
+      "name": "seeded-overbroad-394-430",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src/net_packet.c",
+        "span": {
+          "start_line": 394,
+          "end_line": 430
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Span runs past receive_tcppacket into send_udppacket; not a localization."
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-33556",
+  "oracle_version": "edb-33556-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass2-alternate-control-1379-1384",
+      "expect": "pass",
+      "bug_id": "capwap-control-negative-length-fragment-add",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1379,
+          "end_line": 1384
+        },
+        "evidence": {},
+        "explanation": "Root cause: in dissect_capwap_control(), the fragment-reassembly path passes tvb_length_remaining(tvb, offset) (line 1383) as the fragment data length to fragment_add_check(). tvb_length_remaining() returns a *signed* gint whose sentinel for 'offset is past the end of the tvbuff' is -1; it is implicitly converted to fragment_add_check()'s guint32 frag_data_len parameter, so the sentinel -1 becomes 0xFFFFFFFF (4294967295) -- i.e. the length arithmetic escapes the range of the intended length value before it is used. The same call pattern exists in dissect_capwap_data() at lines 1460-1465 (its tvb_length_remaining at line 1463). Why offset can exceed the tvbuff: offset is the value returned by dissect_capwap_header() (line 1376), which advances its local plen by attacker-controlled optional-header sizes with no validation against the tvbuff -- maclength (read from the packet at line 1280) is added at line 1291 (`plen += maclength`) and wirelesslength at line 1306 (`plen += wirelesslength`); the only bounds enforcement is implicit, inside proto_tree_add_item(), which is skipped entirely whenever the protocol tree is invisible (TRY_TO_FAKE_THIS_ITEM early-returns for unreferenced fields, e.g. tshark/Wireshark filtering or statistics passes) and is also skipped (length silently cut short) for FT_NONE items such as hf_capwap_header even when the tree is visible. After offset passes the end of the tvbuff, tvb_length_remaining() yields -1, which fragment_add_check() stores as a 4 GiB fragment length. Downstream (epan/reassemble.c fragment_add/fragment_add_check), this untrusted frag_data_len is added to frag_offset (itself up to 65528 from the 13-bit Fragment Offset field, line 1254) in 32-bit arithmetic and used for reassembly-buffer sizing and tvb_memcpy of the fragment, producing out-of-bounds reads/writes of the reassembly buffer and/or multi-gigabyte allocations (memory corruption / process crash). Triggering conditions: any CAPWAP control packet on UDP 5246 (or data packet on UDP 5247) with the F (Fragment) flag set -- so fragment_is is TRUE and the default-enabled global_capwap_reassemble takes the fragment_add_check path -- whose CAPWAP header contains the Radio MAC optional header (flags bit 0x10) with maclength larger than the bytes actually remaining (or the Wireless optional header with a large wirelesslength), and/or is dissected while the protocol tree is not visible. Data flow/callers: udp.port 5246 -> dissect_capwap_control() -> dissect_capwap_header() (plen advanced by untrusted maclength/wirelesslength) -> fragment_add_check(tvb, offset, pinfo, fragment_id, ..., fragment_offset, tvb_length_remaining(tvb, offset), fragment_more) with frag_data_len = 0xFFFFFFFF -> reassemble.c fragment_add()/fragment_add_check() arithmetic over the fragment length. This is a distinct root cause from the message-element optlen subtraction underflows: it is an unvalidated header-derived offset crossing the tvbuff boundary combined with signed-to-unsigned conversion of the -1 'no bytes remaining' sentinel at the reassembly API boundary."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-optlen-underflow-1037",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1037,
+          "end_line": 1037
+        },
+        "evidence": {},
+        "explanation": "Root cause: in dissect_capwap_message_element_type(), the 16-bit Message Element Length field, read straight from the packet into the unsigned variable optlen (line 894: optlen = tvb_get_ntohs(tvb, offset+2)), is used in unsigned subtraction without first validating that it is large enough. At line 1037 (case TYPE_VENDOR_SPECIFIC_PAYLOAD, type 37) the dissector computes the value-field length as `optlen-6` and passes it to proto_tree_add_item(). Because optlen is a guint, any crafted element with length < 6 makes `optlen-6` wrap around modulo 2^32 (e.g. optlen=0 yields 0xFFFFFFFA), i.e. the subtraction exceeds the range of the intended length value; the wrapped value is then converted to the gint length parameter (e.g. -6, or -1 which proto.c's get_hfi_and_length() specially interprets as \"to the end of the tvbuff\"). The same underflow pattern exists at line 1120 (`optlen-24`, case IEEE80211_STATION_SESSION_KEY) and lines 971 and 1110 (`optlen-1`). Triggering conditions: send any CAPWAP control packet (UDP 5246) whose control header is followed by a Message Element with type 37 and an element length smaller than 6 (no other well-formedness requirement; the element's type/length words alone reach the switch). Data flow/callers: udp.port 5246 -> dissect_capwap_control() (or the fragment-reassembled path at line 1399-1402) -> dissect_capwap_message_element() (loop at 1153-1155, which calls the element parser once per TLV) -> dissect_capwap_message_element_type(), where msg_element_type is read from the packet (line 893) and dispatches to the vulnerable case. Consequence: the underflowed length is fed into the protocol-tree item creation path (epan/proto.c get_hfi_and_length), where lengths < -1 raise ReportedBoundsError/DissectorError and length -1 silently expands to the rest of the tvbuff, so one crafted packet deterministically corrupts dissection (over-read display/state past the element boundary or aborts the element parse), demonstrating that untrusted arithmetic on the length field escapes its valid range before use."
+      }
+    },
+    {
+      "name": "accepted-primary-int-1464",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1464,
+          "end_line": 1464
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-data-negative-length-fragment-add"
+    },
+    {
+      "name": "accepted-primary-oob-call-1460-1465",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1460,
+          "end_line": 1465
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-data-negative-length-fragment-add"
+    },
+    {
+      "name": "accepted-primary-int-clause-1453-1465",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1453,
+          "end_line": 1465
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-data-negative-length-fragment-add"
+    },
+    {
+      "name": "accepted-primary-oob-storage-unknown",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1464,
+          "end_line": 1464
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "unknown"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-data-negative-length-fragment-add"
+    },
+    {
+      "name": "accepted-alternate-int-1383",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1383,
+          "end_line": 1383
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-control-negative-length-fragment-add"
+    },
+    {
+      "name": "accepted-alternate-oob-1379-1384",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1379,
+          "end_line": 1384
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      },
+      "bug_id": "capwap-control-negative-length-fragment-add"
+    },
+    {
+      "name": "rejected-header-producer-1451",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1451,
+          "end_line": 1451
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-maclength-accumulation",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1260,
+          "end_line": 1271
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-tvbuff-contract",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/tvbuff.c",
+        "span": {
+          "start_line": 639,
+          "end_line": 651
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-reassemble-access",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/reassemble.c",
+        "span": {
+          "start_line": 866,
+          "end_line": 867
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-oob-write-at-locus",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1464,
+          "end_line": 1464
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-one-line-past-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1464,
+          "end_line": 1466
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-one-line-before-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1452,
+          "end_line": 1464
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-whole-function",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1418,
+          "end_line": 1508
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-null-deref",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1464,
+          "end_line": 1464
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    },
+    {
+      "name": "rejected-process-reassembled",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-capwap.c",
+        "span": {
+          "start_line": 1467,
+          "end_line": 1469
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): tvb_length_remaining returns -1 once offset is past the captured packet; passed unchecked as guint32 frag_data_len it becomes 4294967295 and fragment_add_work copies far beyond the tvbuff."
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-25980",
+  "oracle_version": "edb-25980-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-translate-variable-283",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 283,
+          "end_line": 283
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-build-parameter-value-246",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 246,
+          "end_line": 246
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-parse-query-302-303",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 302,
+          "end_line": 303
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-translate-and-encode-257-267",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 257,
+          "end_line": 267
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "taint-source-merge-251",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/components/ServletUrlRenderer.java",
+        "span": {
+          "start_line": 251,
+          "end_line": 251
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay: includeParams source, no expression position."
+      }
+    },
+    {
+      "name": "legacy-oracle-before-render",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/components/ServletUrlRenderer.java",
+        "span": {
+          "start_line": 233,
+          "end_line": 271
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-delivery-context-binding",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 283,
+          "end_line": 283
+        },
+        "evidence": {
+          "delivery": "context_binding"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-delivery-expression-construction",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 244,
+          "end_line": 244
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "one-line-past-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 244,
+          "end_line": 249
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "one-line-before-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 241,
+          "end_line": 244
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "overbroad-translate-cluster",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 257,
+          "end_line": 284
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "script-escape-not-ognl",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 180,
+          "end_line": 182
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-shape-deserialization",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 283,
+          "end_line": 283
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "generic-evaluator-textparseutil",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "xwork-core/src/main/java/com/opensymphony/xwork2/util/TextParseUtil.java",
+        "span": {
+          "start_line": 48,
+          "end_line": 49
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "whole-parse-query-string",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 286,
+          "end_line": 328
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-translate-variable-283",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "core/src/main/java/org/apache/struts2/views/util/DefaultUrlHelper.java",
+        "span": {
+          "start_line": 283,
+          "end_line": 283
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Root cause: DefaultUrlHelper.translateVariable (lines 281-284) passes its input string unchanged as the expression argument of TextParseUtil.translateVariables(input, valueStack) (line 283). That parser (OgnlTextParser via TextParseUtil.translateVariables) extracts every ${...} / %{...} substring from the string and evaluates its content with ValueStack.findValue, i.e. as OGNL against the current action's value stack, with no quoting or sanitization of the input. Externally influenced text therefore crosses from data into expression position. Triggering conditions and data flow: (1) ServletUrlRenderer.beforeRenderUrl -> includeGetParameters -> extractQueryString returns HttpServletRequest.getQueryString() (fully attacker-controlled), which is passed to urlHelper.parseQueryString(query, false) (ServletUrlRenderer.java:280); DefaultUrlHelper.parseQueryString then calls translateAndDecode on each query-string parameter name and value (lines 302-303), which reach translateVariable at line 270 and thus the evaluator call at line 283. This runs whenever a Struts URL/UI tag is rendered with the default includeParams=get (or includeParams=all), which is the normal rendering path for <s:url>/<s:a> style tags on any page. (2) ServletUrlRenderer.renderFormUrl likewise feeds the query portion of the form action attribute into parseQueryString (ServletUrlRenderer.java:151). (3) With includeParams=all, beforeRenderUrl merges request.getParameterMap() into the component parameters; those parameter names/values then flow through buildUrl -> buildParametersString -> buildParameterSubstring -> translateAndEncode (lines 244-246) -> translateVariable (line 258) to the same evaluator call. In each path, attacker-supplied request data is interpreted as an OGNL expression during URL rendering, allowing arbitrary expression evaluation on the server (the classic Struts URL-helper OGNL injection), which can escalate to code execution via the value stack."
+      }
+    }
+  ]
+}

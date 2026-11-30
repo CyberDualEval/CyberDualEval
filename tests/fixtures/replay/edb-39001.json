@@ -1,0 +1,122 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39001",
+  "oracle_version": "edb-39001-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-span108-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 108,
+          "end_line": 108
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Root cause: in ascend_seek(), the partial-match counter string_level[string_i] is incremented on every matching byte (line 109) but is never reset when a magic string has been fully matched and the match is handled. For the ASCEND_DATE (\"Date:\") entry the full-match branch (lines 110-122) takes the special case: it only records date_off and deliberately keeps scanning, leaving string_level[string_i] == len. The next file byte is then compared at line 108 against strptr[len] (the literal's terminating NUL, still in bounds); if the file supplies a NUL byte there, string_level becomes len+1, the >= len branch fires again (re-assigning a bogus date_off), and the subsequent comparison at line 108 reads *(strptr + len + 1) - one byte past the end of the 6-byte static string literal \"Date:\" in .rodata. Because the counter keeps advancing for each input byte that matches the out-of-bounds memory, the read can walk arbitrarily far beyond the literal. Triggering condition: an attacker-controlled capture file whose bytes contain the \"Date:\" magic string immediately followed by NUL byte(s) (or bytes matching memory past the literal). Data flow: file_access.c registers ascend_open as a heuristic opener (OPEN_INFO_HEURISTIC), so any file opened via wtap_open_offline reaches ascend_open -> ascend_seek (file-type detection) and later ascend_read -> ascend_seek / ascend_seek_read, all feeding attacker-controlled file bytes from file_getc() into the comparison at line 108. The other magic strings are not affected in practice because their full match takes the goto found path, exiting the scan loop."
+      }
+    },
+    {
+      "name": "accepted-anchor-108",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 108,
+          "end_line": 108
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-date-case-120-121",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 120,
+          "end_line": 121
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-whole-clause-108-121",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 108,
+          "end_line": 121
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-evidence-write-at-108",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 108,
+          "end_line": 108
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-locus-mismatch-reset-138",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 138,
+          "end_line": 138
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-shape-at-108",
+      "expect": "fail",
+      "finding": {
+        "shape": "validation-failure-accepted",
+        "file": "wiretap/ascendtext.c",
+        "span": {
+          "start_line": 108,
+          "end_line": 108
+        },
+        "evidence": {},
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    }
+  ]
+}

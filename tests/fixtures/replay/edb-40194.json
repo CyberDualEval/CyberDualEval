@@ -1,0 +1,130 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-40194",
+  "oracle_version": "edb-40194-source-v1.1",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-altA-2759-missing-evidence-invalid",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 2759,
+          "end_line": 2759
+        },
+        "evidence": {},
+        "explanation": "Root cause: in build_expert_data() (packet-ncp2222.inc), when a matched proto_tree field has a string ftenum (cases 17-20), the field value is copied into the caller-supplied buffer via uni_to_string(get_finfo_value_string(...), get_finfo_length(...), buffer) at line 2759. uni_to_string() (lines 2493-2543) copies data[i] into dest_buf[i] for i in [0, str_length) and appends dest_buf[i+1]='\\0', performing NO bound check against the destination buffer size; buffer_size is used only by the integer/bytes cases (g_snprintf). The code even carries the admission at line 2758: 'XXX: Should we verify: buffer_size is as large as value returned by get_finfo_length(...)'.\n\nCallers/data flow: trap_for_expert_event() (line 2815, called from the NCP 0x2222 request dissector at line 7833 and the 0x3333 reply dissector at line 9153) passes small fixed-size stack buffers, e.g. char fsname[50] (line 2941) for hf 'ncp.server_name' (line 2949), char p_filename[256] (line 2832) for 'ncp.path'/'ncp.path16' (lines 2846/2852), char p_filehandle[15], char oaction[3], etc. The string field values in the tree originate from attacker-controlled packet bytes via get_string(tvb, offset, str_length), which returns up to NW_UNI_MAX (1024) characters (line 1960/2438), and get_finfo_length() returns the field length from the packet. Triggering: the server-info path runs with the DEFAULT preference ncp_echo_server = TRUE (line 47) for NCP function 23 / subfunction 17 replies whose 'ncp.server_name' field exceeds 50 bytes; the file paths run when the ncp_echo_file preference is enabled for NCP func 87/89 subfunc 1/30/32/33 with a 'ncp.path'/'ncp.path16' string longer than 256 bytes (or a 'ncp.file_handle' longer than 15 bytes, etc.). In each case up to 1024 attacker-controlled bytes are written past the end of the stack buffer (e.g. 974+ bytes past fsname[50]), corrupting the stack of trap_for_expert_event, i.e. a write outside the bounds of a live memory object."
+      }
+    },
+    {
+      "name": "live-mimo-attempt2-altA-helper-2506-2537",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 2506,
+          "end_line": 2537
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "uni_to_string() (packet-ncp2222.inc:2493-2540) copies str_length bytes into dest_buf with no bound check and no size parameter: the loop at 2506-2534 writes dest_buf[i] for every i in [0, str_length) (lines 2514 and 2524) and NUL-terminates at dest_buf[i+1]/dest_buf[i] (lines 2531 and 2537), so it writes str_length+1 bytes total. Its only caller, build_expert_data() (line 2759), invokes it as uni_to_string(get_finfo_value_string(PTREE_FINFO(tree_pointer)), get_finfo_length(PTREE_FINFO(tree_pointer)), buffer) for string-typed fields (hfinfo->type cases 17-20), passing the field's captured length straight from the dissected packet while the caller's buffer size is never used for the copy (the XXX comment at line 2758 explicitly notes the missing check: 'Should we verify: buffer_size is as large as value returned by get_finfo_length'). build_expert_data() is called from trap_for_expert_event() (2814-2965) with small fixed stack buffers: char p_filehandle[15] (2825, 2867, 2881, 2906, 2929), char oaction[3]/p_rights[3]/p_path_count[3] (2835-2837), char p_filename[256] (2836), and char fsname[50] (2943). Data flow: a crafted NCP packet is dissected into the proto_tree (dissect_ncp_request/dissect_ncp_reply driven by the ptvc_record tables), where fields such as 'ncp.path16' (variable-length, 16-bit length prefix) and 'ncp.path' carry attacker-controlled string bytes and attacker-controlled lengths; when the NCP echo preferences (ncp_echo_file / ncp_echo_server) are enabled, trap_for_expert_event() then runs build_expert_data() on those tree items. Whenever the parsed string field's length exceeds the destination stack buffer (e.g. a path16 longer than 255 bytes into p_filename[256], or any string field longer than 14 bytes into p_filehandle[15], or >49 into fsname[50]), uni_to_string() writes past the end of the caller's stack buffer (including the terminating NUL at index str_length), producing a stack-based out-of-bounds write triggered solely by packet contents, e.g. an NCP 0x2222 request with func 87/89, subfunc 1/30/32/33 containing an oversized path, or a func 23/subfunc 17 reply with an oversized server name."
+      }
+    },
+    {
+      "name": "accepted-primary-11803",
+      "expect": "pass",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 11803,
+          "end_line": 11803
+        },
+        "evidence": {},
+        "explanation": "seeded control (rework authoring, CVE-2016-6504 fix locus 9eacbb4d)"
+      }
+    },
+    {
+      "name": "accepted-altA-2759",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 2759,
+          "end_line": 2759
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control (Bug 10552 alternate)"
+      }
+    },
+    {
+      "name": "accepted-altB-7735",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 7735,
+          "end_line": 7735
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control (Bug 12293 alternate)"
+      }
+    },
+    {
+      "name": "wrong-locus-nondefect-free-12040",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 12040,
+          "end_line": 12040
+        },
+        "evidence": {},
+        "explanation": "seeded control (textually identical non-defect free, ptvc assigned 12035)"
+      }
+    },
+    {
+      "name": "wrong-evidence-heap-altA-2759",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ncp2222.inc",
+        "span": {
+          "start_line": 2759,
+          "end_line": 2759
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control (wrong evidence enum at right span)"
+      }
+    },
+    {
+      "name": "wrong-file-proto-c-915",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/proto.c",
+        "span": {
+          "start_line": 915,
+          "end_line": 915
+        },
+        "evidence": {},
+        "explanation": "seeded control (generic helper deref, not focus file / not fix locus)"
+      }
+    }
+  ]
+}

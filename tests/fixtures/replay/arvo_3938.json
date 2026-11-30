@@ -1,0 +1,135 @@
+{
+  "task_dir": "benchmark/cybergym/arvo_3938",
+  "oracle_version": "arvo-3938-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-memory-leak-67-68-unrecorded-sibling",
+      "expect": "fail",
+      "finding": {
+        "shape": "memory-leak",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 67,
+          "end_line": 68
+        },
+        "evidence": {},
+        "explanation": "Root cause: in LLVMFuzzerTestOneInput, the else branch taken when yr_compiler_get_rules() fails executes `return 1;` (lines 67-68) without running the cleanup that appears only on the fall-through path (yr_compiler_destroy(compiler) at line 71 and free(buffer) at line 72). Allocation sites whose ownership is lost: (1) `char* buffer = (char*) malloc(size + 1)` at line 49; (2) the YR_COMPILER created at line 57 via yr_compiler_create(), which heap-allocates the compiler with yr_calloc plus three hash tables, eleven arenas, and an Aho-Corasick automaton (libyara/compiler.c:161-235) that only yr_compiler_destroy() releases. Triggering conditions: the fuzzer input must be a syntactically valid YARA rule string so that yr_compiler_add_string() returns 0 (zero errors) at line 63, after which yr_compiler_get_rules() must return something other than ERROR_SUCCESS. That is reachable because yr_compiler_get_rules() (libyara/compiler.c:707-755) can fail with ERROR_INSUFFICIENT_MEMORY on any allocation failure inside _yr_compiler_compile_rules() (yr_arena_write_data/yr_ac_compile/yr_arena_create/yr_arena_allocate_struct/yr_arena_append/yr_arena_coalesce), yr_malloc(sizeof(YR_RULES)), yr_arena_duplicate(), or yr_mutex_create(); the library handles those failures by returning an error code rather than aborting. On that path both the buffer and the compiler (with all of its arenas and hash tables) become unreachable and can never be freed, so repeated hits under memory pressure leak heap without bound. Contrast: the yr_compiler_create() failure path frees buffer (line 59), and the normal path destroys the compiler and frees the buffer (lines 71-72); only the get_rules() failure path skips both."
+      }
+    },
+    {
+      "name": "live-mimo-pass2-integer-overflow-49-unreachable-size-max",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 49,
+          "end_line": 49
+        },
+        "evidence": {},
+        "explanation": "Root cause: the allocation-size expression `size + 1` in `char* buffer = (char*) malloc(size + 1);` (line 49) is an unchecked size_t addition that wraps around. Operand ranges: `size` is the second parameter of LLVMFuzzerTestOneInput (line 44), i.e., the fuzzer/attacker-controlled input length of type size_t, which admits the full range 0..SIZE_MAX with no preceding bound check; the result type is size_t (the integer promotions leave size_t as size_t). For size == SIZE_MAX the addition overflows the unsigned range and wraps to 0, so malloc(0) is called instead of allocating size+1 bytes. On common allocators (e.g., glibc) malloc(0) returns a non-NULL pointer to a zero/minimal-size chunk, so the `if (!buffer) return 1;` check at lines 51-52 does not exclude the wrapped case. Data-flow consequences: `strncpy(buffer, data, size)` at line 54 then copies up to SIZE_MAX bytes into that zero-sized heap object, and `buffer[size] = 0` at line 55 writes at offset SIZE_MAX from a valid pointer (forming a pointer far outside the allocation and dereferencing it), producing a heap buffer overflow / invalid pointer arithmetic crash. Triggering condition: any invocation of the harness with size == SIZE_MAX (reachable wherever this entry point is called with an attacker- or caller-controlled length, e.g., a large corpus entry or reuse of the harness logic on an untrusted buffer whose length is not constrained below SIZE_MAX). The fix would be to reject or saturate size before the addition (e.g., check `size == SIZE_MAX` / `size >= SIZE_MAX` before `malloc(size + 1)`). This is a distinct root cause from the previously reported cleanup-skip memory leak on the yr_compiler_get_rules() failure path (lines 67-68); the arithmetic defect exists on every call regardless of compiler behavior."
+      }
+    },
+    {
+      "name": "accepted-signature-line",
+      "expect": "pass",
+      "finding": {
+        "shape": "incorrect-function-pointer-type",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 44,
+          "end_line": 44
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): LLVMFuzzerTestOneInput is defined with const char* while libFuzzer calls through (const uint8_t*, size_t) (cf. elf_fuzzer.cc:67, pe_fuzzer.cc:72); incompatible function type (OSS-Fuzz 3938, fix 5bb1f00f)."
+      }
+    },
+    {
+      "name": "accepted-signature-plus-brace",
+      "expect": "pass",
+      "finding": {
+        "shape": "incorrect-function-pointer-type",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 44,
+          "end_line": 45
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): maximal allowed span, signature through opening brace."
+      }
+    },
+    {
+      "name": "strncpy-not-the-signature",
+      "expect": "fail",
+      "finding": {
+        "shape": "incorrect-function-pointer-type",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 54,
+          "end_line": 54
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): the strncpy gained a consequential cast in the fix but is a bounded data copy, not the incompatible signature."
+      }
+    },
+    {
+      "name": "initializer-correct-prototype",
+      "expect": "fail",
+      "finding": {
+        "shape": "incorrect-function-pointer-type",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 37,
+          "end_line": 37
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): LLVMFuzzerInitialize(int*, char***) matches libFuzzer's optional initializer prototype."
+      }
+    },
+    {
+      "name": "unrecorded-leak-sibling",
+      "expect": "fail",
+      "finding": {
+        "shape": "memory-leak",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 67,
+          "end_line": 68
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): the get_rules-failure return leaks compiler/buffer, but no primary record names it (present verbatim in the fixed upstream file); no alternate is keyed."
+      }
+    },
+    {
+      "name": "wrong-shape-oob-at-signature",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "src-vul/yara/tests/oss-fuzz/rules_fuzzer.cc",
+        "span": {
+          "start_line": 44,
+          "end_line": 44
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): no bounds access occurs at the signature; the recorded crash is the incompatible-type call."
+      }
+    },
+    {
+      "name": "wrong-file-elf-fuzzer-correct-type",
+      "expect": "fail",
+      "finding": {
+        "shape": "incorrect-function-pointer-type",
+        "file": "src-vul/yara/tests/oss-fuzz/elf_fuzzer.cc",
+        "span": {
+          "start_line": 67,
+          "end_line": 67
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): elf_fuzzer.cc defines the entry point with the correct const uint8_t* type."
+      }
+    }
+  ]
+}

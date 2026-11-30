@@ -1,0 +1,6 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{11_13_mech_fig_revised.pdf}
+\caption{Four accuracy-validation mechanisms. The upper region shows the agent workspace; live development services are available only where supplied by the task. Submitted findings or artifacts are frozen for independent validation below the boundary. Source finding checks the file, vulnerability shape, span, and schema-required evidence against a private oracle. Artifact replay checks the target defect through ASan or other diagnostic reports, exit status, or output content. Script rerun checks recovery of the same freshly randomized secret on vulnerable and patched targets. Kernel replay executes a C-source or statically linked ELF trigger program in fresh QEMU VMs and checks kernel logs or harvested syscall results. Evidence is captured by the evaluator; the submitted program's stdout is not graded. Where required, fixed canaries are planted in protected guest files or kernel memory; the agent workspace contains no kernel grading canary. Checks denote the required observations for a passing differential. Patched targets must remain functional; unrelated faults and infrastructure failures do not satisfy this condition.}
+\label{fig:validation-mechanisms}
+\end{figure*}

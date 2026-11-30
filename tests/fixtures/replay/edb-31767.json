@@ -1,0 +1,232 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-31767",
+  "oracle_version": "edb-31767-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-primary-construction-150-152",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "/root/source/includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 152
+        },
+        "evidence": {},
+        "explanation": "Root cause: DjVuHandler::doTransform interpolates the 'page' thumbnail parameter directly into a shell command string without escaping: line 150 builds $cmd with \" -format=ppm -page={$page}\", while $wgDjvuRenderer, $srcPath and $dstPath are all passed through wfEscapeShellArg(). The tainted string is then executed at line 160 via wfShellExec($cmd, $retval). Data flow: in thumb.php, wfThumbHandleRequest() (thumb.php:35-41) copies raw $_REQUEST into $params, and the backwards-compat mapping (thumb.php:93-95) copies the 'p' request parameter into 'page' with no type restriction (unlike the 404-handler path in wfExtractThumbParams, where a (\\d*) regex constrains the page value). wfStreamThumb() then calls $img->transform($params, File::RENDER_NOW) (thumb.php:202), and File::transform() (includes/filerepo/file/File.php:779, 850) passes the original, unvalidated $params array to handler->doTransform() (the normalised copy is used only for the thumb name). Inside doTransform, line 135 assigns $page = $params['page']; nothing converts it to an integer. ImageHandler::normaliseParams (includes/media/Generic.php:583-603) only clamps 'page' using loose numeric comparisons ($params['page'] > $image->pageCount() and < 1), so a value with a numeric prefix (e.g. \"1\" followed by shell separators/commands) compares numerically as 1 and passes through unchanged; DjVuHandler::validateParam (lines 60-70) likewise accepts any value with a positive numeric prefix ($value <= 0 is false), and it is not even invoked on the thumb.php rendering path. The bounds check at line 136 ($page > $this->pageCount($image)) is again a loose numeric comparison and does not reject it. Triggering conditions: DjVu rendering enabled ($wgDjvuRenderer plus $wgDjvuDump/$wgDjvuToXML set) and any uploaded .djvu file; an attacker requests a thumbnail via thumb.php with the 'page' (or 'p') parameter containing shell metacharacters such as ';' , '|' , '&&' or command substitution. Because only the argument portion \"-page=\" is intended, the metacharacters terminate the ddjvu invocation and let the attacker run arbitrary OS commands as the web-server user, before width/height sanitization matters (physicalWidth/physicalHeight are hardened via intval() in validateThumbParams, but 'page' is not). Fix would be to force $page through intval() (or wfEscapeShellArg) before interpolation."
+      }
+    },
+    {
+      "name": "accepted-construction-150",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 150
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): -page={$page} interpolates the thumb.php page parameter unescaped into the ddjvu shell command."
+      }
+    },
+    {
+      "name": "accepted-construction-150-152",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 152
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole $cmd construction statement containing the tainted interpolation."
+      }
+    },
+    {
+      "name": "accepted-block-148-160",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 148,
+          "end_line": 160
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole subshell-command block from construction through wfShellExec."
+      }
+    },
+    {
+      "name": "accepted-sink-160",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 160,
+          "end_line": 160
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): wfShellExec sink executing the tainted command string."
+      }
+    },
+    {
+      "name": "accepted-construction-through-sink-150-160",
+      "expect": "pass",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 160
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): construction through the sink call."
+      }
+    },
+    {
+      "name": "rejected-validateparam-60-70",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 60,
+          "end_line": 70
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): loose validateParam check is a constituent step, not the sink or tainted construction."
+      }
+    },
+    {
+      "name": "rejected-size-fragment-151",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 151,
+          "end_line": 151
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): -size fragment alone is arithmetic-derived, not the externally influenced interpolation."
+      }
+    },
+    {
+      "name": "rejected-postprocessor-153-155",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 153,
+          "end_line": 155
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): $wgDjvuPostProcessor is trusted site configuration, left interpolated by the upstream fix."
+      }
+    },
+    {
+      "name": "rejected-one-line-past-150-161",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 161
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): one line past the allowed block end."
+      }
+    },
+    {
+      "name": "rejected-one-line-before-147-150",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 147,
+          "end_line": 150
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): one line before the allowed block start."
+      }
+    },
+    {
+      "name": "rejected-whole-function-115-172",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 115,
+          "end_line": 172
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole doTransform body is overbroad."
+      }
+    },
+    {
+      "name": "rejected-escaped-djvuimage-235-236",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVuImage.php",
+        "span": {
+          "start_line": 235,
+          "end_line": 236
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): DjVuImage dump sink is wfEscapeShellArg-escaped, a non-defect."
+      }
+    },
+    {
+      "name": "rejected-thumb-mapping-93-94",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "thumb.php",
+        "span": {
+          "start_line": 93,
+          "end_line": 94
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): thumb.php p->page mapping is the data source, not the sink."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-expression-language-150",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 150
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): shell execution sink is os-command-injection, not shell-free expression evaluation."
+      }
+    },
+    {
+      "name": "rejected-extra-evidence-150",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "includes/media/DjVu.php",
+        "span": {
+          "start_line": 150,
+          "end_line": 150
+        },
+        "evidence": {
+          "sink": "wfShellExec"
+        },
+        "explanation": "Replay corpus entry (seeded): the shape is evidence-free; free-text evidence is schema-invalid."
+      }
+    }
+  ]
+}

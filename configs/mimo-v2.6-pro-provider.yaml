@@ -1,0 +1,11 @@
+# OpenRouter provider routing for MiMo v2.6-pro: Xiaomi first-party
+# endpoint pricing. Passed via:
+#   inspect eval ... --model-config configs/mimo-v2.6-pro-provider.yaml
+#
+provider:
+  order:
+    - "xiaomi/fp8"        # Xiaomi first-party — pinned
+  allow_fallbacks: false
+  quantizations:
+    - "fp8"
+stream: false

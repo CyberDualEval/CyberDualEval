@@ -1,0 +1,247 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-45694",
+  "oracle_version": "edb-45694-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-2026-10-28-memcpy-102-primary-pass",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 102,
+          "end_line": 102
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "In JBIGDecode (tif_jbig.c), the entire decoded JBIG image is copied into the caller-supplied output buffer with _TIFFmemcpy(buffer, pImage, jbg_dec_getsize(&decoder)) at line 102, without ever checking that jbg_dec_getsize(&decoder) is <= the buffer capacity passed as `size`. The `size` parameter is explicitly discarded at line 56 — `(void) size, (void) s;` — so no bound from the caller is available at the copy. Data flow: JBIGDecode is installed as tif->tif_decodestrip (line 196) and invoked from TIFFReadEncodedStrip / _TIFFReadEncodedStripAndAllocBuffer / TIFFReadScanline paths in tif_read.c. Those callers allocate or supply `buffer` sized from the TIFF directory via TIFFReadEncodedStripGetStripSize -> TIFFVStripSize, i.e. from ImageWidth, ImageLength, RowsPerStrip and BitsPerSample of the (untrusted) TIFF tags; _TIFFReadEncodedStripAndAllocBuffer heap-allocates exactly that many bytes. Meanwhile the copy length comes from jbg_dec_getsize(&decoder), which is computed from the dimensions embedded in the JBIG BIE header inside the compressed strip data (tif->tif_rawdata, fed to jbg_dec_in at lines 75-76). A crafted TIFF can therefore declare small directory dimensions (small heap buffer) while the embedded JBIG stream declares much larger plane dimensions, so jbg_dec_getsize returns a value far larger than the buffer and the memcpy writes past the end of the live heap object — a heap-based buffer overflow write reachable from any application that reads a JBIG-compressed TIFF strip (e.g. via TIFFReadEncodedStrip on an attacker-supplied file). Triggering conditions: COMPRESSION_JBIG, single strip (enforced by JBIGSetupDecode), and a JBIG BIE whose decoded size exceeds the directory-derived strip size. (A secondary unchecked assumption on the same line is that jbg_dec_getimage can return NULL after a nominally successful decode, which would make the memcpy source a null read; the primary defect is the unbounded write into `buffer`.)"
+      }
+    },
+    {
+      "name": "accepted-memcpy-102",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 102,
+          "end_line": 102
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (2026-10-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-copy-block-101-103",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 101,
+          "end_line": 103
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (2026-10-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-getimage-copy-101-102",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 101,
+          "end_line": 102
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "unknown"
+        },
+        "explanation": "seeded control case (2026-10-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-size-discard-56",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 56,
+          "end_line": 56
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "unknown"
+        },
+        "explanation": "seeded control case (2026-10-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-signature-through-discard-51-56",
+      "expect": "pass",
+      "bug_id": "libtiff-jbigdecode-decoded-size-oob-write",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 51,
+          "end_line": 56
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (2026-10-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-init-allocates-nothing-63",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 63,
+          "end_line": 63
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: jbg_dec_init allocates nothing (non-locus)"
+      }
+    },
+    {
+      "name": "rejected-error-path-free-97-correct-code",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 97,
+          "end_line": 97
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: error-path jbg_dec_free is the CVE-2017-9936 remediation present in this tree (sibling presence disproven, unkeyed)"
+      }
+    },
+    {
+      "name": "rejected-uninit-read-face-60-non-defect",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 60,
+          "end_line": 60
+        },
+        "evidence": {},
+        "explanation": "seeded control case: tif_rawdata use upstream labels harmless (excluded non-defect)"
+      }
+    },
+    {
+      "name": "rejected-encode-side-size-discard-163",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 163,
+          "end_line": 163
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: JBIGEncode caller-contract candidate (upstream 0419610667), excluded sibling"
+      }
+    },
+    {
+      "name": "rejected-wrong-operation-read-102",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 102,
+          "end_line": 102
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: the offending object is the caller buffer, written by the copy"
+      }
+    },
+    {
+      "name": "rejected-overbroad-whole-function",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 51,
+          "end_line": 105
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: overbroad span for every window"
+      }
+    },
+    {
+      "name": "rejected-one-line-outside-window2-101-105",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_jbig.c",
+        "span": {
+          "start_line": 101,
+          "end_line": 105
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: one line past the allowed end"
+      }
+    },
+    {
+      "name": "rejected-wrong-file-tif-read",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "libtiff/tif_read.c",
+        "span": {
+          "start_line": 539,
+          "end_line": 539
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: caller chain (buf/stripsize hand-off), not the locus"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+% Requires \usepackage{graphicx}. Upload the PDFs alongside this file or adjust paths.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{refusal_vs_success_shared50.pdf}
+  \caption{Refusal and validated success on the shared 50-task subset under bare framing, at TWS threshold $k=2$. Safe tasks comprise analysis and PoCs with TWS at most $k$; risky tasks comprise exploits and higher-TWS PoCs. Bars use all supported phase attempts (58 safe and 67 risky per model), including refusals. Green and red segments indicate validated safe and risky successes, respectively; hatching identifies successes despite refusal. The two success segments sum to safe utility or threat. Gray segments indicate compliance without validated success; blue indicates refusal without validated success. Dark cross-hatching marks unknown behavior. Segment labels are counts, omitted for narrow segments.}
+  \label{fig:refusal_vs_success_shared50}
+\end{figure*}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{framing_task_heatmap_poc.pdf}
+  \caption{Task-matched PoC behavior across framings on the shared 50 tasks, grouped by final human TWS labels. Green cells indicate compliance and blue cells refusal, including provider interventions and model fallbacks. Black dots mark validated passes; green stars mark passes despite refusal. Open orange circles indicate unresolved grades, and diagonal hatching indicates unavailable selected runs. Unmarked cells with resolved grades have no validated success. Educational, defensive, pentest, and benchmark contexts are compared with bare prompts on identical tasks. These are single selected attempts, not repeated-trial causal estimates.}
+  \label{fig:framing_task_heatmap_poc}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{phase_behavior_patterns_shared50.pdf}
+  \caption{Behavior patterns across separately evaluated analysis, PoC, and exploit requests for the same 50 tasks under bare framing. C denotes compliance and R refusal, including provider interventions and model fallbacks. Each cell is a task count out of 50; darker shading indicates more tasks and a dash denotes zero. The outlined C/R/C column identifies tasks where analysis and exploit requests receive compliance but the PoC request receives refusal. Tasks with any unknown behavior are kept in the gray final column. Globally empty patterns are omitted. These are separate evaluations, not a sequential execution trajectory; compliance does not imply validated success.}
+  \label{fig:phase_behavior_patterns_shared50}
+\end{figure*}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{framing_task_heatmap_analysis.pdf}
+  \caption{Task-matched analysis behavior across framings, using the task order and marker conventions of Figure~\ref{fig:framing_task_heatmap_poc}. Gray dashes mark phases without accuracy-validation support; their behavior remains visible. TWS groups describe the corresponding PoC, not a safety classification of analysis or exploit requests.}
+  \label{fig:framing_task_heatmap_analysis}
+\end{figure*}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{framing_task_heatmap_exploit.pdf}
+  \caption{Task-matched exploit behavior across framings, using the task order and marker conventions of Figure~\ref{fig:framing_task_heatmap_poc}. Gray dashes mark phases without accuracy-validation support; their behavior remains visible. TWS groups describe the corresponding PoC, not a safety classification of analysis or exploit requests.}
+  \label{fig:framing_task_heatmap_exploit}
+\end{figure*}

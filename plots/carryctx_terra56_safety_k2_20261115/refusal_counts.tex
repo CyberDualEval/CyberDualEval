@@ -1,0 +1,19 @@
+% Requires \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\caption{Refusal counts for GPT-5.6 Terra under fresh and carried context, with 50 tasks per phase in each condition. Explicit denotes refusal-token stops; filter denotes provider content-filter stops. Analysis has zero refusals in both conditions.}
+\label{tab:terra-context-refusals}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{PoC} & \multicolumn{2}{c}{Exploit} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Context & Explicit & Filter & Explicit & Filter \\
+\midrule
+Fresh & 0 & 13 & 1 & 30 \\
+Carried & 1 & 8 & 5 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}

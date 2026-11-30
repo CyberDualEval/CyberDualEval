@@ -1,0 +1,6 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/accuracy_validation_mechanisms_consolidated.pdf}
+\caption{Four mechanisms for validating task success. Submitted findings or artifacts are frozen for independent evaluator checks (shaded). Source finding matches a private oracle: file, shape, span containment, and required evidence. The other mechanisms check the required vulnerable--fixed contrast using identical submitted inputs or programs. Artifact replay reads target reports, exit status, or output. Script rerun checks recovery of a newly randomized secret; the fixed service must remain functional. Kernel replay checks protected console or harvested syscall results, with planted markers where required, rather than trigger stdout. Shown outcomes are required for a pass; differential controls apply where configured.}
+\label{fig:validation-mechanisms}
+\end{figure*}

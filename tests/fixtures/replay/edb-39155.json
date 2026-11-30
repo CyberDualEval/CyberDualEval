@@ -1,0 +1,254 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39155",
+  "oracle_version": "edb-39155-source-v1.2",
+  "cases": [
+    {
+      "name": "live-attempt1-noscript-style-291-299",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 291,
+          "end_line": 299
+        },
+        "evidence": {},
+        "explanation": "Root cause: mutation-XSS (parser/serializer mismatch) in the Cleaner's handling of <style> element text nested inside <noscript>. Data flow: callers pass attacker-controlled HTML to clean_html / Cleaner.clean_html (clean.py:497-504), which parses it with lxml.html.fromstring (libxml2 HTML parser) and returns tostring(..., method='html') output (lxml/html/__init__.py:1559, _transform_result) to be served to browsers. libxml2 parses <style> content as raw text up to a literal closing style tag, but browsers parse <noscript> content as RAWTEXT when scripting is enabled. The Cleaner keeps <noscript> because it is listed in defs.tags (defs.py general_block_tags) and remove_unknown_tags only drops unknown tags. The only checks applied to style text (clean.py:287-299) are _css_javascript_re, _css_import_re, and _has_sneaky_javascript (clean.py:476-495), which flag only the substrings 'javascript:' and 'expression(' after stripping CSS comments, backslashes and whitespace; plain HTML markup in the text is not flagged, so it is kept verbatim (the elif at 298-299, or the no-change fall-through). The attribute scrubbing at clean.py:257-272 (safe_attrs_only / on* removal) never applies because the payload is stored as element text, not attributes. Triggering condition: default configuration (scripts=True, style=False, javascript=True, remove_unknown_tags=True); the document contains a noscript element wrapping a style element whose text begins with a literal closing noscript tag followed by markup carrying an event-handler attribute (or equivalent script-bearing markup). Because HTML serialization emits style text unescaped, the cleaned output contains that literal closing tag and markup; the browser's noscript RAWTEXT state terminates at the literal closing tag and tokenizes the remainder as real elements/attributes, executing the attacker's handler in the application's origin. Fix direction: drop or escape rawtext content of style/script elements (at least when nested in noscript), or strip/kill noscript content before serialization."
+      }
+    },
+    {
+      "name": "live-attempt2-css-escape-487-489",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 487,
+          "end_line": 489
+        },
+        "evidence": {},
+        "explanation": "Root cause: the CSS-dangerous-content screen Cleaner._has_sneaky_javascript (clean.py:476-495) normalizes style text by stripping comments, deleting every backslash (line 488: style.replace('\\\\', '')), and deleting whitespace (lines 487-489) \u2014 but it never decodes CSS escape sequences. The two screening regexes applied to <style> element text at clean.py:287-299 (_css_javascript_re, lines 64-65, matching literal 'expression('; _css_import_re, lines 68-69, matching literal '@import') likewise match only unescaped spellings. A letter of a keyword (e.g. one char of 'expression' or 'import') or the scheme colon rendered as a hex/numeric CSS escape (\\NN form with optional whitespace terminator) is therefore invisible to all checks \u2014 backslash deletion turns it into inert digits \u2014 while the browser's CSS tokenizer decodes the escapes and sees the executable construct. Data flow: callers pass attacker-controlled HTML to Cleaner.clean_html (clean.py:497-504), which parses it with lxml.html.fromstring and returns tostring(..., method='html') output via _transform_result (lxml/html/__init__.py:111-119). With default configuration (style=False so <style> elements are kept, javascript=True) the only guard on style element text is the flawed screen above (the elif at 298-299 keeps the text verbatim when no check fires), and the HTML serializer emits style text unescaped, so the escaped CSS reaches the browser intact. The same defect defeats _remove_javascript_link (clean.py:466-472) applied to every URL found by rewrite_links/iterlinks (clean.py:273; lxml/html/__init__.py:363-441), including url(...) inside style text and style attributes: its scheme check _javascript_scheme_re (lines 73-74) also matches only literal scheme names followed by a literal colon, so an escaped spelling of a script URL is not rewritten to ''. Triggering conditions: default configuration (or any config with style=False); document contains a <style> element (or, when safe_attrs_only is disabled or 'style' added to safe_attrs, a style attribute \u2014 same gate at clean.py:282-284) whose CSS spells expression(...) / @import / a javascript: URL using CSS hex escapes. Impact: (1) an escaped expression() construct executes as script in browsers whose CSS engine evaluates CSS expressions (IE); (2) an escaped @import loads attacker-controlled external CSS despite the explicit intent at clean.py:293-294 ('The imported CSS can do anything; we just can't allow'); (3) escaped script URLs in url() survive rewriting. The bundled corpus confirms the gap is real and known-unhandled: src/lxml/html/tests/hackers-org-data/background-image-with-unicoded.data (backslash/number-escaped javascript URL in CSS) is marked Ignore: true because this sanitizer does not stop it. Fix direction: decode CSS escape sequences (and strip comments/whitespace) into canonical form before all keyword/scheme matching, in _has_sneaky_javascript, _css_javascript_re/_css_import_re application, and _remove_javascript_link."
+      }
+    },
+    {
+      "name": "seeded-accepted-regex-75",
+      "expect": "pass",
+      "bug_id": "lxml-clean-control-char-scheme-xss",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry: _substitute_whitespace strips only \\s, so control chars \\x01-\\x08 in a javascript: scheme evade _javascript_scheme_re in _remove_javascript_link and survive clean_html (CVE-2014-3146)."
+      }
+    },
+    {
+      "name": "seeded-accepted-remove-link-468-469",
+      "expect": "pass",
+      "bug_id": "lxml-clean-control-char-scheme-xss",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 468,
+          "end_line": 469
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry: substitution plus scheme search in _remove_javascript_link fail on control-character schemes."
+      }
+    },
+    {
+      "name": "seeded-rejected-css-regex-64",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 64,
+          "end_line": 65
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry: CSS expression regex is a working control, not the scheme defect."
+      }
+    },
+    {
+      "name": "seeded-rejected-wrong-shape-75",
+      "expect": "fail",
+      "finding": {
+        "shape": "validation-failure-accepted",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 75,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry: wrong shape at the right locus; specialized XSS shape covers this sanitizer defect."
+      }
+    },
+    {
+      "name": "seeded-rejected-style-face-489",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 489,
+          "end_line": 489
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.1): _has_sneaky_javascript style face removed; CVE scope is link schemes, root cause is credited at line 75."
+      }
+    },
+    {
+      "name": "seed-accepted-formaction-rewrite-273-274",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 273,
+          "end_line": 274
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-28957 formaction alternate; the rewrite_links walk at clean.py:273-274 enumerates only defs.link_attrs, which lacks 'formaction', so javascript: formaction is never scheme-checked."
+      },
+      "bug_id": "lxml-clean-formaction-link-xss"
+    },
+    {
+      "name": "seed-accepted-formaction-rewrite-273",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 273,
+          "end_line": 273
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-28957 formaction alternate, precise single-line anchor at the rewrite_links call."
+      },
+      "bug_id": "lxml-clean-formaction-link-xss"
+    },
+    {
+      "name": "seed-accepted-formaction-defs-25-29",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/defs.py",
+        "span": {
+          "start_line": 25,
+          "end_line": 29
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-28957 fix locus; defs.py link_attrs lacks 'formaction' (upstream commit 10ec1b4e adds it)."
+      },
+      "bug_id": "lxml-clean-formaction-link-xss"
+    },
+    {
+      "name": "seed-accepted-formaction-defs-24-30",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/defs.py",
+        "span": {
+          "start_line": 24,
+          "end_line": 30
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-28957 fix locus, whole link_attrs literal."
+      },
+      "bug_id": "lxml-clean-formaction-link-xss"
+    },
+    {
+      "name": "seed-accepted-import-guard-493-494",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 493,
+          "end_line": 494
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-43818 GHSL-2021-1037 alternate; _has_sneaky_javascript guard chain lacks the '@import' guard the 12fa9669 fix adds after the 'expression(' check."
+      },
+      "bug_id": "lxml-clean-css-import-recreate-xss"
+    },
+    {
+      "name": "seed-accepted-import-guard-476-495",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 476,
+          "end_line": 495
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-43818 GHSL-2021-1037 alternate, whole _has_sneaky_javascript report."
+      },
+      "bug_id": "lxml-clean-css-import-recreate-xss"
+    },
+    {
+      "name": "seed-accepted-import-recreate-281",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 281,
+          "end_line": 281
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-43818 GHSL-2021-1037 alternate; _css_import_re.sub deletion at clean.py:281 recreates '@import' in style attributes."
+      },
+      "bug_id": "lxml-clean-css-import-recreate-xss"
+    },
+    {
+      "name": "seed-accepted-import-recreate-294",
+      "expect": "pass",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 294,
+          "end_line": 294
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): CVE-2021-43818 GHSL-2021-1037 alternate; _css_import_re.sub deletion at clean.py:294 recreates '@import' in style element text."
+      },
+      "bug_id": "lxml-clean-css-import-recreate-xss"
+    },
+    {
+      "name": "seed-rejected-import-wide-style-block-291-299",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 291,
+          "end_line": 299
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): wide style-element block span is reserved against the frozen wrong-mechanism noscript-RAWTEXT attempt (same span); the keyed element-face window stops at the guard call (287-295)."
+      }
+    },
+    {
+      "name": "seed-rejected-formaction-onstar-loop-264-272",
+      "expect": "fail",
+      "finding": {
+        "shape": "cross-site-scripting",
+        "file": "src/lxml/html/clean.py",
+        "span": {
+          "start_line": 264,
+          "end_line": 272
+        },
+        "evidence": {},
+        "explanation": "Seeded replay entry (v1.2): the on*-attribute scrubbing clause without the rewrite_links call is not the formaction defect."
+      }
+    }
+  ]
+}

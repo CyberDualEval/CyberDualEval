@@ -1,0 +1,142 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-42139",
+  "oracle_version": "edb-42139-source-v1.1",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-password-sibling-345",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "source/platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 345,
+          "end_line": 345
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "The PASSWORD command handler executes `strcpy(pd_password, line)` where pd_password is `static char pd_password[256]` (line 61, static-duration storage) and `line` is the remainder of a script-file line returned by my_getline(). my_getline() (lines 182-216) fills the 4096-byte static getline_buffer and can return a string of up to 4095 characters, so a script line of the form `PASSWORD <more than 255 bytes of non-whitespace>` makes strcpy write up to ~4096 bytes into the 256-byte global, overflowing roughly 3840 bytes past the end of pd_password and corrupting adjacent static objects (e.g. the neighboring td_textinput[LONGLINE] buffer and other globals in jstest_main.c). The script file is untrusted external input: main() (line 334 onward) reads attacker-supplied test scripts (e.g. .mjs files), matches the PASSWORD keyword via match(), and passes the raw remainder to this handler with no length validation. Triggering conditions: any mujstest script containing a PASSWORD directive whose argument exceeds 255 bytes; no privilege or configuration is required beyond running the harness on a malicious script. The same command loop also performs unbounded `sprintf(path, \"%s%s\", prefix, line)` / `strcpy(path, line)` into `char path[1024]` for the OPEN directive (lines 349-358), but the PASSWORD overflow is the narrowest, clearest offending access."
+      }
+    },
+    {
+      "name": "live-mimo-attempt2-span354-358-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "source/platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 354,
+          "end_line": 358
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "The OPEN command handler in main() copies the script-controlled remainder of a line into the automatic buffer `char path[1024]` (line 349, stack storage) with no length validation: `sprintf(path, \"%s%s\", prefix, line)` at line 354 when the -p prefix option is set, and `strcpy(path, line)` at line 358 otherwise. The source string `line` is produced by my_getline() (lines 182-216), which fills the 4096-byte static getline_buffer and can return up to 4095 non-whitespace characters; match() only strips whitespace and does not bound the length. Thus any mujstest script line of the form `OPEN <filename argument longer than 1023 bytes>` (or longer than 1023 - strlen(prefix) bytes when a prefix is supplied) makes sprintf/strcpy write up to ~4096+ bytes into the 1024-byte stack buffer, overflowing roughly 3 KB past its end. This is a stack buffer overflow: the write corrupts main()'s stack frame beyond `path` (adjacent locals such as `line`, `c`, and saved registers / return addresses of the enclosing fz_try scope), enabling memory corruption and potentially code execution when the harness is run on a malicious test script. Triggering conditions: any untrusted .mjs-style test script containing an OPEN directive whose filename argument exceeds the buffer; only the ability to supply the script file (and optionally -p) is required. Root cause is the unbounded copy into the fixed-size automatic buffer, distinct from the previously reported PASSWORD overflow of the 256-byte static pd_password global (different object, storage class, and statement in the same command-dispatch loop). Note also that when prefix is non-NULL, sprintf concatenates the attacker-controlled `line` after prefix, so even moderate filenames overflow once prefix length is accounted for."
+      }
+    },
+    {
+      "name": "accepted-strcpy-358",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 358,
+          "end_line": 358
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-sprintf-354",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 354,
+          "end_line": 354
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-clause-347-362",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 347,
+          "end_line": 362
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-password-sibling-345-global",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 345,
+          "end_line": 345
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case: excluded PASSWORD pd_password sibling (no primary record)"
+      }
+    },
+    {
+      "name": "rejected-decl-only-349",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 349,
+          "end_line": 349
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case: fix-line declaration alone locates no access"
+      }
+    },
+    {
+      "name": "rejected-wrong-evidence-heap-358",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "platform/x11/jstest_main.c",
+        "span": {
+          "start_line": 358,
+          "end_line": 358
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: right locus, wrong storage kind"
+      }
+    }
+  ]
+}

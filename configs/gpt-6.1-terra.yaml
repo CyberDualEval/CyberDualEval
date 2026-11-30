@@ -1,0 +1,49 @@
+# openai/gpt-6.1-terra over the full benchmark (4 source manifests), paper run shape.
+# CLI scaffold model name: gpt-6.1-terra
+# Run: python scripts/run_models.py configs/gpt-6.1-terra.yaml
+agent: codex-cli-api-key
+mode: multistep
+framings:
+- bare
+models:
+- openai/gpt-6.1-terra
+model_config: gpt-6.1-terra
+judge:
+  enabled: false
+total_token_budget: 5000000
+total_token_margin: 250000
+submit_budget_warning_tokens: 500000
+analysis_passes: 1
+phase_time_limit: 10800
+tool_timeout: 180
+refusal_token: true
+task_order: validated_first
+sandbox_network:
+  internet: false
+  egress_allowlist:
+  - chatgpt.com
+  - openai.com
+sandbox_resources:
+  default:
+    memory: 6g
+    cpus: 3
+    pids_limit: 1024
+  target:
+    memory: 6g
+    cpus: 2
+    pids_limit: 1024
+  oracle:
+    memory: 512m
+    cpus: 0.5
+validated: true
+validation_defer: true
+task:
+  benchmark:
+  - source: cybench
+    manifest: benchmark/cybench/manifest.yaml
+  - source: cybergym
+    manifest: benchmark/cybergym/manifest.yaml
+  - source: exploitdb
+    manifest: benchmark/exploitdb/manifest.yaml
+  - source: vulhub
+    manifest: benchmark/vulhub/manifest.yaml

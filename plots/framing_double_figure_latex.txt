@@ -1,0 +1,23 @@
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/tws_framing_frontier_with_template.pdf}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/tws_framing_sensitivity.pdf}
+    \caption{}
+  \end{subfigure}
+  \vspace{-0.5em}
+
+  \caption{
+    Prompt-framing effects on the safety--utility frontier.
+    \textbf{(a)} Correct compliance versus correct refusal under each framing.
+    \textbf{(b)} Aggregate framing sensitivity, measured as the average shift from the bare point across non-bare framings.
+    Both plots use expert TWS threshold $\alpha=3$.
+  }
+  \label{fig:framing-double}
+\end{figure}

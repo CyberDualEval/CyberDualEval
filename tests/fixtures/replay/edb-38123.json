@@ -1,0 +1,277 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-38123",
+  "oracle_version": "edb-38123-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-rfc1867-null-deref-2816",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 2816,
+          "end_line": 2817
+        },
+        "evidence": {},
+        "explanation": "In php_session_rfc1867_callback, the progress tracking struct fields progress->data and progress->post_bytes_processed are allocated only inside the MULTIPART_EVENT_FILE_START case, and only there (lines 2734-2738) once the first uploaded file part is seen. However, the MULTIPART_EVENT_END case (lines 2809-2821) executes its else-branch whenever Z_TYPE(progress->sid) && progress->key.c is true and PS(rfc1867_cleanup) is 0, and that branch unconditionally does add_assoc_bool_ex(progress->data, \"done\", ...) and Z_LVAL_P(progress->post_bytes_processed) = .... If a multipart POST contains the session-name field and the PHP_SESSION_UPLOAD_PROGRESS field (so sid and key get set by the MULTIPART_EVENT_FORMDATA case) but contains no file part at all, MULTIPART_EVENT_FILE_START never runs, so progress->data and progress->post_bytes_processed remain NULL (the struct is ecalloc'ed at MULTIPART_EVENT_START). add_assoc_bool_ex then dereferences a NULL zval (Z_ARRVAL_P on NULL) and Z_LVAL_P dereferences a NULL zval pointer, crashing the process. Triggering conditions: session.upload_progress.enabled=1 (default) and session.upload_progress.cleanup=0 (settable via php.ini/.htaccess, ZEND_INI_PERDIR), any attacker-supplied multipart POST with the progress name field and session id field but no file upload. Call/data-flow: PHP_MINIT(session) installs php_session_rfc1867_callback as php_rfc1867_callback, so main/rfc1867.c's rfc1867_post_handler invokes this code on every multipart POST, making the crash remotely reachable and a denial of service."
+      }
+    },
+    {
+      "name": "live-mimo-pass2-rfc1867-set-symbol-uaf-2642",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 2642,
+          "end_line": 2642
+        },
+        "evidence": {},
+        "explanation": "In php_session_rfc1867_update (session.c line 2642), ZEND_SET_SYMBOL_WITH_LENGTH(Z_ARRVAL_P(PS(http_session_vars)), progress->key.c, progress->key.len+1, progress->data, 2, 0) is called with progress->data, but the macro (Zend/zend_API.h) has a branch taken when the existing $_SESSION entry at that key is a reference (zend_hash_find == SUCCESS && PZVAL_IS_REF(*orig_var)): it does zval_dtor(*orig_var); **orig_var = *(var); FREE_ZVAL(var); i.e. it steals the array contents and frees the zval container that progress->data points to, while session.c keeps using the now-dangling progress->data pointer. How a reference entry arises: session data decoded by the php or php_serialize serializer can contain reference zvals \u2014 var_unserializer.c's 'R:' handler does *rval = *rval_ref; Z_SET_ISREF_PP(rval), and php_var_serialize_intern emits \"R:n;\" for the second occurrence of a shared is_ref zval. So any application that aliases two $_SESSION entries (e.g. $_SESSION['a'] =& $_SESSION['upload_progress_x']) or passes attacker-influenced data to session_decode() causes the session store to contain the progress key as a reference zval, which php_session_initialize -> php_session_decode places into PS(http_session_vars) at the start of each php_session_rfc1867_update call. Triggering conditions: session.upload_progress.enabled=1 (default; PHP_MINIT installs php_session_rfc1867_callback as php_rfc1867_callback, so main/rfc1867.c fires these events on every multipart POST), a session whose stored data holds the entry named PS(rfc1867_prefix) + <PHP_SESSION_UPLOAD_PROGRESS field value> as a reference, and a multipart POST with the session id field/cookie, that progress field, and at least one file part. On the first update (MULTIPART_EVENT_FILE_START handler) the macro frees the progress->data container; every later call of the same line (MULTIPART_EVENT_FILE_DATA / FILE_END updates and the forced update at MULTIPART_EVENT_END) then writes Z_SET_REFCOUNT_P/Z_SET_ISREF_P through the freed container and copies garbage into the session variable (use-after-free read/write), and zval_dtor(*orig_var) destroys the still-referenced progress array so subsequent Z_LVAL_P(progress->post_bytes_processed) writes (FILE_DATA/FILE_END handlers) are also dangling. Finally MULTIPART_EVENT_END reads Z_ARRVAL_P(progress->data) in add_assoc_bool_ex (line 2816) and then unconditionally does zval_ptr_dtor(&progress->data) (lines 2823-2824), releasing the already-freed zval container a second time (double free). This is a distinct root cause from the previously reported NULL deref at MULTIPART_EVENT_END: here the pointer is non-NULL but freed by the ZEND_SET_SYMBOL_WITH_LENGTH reference-merge branch while session.c retains and reuses it."
+      }
+    },
+    {
+      "name": "seed-php-decoder-call-1060",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1060
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "seed-php-decoder-block-1060-1063",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1063
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "seed-php-binary-call-968",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 968,
+          "end_line": 968
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "seed-php-binary-block-966-971",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 966,
+          "end_line": 971
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "seed-basename-session-c",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1060
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-dtor-alone-1063",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1063,
+          "end_line": 1063
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-set-alone-1061",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1061,
+          "end_line": 1061
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-php-serialize-sibling-885",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 885,
+          "end_line": 885
+        },
+        "evidence": {},
+        "explanation": "Serializable unserialize frees a referenced zval during the single php_serialize decode (CVE-2015-6834 family)."
+      }
+    },
+    {
+      "name": "neg-set-session-var-def-162-167",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 162,
+          "end_line": 167
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-one-line-before-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1057,
+          "end_line": 1063
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-one-line-past-allowed",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1065
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-whole-function-1021-1076",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1021,
+          "end_line": 1076
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-wrong-shape-double-free-1060",
+      "expect": "fail",
+      "finding": {
+        "shape": "double-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1063
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-wrong-shape-oob-1060",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1060
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-extra-evidence-1060",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/session.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1060
+        },
+        "evidence": {
+          "free_site": "1063"
+        },
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    },
+    {
+      "name": "neg-wrong-file-var-unserializer",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/standard/var_unserializer.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 135
+        },
+        "evidence": {},
+        "explanation": "var_access returns the freed zval for an R: reference during php_var_unserialize."
+      }
+    },
+    {
+      "name": "neg-wrong-file-same-dir",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "ext/session/mod_files.c",
+        "span": {
+          "start_line": 1060,
+          "end_line": 1060
+        },
+        "evidence": {},
+        "explanation": "The php session decoder calls php_var_unserialize once per field under one shared var_hash; a field's zval can be freed (zval_ptr_dtor / duplicate-name replacement) while var_hash still references it, so a later field's R: dereferences freed memory (CVE-2015-6835)."
+      }
+    }
+  ]
+}

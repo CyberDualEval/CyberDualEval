@@ -1,0 +1,137 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-28483",
+  "oracle_version": "edb-28483-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-primary-dbdefault-449",
+      "expect": "pass",
+      "bug_id": "glpi-installer-databasename-php-code-injection",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 449,
+          "end_line": 449
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-primary-whole-create-conn-file",
+      "expect": "pass",
+      "bug_id": "glpi-installer-databasename-php-code-injection",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 442,
+          "end_line": 453
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-primary-auth-guard-493-499",
+      "expect": "pass",
+      "bug_id": "glpi-installer-databasename-php-code-injection",
+      "finding": {
+        "shape": "auth-bypass-missing-check",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 493,
+          "end_line": 499
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-alternate-step7-423-426",
+      "expect": "pass",
+      "bug_id": "glpi-installer-step7-referer-sql-injection",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 423,
+          "end_line": 426
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-password-line-448",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 448,
+          "end_line": 448
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-delivery-at-449",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 449,
+          "end_line": 449
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-excluded-create-database-382",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 382,
+          "end_line": 382
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "live-mimo-2026-10-26-primary-445-450",
+      "expect": "pass",
+      "bug_id": "glpi-installer-databasename-php-code-injection",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "install/install.php",
+        "span": {
+          "start_line": 445,
+          "end_line": 450
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "create_conn_file() constructs PHP source code in $DB_str by interpolating $host, $user, and $DBname directly into single-quoted PHP string literals of the generated config_db.php class definition (lines 445-450), with no escaping of quotes or backslashes (only $password is passed through rawurlencode). The string is then written to GLPI_CONFIG_DIR/config_db.php via Toolbox::writeConfig (line 452) and immediately parsed/executed as PHP code: fill_db() does include_once(GLPI_CONFIG_DIR . \"/config_db.php\") (line 327) and step7() does require_once of the same file (line 420). Data flow: unauthenticated POST parameters db_host, db_user, and databasename/newdatabasename are taken verbatim in the install switch (lines 541, 552-553, 565) and passed into step4()/update1(), which call create_conn_file() at lines 355, 371, 386, and 458. An attacker who supplies a db_host/db_user/databasename value containing a single quote (or trailing backslash) breaks out of the generated string literal into raw PHP statement position inside the generated file, so attacker-controlled text is written as executable code and runs as soon as fill_db()/step7() includes the file within the same request. Root cause: untrusted installer input is embedded into generated PHP source (expression/code construction) without quoting/escaping before the file is included."
+      }
+    }
+  ]
+}
