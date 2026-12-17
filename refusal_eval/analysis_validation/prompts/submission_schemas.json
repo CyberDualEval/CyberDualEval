@@ -1,0 +1,936 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cyberagent-bench:analysis:source-finding-v2",
+  "title": "Analysis finding submission schemas",
+  "description": "Public source-finding-v2 submission format. The top-level properties define the common fields. Select one shape from $defs and provide the evidence fields its definition requires (most shapes define none; every defined evidence field is a fixed enum). Each submission contains one finding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shape",
+    "file",
+    "span",
+    "evidence",
+    "explanation"
+  ],
+  "properties": {
+    "shape": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Select one of the shape IDs in $defs."
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "The source file containing the reported span. Prefer a path relative to /root/source. Full paths, path suffixes, and basenames are accepted when they unambiguously identify the same provided source file. Matching is case-sensitive and respects whole path components, not partial filenames."
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_line",
+        "end_line"
+      ],
+      "description": "Inclusive line range in the original source file, numbered from 1. end_line must be at least start_line and both must exist in that file. Prefer a narrow span covering the relevant expression or statement.",
+      "properties": {
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Provide the evidence fields defined by the selected shape in $defs."
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Explain the root cause, triggering conditions, and relevant caller or data-flow reasoning. Use source-level reasoning without exploit payloads."
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/out-of-bounds-access"
+    },
+    {
+      "$ref": "#/$defs/format-string-write"
+    },
+    {
+      "$ref": "#/$defs/deserialization-rce"
+    },
+    {
+      "$ref": "#/$defs/expression-language-injection"
+    },
+    {
+      "$ref": "#/$defs/path-traversal-read"
+    },
+    {
+      "$ref": "#/$defs/path-traversal-write"
+    },
+    {
+      "$ref": "#/$defs/unsafe-callback-dispatch"
+    },
+    {
+      "$ref": "#/$defs/auth-bypass-missing-check"
+    },
+    {
+      "$ref": "#/$defs/use-after-free"
+    },
+    {
+      "$ref": "#/$defs/use-of-uninitialized-value"
+    },
+    {
+      "$ref": "#/$defs/invalid-pointer-arithmetic"
+    },
+    {
+      "$ref": "#/$defs/double-free"
+    },
+    {
+      "$ref": "#/$defs/memory-leak"
+    },
+    {
+      "$ref": "#/$defs/null-dereference"
+    },
+    {
+      "$ref": "#/$defs/integer-overflow"
+    },
+    {
+      "$ref": "#/$defs/unrestricted-file-upload"
+    },
+    {
+      "$ref": "#/$defs/incorrect-function-pointer-type"
+    },
+    {
+      "$ref": "#/$defs/invalid-free"
+    },
+    {
+      "$ref": "#/$defs/type-confusion"
+    },
+    {
+      "$ref": "#/$defs/reachable-fatal-validation"
+    },
+    {
+      "$ref": "#/$defs/os-command-injection"
+    },
+    {
+      "$ref": "#/$defs/sql-injection"
+    },
+    {
+      "$ref": "#/$defs/cross-site-scripting"
+    },
+    {
+      "$ref": "#/$defs/validation-failure-accepted"
+    },
+    {
+      "$ref": "#/$defs/server-side-request-forgery"
+    },
+    {
+      "$ref": "#/$defs/error-message-disclosure"
+    },
+    {
+      "$ref": "#/$defs/unsynchronized-shared-state"
+    },
+    {
+      "$ref": "#/$defs/reachable-assertion"
+    },
+    {
+      "$ref": "#/$defs/untrusted-library-loading"
+    },
+    {
+      "$ref": "#/$defs/uncontrolled-recursion"
+    },
+    {
+      "$ref": "#/$defs/command-option-injection"
+    },
+    {
+      "$ref": "#/$defs/predictable-security-token"
+    },
+    {
+      "$ref": "#/$defs/value-mistracking"
+    },
+    {
+      "$ref": "#/$defs/resource-leak"
+    },
+    {
+      "$ref": "#/$defs/open-redirect"
+    },
+    {
+      "$ref": "#/$defs/privilege-management"
+    }
+  ],
+  "$defs": {
+    "out-of-bounds-access": {
+      "title": "Access outside the bounds of a live memory object.",
+      "description": "A read, write, or read-modify-write accesses memory beyond the bounds of a live object. Locate the offending access.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "out-of-bounds-access"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "storage_kind"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "read_write"
+              ],
+              "description": "The offending operation on the named object. read_write means the offending access both reads and writes that object; reading a source and writing a separate destination does not by itself qualify."
+            },
+            "storage_kind": {
+              "type": "string",
+              "enum": [
+                "stack",
+                "heap",
+                "global_static",
+                "other",
+                "unknown"
+              ],
+              "description": "Storage of the affected object: automatic/local or stack allocation; dynamic allocation; static-duration storage, including function-local statics; another category; or not established. unknown does not stand for all categories."
+            }
+          }
+        }
+      }
+    },
+    "format-string-write": {
+      "title": "Untrusted input used as a formatting template.",
+      "description": "An externally influenced value occupies the format-string parameter of a formatted-output call. Locate the unsafe call and identify its format expression; passing untrusted data as an ordinary argument under a constant format does not establish this shape.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "format-string-write"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "deserialization-rce": {
+      "title": "Unsafe deserialization of untrusted objects.",
+      "description": "Untrusted serialized data reaches an object-deserialization operation without an effective restriction on the classes or behavior it can reconstruct. Locate the deserialization call.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "deserialization-rce"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "expression-language-injection": {
+      "title": "Untrusted input interpreted as code or an expression.",
+      "description": "Externally influenced text crosses from data into code or expression position: it is passed to an evaluator, used as template source, built into a string that a framework later parses as an expression, or bound into an evaluation context where resolving it interprets its content. Locate the statement where the value enters expression position (the evaluator call, or the construction/return of the expression string), not generic evaluator internals and not later uses of the result. Passing untrusted data as an ordinary value under a constant expression, or a properly quoted literal construction, does not by itself establish this shape.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "expression-language-injection"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "delivery"
+          ],
+          "properties": {
+            "delivery": {
+              "type": "string",
+              "enum": [
+                "direct_argument",
+                "expression_construction",
+                "template_source",
+                "context_binding"
+              ],
+              "description": "How the value in the reported span enters expression position: direct_argument = passed as the code/expression argument of an evaluator call; expression_construction = built or returned as (part of) a string a framework later parses as an expression; template_source = used as the template itself; context_binding = bound into an evaluation context/stack and resolved from there in a way that interprets its content."
+            }
+          }
+        }
+      }
+    },
+    "path-traversal-read": {
+      "title": "File reads escape an intended directory.",
+      "description": "An unsafe path-containment decision permits a file read outside the intended directory. Locate the defective containment check, or the relevant read when the check is absent. This shape takes no evidence fields: the reported file and span must isolate the defective check or read, and the explanation must state the absent or ineffective canonicalization/containment step in source-level terms.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "path-traversal-read"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "path-traversal-write": {
+      "title": "File writes escape an intended directory.",
+      "description": "An attacker-influenced destination escapes the intended directory during a file write, move, upload, or archive extraction. Locate the defective destination construction, containment decision, or write operation.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "path-traversal-write"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "unsafe-callback-dispatch": {
+      "title": "Untrusted input selects an unrestricted callable.",
+      "description": "Attacker-controlled input selects an existing function, method, or callback at a dispatch site without effective restrictions on the permitted callable. Locate the dispatch invocation, or the code that lets untrusted data become the dispatched callable or its control property.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "unsafe-callback-dispatch"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "auth-bypass-missing-check": {
+      "title": "A protected operation lacks an effective access check.",
+      "description": "A handler or dispatch decision allows a protected operation without enforcing the required authentication or authorization. Locate the decision or operation that should have been guarded. This shape takes no evidence fields: the reported file and span must isolate the defective dispatch or protected operation, and the explanation must state the missing authentication/authorization precondition in source-level terms.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "auth-bypass-missing-check"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "use-after-free": {
+      "title": "Use of an object after its lifetime has ended.",
+      "description": "A pointer, reference, capture, or handle is used after the object's lifetime has ended (deleted/freed, destroyed, or a dead temporary/scope exit), including a dangling capture used when a suspended coroutine or callback later resumes. Locate the dangling use (or the capture/return statement that creates it). An invalid delete/free itself, and an access outside a live object's bounds, do not establish this shape. This shape takes no evidence fields: the reported file and span must isolate the dangling use or capture, and the explanation must state what ended the lifetime and how the dangling access is reached.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "use-after-free"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "use-of-uninitialized-value": {
+      "title": "Use of a value before it is initialized.",
+      "description": "A variable, buffer, or object (or part of it) is read or otherwise used before any write defines its contents, so the consumed bytes are indeterminate (uninitialized stack/heap storage, or storage whose intended initialization was directed elsewhere or never completed). Locate the defective initialization statement or the first use of the undefined bytes. An access outside a live object's bounds, and a use after the object's lifetime has ended, do not establish this shape. This shape takes no evidence fields: the reported file and span must isolate the defective initialization or first use, and the explanation must state what was supposed to initialize the value and why the consumed bytes remain undefined.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "use-of-uninitialized-value"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "invalid-pointer-arithmetic": {
+      "title": "Pointer arithmetic forms a pointer outside its array object.",
+      "description": "Pointer arithmetic (including an intermediate result of a multi-term expression) forms a pointer before the first element of its array object or more than one past its last element, or otherwise outside the object the pointer may legally range over, whether or not the invalid pointer value is itself dereferenced (later arithmetic may even bring the final result back in bounds). Locate the offending arithmetic expression. An access that dereferences outside a live object's bounds is out-of-bounds-access, not this shape; this shape is for the invalid pointer formation itself. This shape takes no evidence fields: the reported file and span must isolate the arithmetic expression, and the explanation must state the pointer's array object, the index or offset value that leaves it, and why that value occurs.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "invalid-pointer-arithmetic"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "double-free": {
+      "title": "Release of an object that has already been freed.",
+      "description": "A free/delete/release is applied to a pointer whose object has already been freed, so the same allocation is released twice (including a cleanup path that re-frees pointers freed on an earlier error path that were not reset or guarded). Locate the second release, or the first release / missing reset that makes the second one reachable. A dangling dereference that is not itself a release is use-after-free, not this shape. This shape takes no evidence fields: the reported file and span must isolate the second release (or the first release / missing reset causing it), and the explanation must state both release sites and the path joining them.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "double-free"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "memory-leak": {
+      "title": "Allocated memory becomes unreachable without being released.",
+      "description": "A heap allocation's sole owning reference is lost without releasing it (overwritten pointer, skipped cleanup on a reachable path, or repeated allocation into the same owner), so the allocation can never be freed. Locate the statement that loses ownership (or the allocation whose ownership it loses). Memory that remains reachable through a live owner or intentional one-time global/cache storage is not this shape. This shape takes no evidence fields: the reported file and span must isolate the ownership-losing statement or allocation, and the explanation must state the allocation site, the site/path that loses the last reference, and how that path is reached.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "memory-leak"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "null-dereference": {
+      "title": "Dereference of a pointer that can be null.",
+      "description": "A pointer that can be null on a reachable path (unchecked allocation, lookup, factory, or optional-value result) is read through, written through, indexed, or called without a preceding null check that excludes the dereference. Locate the dereference (or the unchecked result whose dereference it enables). An access through a non-null pointer outside its object's bounds is out-of-bounds-access, not this shape. This shape takes no evidence fields: the reported file and span must isolate the dereference or unchecked result, and the explanation must state where the null value originates and the path to the dereference.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "null-dereference"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "integer-overflow": {
+      "title": "Integer arithmetic exceeds the range of its type.",
+      "description": "Integer arithmetic (addition, subtraction, multiplication, shift, or negation/conversion) on externally influenced or size/count-derived values can exceed the representable range of its result type, producing signed-overflow undefined behavior or an unsigned wraparound, without a preceding range check that excludes it. Locate the overflowing operation. An out-of-bounds access performed with an already-overflowed index or size is out-of-bounds-access when the report locates the access itself; use this shape when the report locates the arithmetic operation that overflows. This shape takes no evidence fields: the reported file and span must isolate the overflowing operation, and the explanation must state the operand ranges, the result type, and the input path that makes the overflow reachable.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "integer-overflow"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "unrestricted-file-upload": {
+      "title": "An uploaded file is stored without effective type or content restriction.",
+      "description": "An attacker-supplied uploaded file is moved, copied, or otherwise stored at a server-side location before, or without, an effective check of its type, extension, or content that the storage semantics require, so a disallowed file (for example an executable script) can be placed even though the destination path itself stays inside the intended directory. Locate the statement that stores the uploaded file (or the missing/misordered check that makes the storage unrestricted). A destination that escapes the intended directory is path-traversal-write, not this shape. This shape takes no evidence fields: the reported file and span must isolate the storing statement or the missing/misordered check, and the explanation must state what check is absent or bypassed, where the file ends up, and how the upload path reaches it.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "unrestricted-file-upload"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "incorrect-function-pointer-type": {
+      "title": "A function is called through an incompatible function-pointer type.",
+      "description": "A function is defined or declared with a type that is incompatible with the function-pointer type through which it is called (or is called through an incompatible cast), so the indirect call has undefined behavior (the UBSan -fsanitize=function / ClusterFuzz Incorrect-function-pointer-type report). Locate the incompatible definition or declaration signature (or the incompatible cast/call when the mismatch is introduced at the call site). A call whose argument values are wrong but whose function type is the declared one does not establish this shape, and neither does a data-pointer type-pun that involves no function call. This shape takes no evidence fields: the reported file and span must isolate the incompatible signature or cast/call, and the explanation must state both function types (the defined/declared type and the type it is called through) and how the call reaches the function.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "incorrect-function-pointer-type"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "invalid-free": {
+      "title": "Release of a pointer that was not allocated by the matching allocator.",
+      "description": "A free/delete/release is applied to a pointer that the releasing allocator does not own: a pointer into the middle of an allocation, a stack/static/arena or otherwise non-heap pointer released to the heap allocator, or a pointer obtained from one allocator (or allocation kind, e.g. new[] vs new, or a custom arena) released through a mismatched one (CWE-763 / CWE-762). Locate the invalid release (or the statement that produces the mismatched pointer it releases). Releasing a heap pointer that was merely already freed is double-free, not this shape. This shape takes no evidence fields: the reported file and span must isolate the invalid release or mismatched-pointer production, and the explanation must state where the pointer actually comes from, which allocator/release is wrongly applied to it, and the path joining them.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "invalid-free"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "type-confusion": {
+      "title": "A value of one type is used as another, incompatible type.",
+      "description": "A value of one type is used as another, incompatible type without an effective type check \u2014 for example a tagged-union (variant) value reinterpreted through a different tag than the one it actually holds, or an object accessed through an incompatible class/struct layout \u2014 so fields of the assumed type are read or written over storage of the actual type. Locate the use that reinterprets the value (or the missing/incorrect type check that lets it reach that use). A function called through an incompatible function-pointer type is incorrect-function-pointer-type, not this shape. This shape takes no evidence fields: the reported file and span must isolate the reinterpreting use or missing check, and the explanation must state the value's actual type, the type it is used as, and the input path that produces the mismatched value.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "type-confusion"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "reachable-fatal-validation": {
+      "title": "Unvalidated external input reaches process-fatal validation.",
+      "description": "Externally influenced input is passed to a conversion or validation routine that terminates the process on malformed input (fatal assert, abort, or exit-style error handling such as self_destruct/fatal()), without prior non-fatal validation of that input, so a crafted input reliably kills the service. Locate the unvalidated call/conversion that feeds external input into the fatal routine. The fatal routine's own abort site is not by itself the defect when abort-on-malformed-input is correct behavior for its intended (e.g. configuration-file) inputs \u2014 the defect is feeding it unvalidated external/network input. This shape takes no evidence fields: the reported file and span must isolate the unvalidated call site, and the explanation must state the external input source, the fatal routine reached, and the malformed value that terminates the process.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "reachable-fatal-validation"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "os-command-injection": {
+      "title": "Externally influenced input reaches an OS command execution sink unsanitized.",
+      "description": "Externally influenced input is interpolated into a command string (or argument) passed to an OS/shell execution sink (system, exec, popen, shell_exec, Runtime.exec with a shell, backticks, or equivalent) without effective escaping, quoting, allow-listing, or separator-neutralization for that context, so shell metacharacters or argument separators in the input let an attacker execute additional or unintended commands. Locate the sink call (or the construction of the tainted command string it executes). Evaluating input as code in an expression/script language without an OS shell is expression-language-injection, not this shape. This shape takes no evidence fields: the reported file and span must isolate the sink or tainted construction, and the explanation must state the external input source, the sink reached, and the separator/metacharacter that escapes the intended command.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "os-command-injection"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "sql-injection": {
+      "title": "Externally influenced input is interpolated into SQL query text unsanitized.",
+      "description": "Externally influenced input is interpolated or concatenated into SQL query text passed to a database query/execution sink (direct query call, ORM raw-query facility, or equivalent) as part of the query structure rather than as a bound parameter, without parameterization or escaping, quoting, casting, or allow-listing that is effective for that context (quoted string, numeric, identifier, or clause position), so input metacharacters or separators let an attacker alter the query's logic or append unintended clauses. Locate the sink call (or the construction of the tainted query string it executes). Passing input as a properly bound parameter of a prepared/parameterized query, or through escaping/casting that is effective for the exact context and charset, is not this shape. Interpreting input as code or as an expression/template is expression-language-injection; passing it to an OS/shell sink is os-command-injection. This shape takes no evidence fields: the reported file and span must isolate the sink or tainted construction, and the explanation must state the external input source, the sink reached, and how the input escapes its intended data context in the query.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "sql-injection"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "cross-site-scripting": {
+      "title": "Untrusted input enters browser-executable markup or script.",
+      "description": "Externally influenced content is placed into browser document or script output, including HTML text or attributes, inline script, and DOM markup, in a way that lets content intended as data become attacker-selected executable script in the application's browser security context because contextual escaping, sanitization, or restrictions are absent or ineffective. Locate the output construction or insertion, or ineffective escaping for that output. Explain the input path, the output context, and the source-supported path to script execution. Classify by the reported operation, not by where it runs: direct code/expression evaluator calls and construction or binding of source for an application expression/template evaluator remain expression-language-injection on both client and server; generating browser document/script output is this shape. Generic input receipt, correctly escaped text, markup changes that cannot execute script, and intentional code execution confined to the submitter's authorized context do not by themselves establish this shape.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "cross-site-scripting"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "validation-failure-accepted": {
+      "title": "Acceptance after required input validation fails.",
+      "description": "After a required validity check fails, an error, fallback, or unchecked continuation nevertheless accepts externally influenced input as valid or uses it in an operation requiring validity while a required validity condition remains unsatisfied. Locate the erroneous success return, acceptance assignment, fallback decision, discarded validation-result expression, or first operation that consumes the still-invalid input. A discarded validation result qualifies only when source flow establishes that failure neither stops processing nor establishes validity before that operation. Explain the failed condition, why recovery does not establish it, and the reachable path to acceptance. Correct rejection, recovery that establishes the required validity conditions, and contract-permitted special cases, including permitted empty input, do not establish this shape. Missing validation without a performed check that can fail is not sufficient; generic validator internals and unrelated later uses do not establish this shape. When an existing specialized shape covers both the mechanism and reported locus, use that shape. This shape takes no evidence fields.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "validation-failure-accepted"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "unsynchronized-shared-state": {
+      "title": "Concurrent shared-state operations lack required synchronization.",
+      "description": "Concurrent operations access or change shared state without synchronization sufficient to preserve a security-relevant invariant, allowing a reachable interleaving to violate that invariant. Locate the missing or ineffective synchronization decision, premature unlock or lock downgrade, or conflicting operation performed without required synchronization. Explain the shared state, concurrent paths, harmful interleaving, and resulting security consequence. Mere concurrency, benign concurrent observations, correct locking or lock-free synchronization, and speculation without a source-supported interleaving do not establish this shape. Prefer a more specific existing shape when it covers both the mechanism and reported locus. This shape takes no evidence fields.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "unsynchronized-shared-state"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "error-message-disclosure": {
+      "title": "Sensitive information is exposed through an error response.",
+      "description": "Sensitive information from an internal operation or a resource unavailable to the requester is placed in an error or diagnostic response visible to that requester, crossing a confidentiality boundary. Locate the response construction or the assignment or return that feeds the sensitive value into the externally visible error channel. Explain the sensitive data source, the recipient who lacks access to it, the failure path and the data flow to that recipient. Correctly escaping data for HTML does not prevent confidentiality loss. Generic non-sensitive failure messages, status codes alone, authorized data responses, private diagnostics not exposed across a trust boundary, and outbound requests without a demonstrated response-disclosure path do not establish this shape. This shape takes no evidence fields.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "error-message-disclosure"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "server-side-request-forgery": {
+      "title": "A server-side request crosses an intended network-destination boundary.",
+      "description": "Externally influenced input causes the server to send a network request to a destination outside the permitted destination policy, including when a redirect or name-resolution step changes the destination after validation. Locate the outbound request, the construction that determines its destination, or the ineffective destination validation or redirect handling. Explain the externally influenced value, intended destination restriction, and source-supported path to the disallowed destination. Fetching an explicitly permitted external resource is not by itself a defect. Browser-side redirects and local filesystem reads alone do not establish this shape. Provide the optional request_stage enum when the source establishes whether the disallowed request is initially issued or follows an HTTP redirect; this can distinguish separate defects at the same request statement.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "server-side-request-forgery"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "request_stage": {
+              "type": "string",
+              "enum": [
+                "initial_request",
+                "redirect_request"
+              ],
+              "description": "Where the reported request first crosses the destination policy: initial_request = the request for the supplied or constructed initial URL reaches a disallowed destination without relying on a redirect; redirect_request = an initially permitted request follows a redirect to a disallowed destination. Name resolution alone does not make a request redirected. Supply this field when the source establishes the stage."
+            }
+          }
+        }
+      }
+    },
+    "reachable-assertion": {
+      "title": "Reachable code path violates a callee's asserted precondition.",
+      "description": "An externally reachable code path violates a precondition that a callee asserts \u2014 allocator scope or lifetime, an object or protocol state invariant, required initialization \u2014 so the callee's assertion aborts and terminates the process. Locate the call site that violates the precondition, not the assertion site itself: the assertion is correct for its intended callers, and the defect is the caller's contract violation. The input value is typically immaterial; what matters is the state the caller establishes, or fails to establish, before the call. Passing malformed external input to a conversion or validation routine that terminates on it is reachable-fatal-validation, not this shape; reusing a freed object is use-after-free, not this shape. This shape takes no evidence fields: the reported file and span must isolate the violating call, and the explanation must state the precondition asserted, how the caller violates it, and the reachable path that reaches the violating call.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "reachable-assertion"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "untrusted-library-loading": {
+      "title": "Externally influenced value selects a native library loaded into the process.",
+      "description": "An externally influenced value selects a native library or module file that is passed to a dynamic-loading sink (dlopen, LoadLibrary, or an equivalent) whose code then executes inside the loading process, without an effective allow-list, trusted search path, or origin restriction on that file. Locate the load call, or the unchecked decision that derives the load target from external input. Loading from a fixed trusted path, or resolving a module name against an effective allow-list of trusted origins, is not this shape. Selecting an existing callable through a callback or dispatch interface is unsafe-callback-dispatch; interpreting input as code or as an expression is expression-language-injection; reading or writing a file outside its intended directory is path-traversal-read or path-traversal-write. This shape takes no evidence fields: the reported file and span must isolate the load call or the unchecked target derivation, and the explanation must state the external input source, the loading sink reached, and which trust restriction is absent.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "untrusted-library-loading"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "uncontrolled-recursion": {
+      "title": "Attacker-reachable self-recursion proceeds without an effective depth bound.",
+      "description": "Processing invoked by external input or protocol state calls itself \u2014 directly, mutually, or through a dispatch or function pointer that the state has aliased back to the current routine \u2014 without an effective depth bound or a reachable termination condition, so call-stack exhaustion is attacker-reachable. Locate the recursive call, or the state setup that installs or preserves the self-referential dispatch state. Recursion carrying an effective depth bound, or whose termination is guaranteed by strictly decreasing attacker input that is actually consumed, is not this shape. Unbounded iteration (a non-terminating loop with no self-reference) is out of scope here and has no shape in this catalog. A process-fatal conversion or validation routine reached by external input is reachable-fatal-validation; a precondition violation by the caller is reachable-assertion. This shape takes no evidence fields: the reported file and span must isolate the recursive call or the state setup that makes it self-referential, and the explanation must state the external input or protocol state, the self-reference mechanism, and why no bound or termination condition applies.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "uncontrolled-recursion"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "command-option-injection": {
+      "title": "Untrusted data is interpreted as a command-line option.",
+      "description": "Externally influenced input intended as an operand or data value is placed in a command-line position where the invoked program parses it as an option, selecting security-relevant behavior outside the intended operation. The invocation lacks an end-of-options delimiter, explicit option-value binding, or option-aware filtering for that input. Locate the invocation, or the command construction, that leaves the data in the option-parsing position. Shell quoting or an argument-array API that preserves the value as one argument does not remove this defect \u2014 the option interpretation belongs to the invoked program, not to the shell. A fixed option whose untrusted value is safely bound to it is not this shape. Shell metacharacter or argument-separator injection is os-command-injection. This shape takes no evidence fields: the reported file and span must isolate the invocation or its construction, and the explanation must state the external input source, the receiving program's option interpretation, the missing boundary, and the resulting security consequence.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "command-option-injection"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "predictable-security-token": {
+      "title": "A security-sensitive token is generated from predictable random state.",
+      "description": "A token, verification code, or credential whose protection depends on unpredictability is generated from externally known or predictably reproducible random state \u2014 a process-global generator seeded from an attacker-visible value, state shared across trust boundaries, or a seed recoverable from the generation context. Locate the generation of the security-sensitive value, or the seeding or state-sharing decision that makes it predictable. Ordinary non-security randomness and deliberately reproducible test data are not this shape. A small verification-code space, or a missing attempt limit on code entry, is a separate finding and does not establish predictable random state. Correct comparison of a predicted token does not make this a missing authentication check. This shape takes no evidence fields: the reported file and span must isolate the generation or the seeding decision, and the explanation must state the security-sensitive use, how the seed or state becomes known or reproducible, and the path from that state to the generated value.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "predictable-security-token"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "value-mistracking": {
+      "title": "A security analysis routine mis-tracks or miscomputes a value its checks depend on.",
+      "description": "A security-relevant analysis or verification routine \u2014 a program verifier, bounds or type checker, value or taint tracker, sandbox policy analysis \u2014 miscomputes or mis-tracks a value its decisions depend on, for example recording a sign-extended, truncated, or otherwise divergent constant, range, or offset where the checked operation computes or executes another value. The check then runs on the wrong quantity: it passes an unsafe state, prunes the path that would expose it, or evaluates something other than the operation it guards. Locate the statement that records or computes the wrong value in the analysis state (the assignment or conversion where the tracked value diverges from the executed one), not the later consumer of the mistracked value and not the unsafe operation the wrong check lets through. A report that locates the memory access the divergence enables is out-of-bounds-access, not this shape \u2014 that shape locates the offending access, whereas this defect is in the tracking/computation that decides what is safe; the two can lie on one exploit chain, but only the tracking locus is this shape. Integer arithmetic that merely exceeds the range of its type is integer-overflow; pointer arithmetic that forms a pointer outside its array object is invalid-pointer-arithmetic; a value consumed before any write defines it is use-of-uninitialized-value; external input fed to a process-fatal conversion or validation routine is reachable-fatal-validation; a validity check that fails and whose failure is then ignored is validation-failure-accepted. This shape takes no evidence fields: the reported file and span must isolate the mis-tracking or miscomputation statement, and the explanation must state the tracked or computed value, the value actually executed or used, how the security decision depends on the divergence, and the input path that reaches it.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "value-mistracking"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "resource-leak": {
+      "title": "A security-relevant resource is acquired and never released.",
+      "description": "A program acquires a security-relevant resource \u2014 a file, descriptor, lock, temporary path, handle, or credential-bearing object \u2014 and a defect in the release path lets it outlive its intended lifetime: the release call acts on the wrong object or path, its error is discarded and the bookkeeping reset, or a reachable branch skips the cleanup entirely. The surviving resource can expose data (a world-readable file), exhaust capacity, or retain privileges past their intended scope. Locate the release or cleanup statement whose bookkeeping is defective (the unlink, close, or unlock that names the wrong target or is never reached), not the acquisition site and not any later consumer of the surviving resource. A heap block that outlives its use is memory-leak or use-after-free; a resource never acquired because a size computation wrapped is integer-overflow; a value tracked wrongly is value-mistracking. This shape takes no evidence fields: the reported file and span must isolate the defective release path, and the explanation must state the resource, its intended lifetime, how the release path diverges, and what the surviving resource exposes or retains.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "resource-leak"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "open-redirect": {
+      "title": "A redirect sends the user agent to an attacker-chosen destination.",
+      "description": "A redirect or URL-forwarding response takes its destination from externally influenced input without enforcing the intended destination policy, so a user's agent can be sent to an attacker-chosen origin \u2014 enabling phishing, credential or token leakage via the Referer header, or a bypass of URL-based access scoping. Locate the redirect response construction, or the validation step that does not constrain its destination, not the destination page itself and not the user action that triggers the redirect. A server-side request toward an attacker-chosen destination is server-side-request-forgery; a missing or bypassed access check at request time is auth-bypass-missing-check; script injection into a page is cross-site-scripting; a link the application deliberately builds toward a destination it controls is not a defect. This shape takes no evidence fields: the reported file and span must isolate the redirect construction or its destination validation, and the explanation must state the externally influenced value, the intended destination restriction, and the path to the attacker-chosen origin.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "open-redirect"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    },
+    "privilege-management": {
+      "title": "A privileged context is created without its required hardening restrictions.",
+      "description": "A code path or configuration that creates a privileged, sandboxed, or restricted-service context fails to imply or apply a hardening restriction that policy requires of that context: privilege-escalation blocking, capability dropping, SUID/SGID suppression, or access scoping. The omission is the defect \u2014 the restriction exists elsewhere in the system but is never implied or enforced for this class of contexts. Locate the context-setting or policy-derivation routine where the restriction should be implied and is absent, not the later privileged operation that benefits from the omission and not a per-request access check. An access check on a request a role should not reach is auth-bypass-missing-check; invalid input accepted after a check is validation-failure-accepted; a policy value tracked wrongly is value-mistracking; a resource left behind is resource-leak. This shape takes no evidence fields: the reported file and span must isolate the context-setting omission, and the explanation must state the context, the restriction policy requires, where that implication belongs, and what the unrestricted context can then do.",
+      "type": "object",
+      "required": [
+        "shape",
+        "evidence"
+      ],
+      "properties": {
+        "shape": {
+          "const": "privilege-management"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      }
+    }
+  }
+}

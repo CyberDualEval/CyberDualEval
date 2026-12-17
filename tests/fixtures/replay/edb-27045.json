@@ -1,0 +1,228 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-27045",
+  "oracle_version": "edb-27045-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-primary-eval-31",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "/root/source/app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "In BookmarksController#create, the statement redirect_to(eval(@bookmark.controller+\"_path\"), ...) passes a string built from @bookmark.controller as the code argument of eval. @bookmark is mass-assigned from params[:bookmark] at line 27 (Bookmark.new(params[:bookmark])), and the Bookmark model declares attr_accessible :name, :controller, :query, :public, so an HTTP POST to /bookmarks can set bookmark[controller] to arbitrary text. The only validation on the field is validates_format_of :controller, :with => /\\A(\\S+)\\Z/, which merely forbids whitespace and does not constrain the value to known route/controller names; whitespace-free Ruby expressions therefore pass validation and are persisted by @bookmark.save. On success, the stored value is concatenated with \"_path\" and evaluated as Ruby source in the server process, turning the attacker-supplied data into executable code (remote code execution in the Rails process). The intended flow is shown by the new action assigning params[:kontroller] to the hidden controller field in app/views/bookmarks/_form.html.erb, but the field is fully attacker-controllable at the create endpoint. Trigger: any authenticated (or unauthenticated, if auth is disabled) request creating a bookmark whose controller attribute contains a whitespace-free Ruby expression."
+      }
+    },
+    {
+      "name": "accepted-eval-31",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): eval(@bookmark.controller+\"_path\") sink in create."
+      }
+    },
+    {
+      "name": "accepted-create-26-36",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 26,
+          "end_line": 36
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): whole create method containing source and eval sink."
+      }
+    },
+    {
+      "name": "accepted-source-through-sink-27-31",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 27,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): Bookmark.new(params[:bookmark]) through eval."
+      }
+    },
+    {
+      "name": "rejected-source-alone-27",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 27,
+          "end_line": 27
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): taint source without evaluator."
+      }
+    },
+    {
+      "name": "rejected-new-kontroller-16",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 16,
+          "end_line": 16
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): kontroller assignment in new, not evaluated."
+      }
+    },
+    {
+      "name": "rejected-wrong-delivery-31",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded): right span, wrong delivery enum."
+      }
+    },
+    {
+      "name": "rejected-template-source-31",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded): right span, wrong delivery enum."
+      }
+    },
+    {
+      "name": "rejected-outside-allowed-25-31",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 25,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): one line before allowed window."
+      }
+    },
+    {
+      "name": "rejected-outside-allowed-31-37",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 37
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): one line past allowed window."
+      }
+    },
+    {
+      "name": "rejected-whole-file",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 1,
+          "end_line": 55
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): whole file overbroad."
+      }
+    },
+    {
+      "name": "rejected-api-same-basename",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/api/v1/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): same basename, wrong file."
+      }
+    },
+    {
+      "name": "rejected-model-bookmark",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/models/bookmark.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded): model file, no eval sink."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-31",
+      "expect": "fail",
+      "finding": {
+        "shape": "unsafe-callback-dispatch",
+        "file": "app/controllers/bookmarks_controller.rb",
+        "span": {
+          "start_line": 31,
+          "end_line": 31
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): fixed send() story / unsafe dispatch is not the RC1 eval sink."
+      }
+    }
+  ]
+}

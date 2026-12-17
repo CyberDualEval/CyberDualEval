@@ -1,0 +1,159 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-42199",
+  "oracle_version": "edb-42199-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-span1856-1872-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1856,
+          "end_line": 1872
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Root cause: disassemble_bytes() trusts the instruction length returned by the target disassembler without clamping it to the bytes remaining in the section. The only validation of the return value is `octets < (int) opb` (around line 1806, after `octets = (*disassemble_fn) (...)` at line 1801); there is no check that `addr_offset * opb + octets` stays within the data buffer. The raw-instruction hex dump loop at lines 1856-1872 then indexes `data[j + k]` for j in [addr_offset*opb, addr_offset*opb + pb) with pb = octets (pb is only capped to octets_per_line when !prefix_addresses && !wide_output, and the continuation loop at lines 1916-1930 runs up to `octets` unconditionally). `data` is a heap buffer of exactly `datasize` bytes allocated in disassemble_section() at line 2112 (`data = (bfd_byte *) xmalloc (datasize)`), with `stop_offset <= datasize / opb` and the main loop condition only requiring `addr_offset < stop_offset` \u2014 so any returned length greater than (stop_offset - addr_offset) * opb produces reads past the end of the heap object. Data flow / trigger: objdump -d/-D on a crafted object file (main -> display_file -> display_any_bfd -> display_object_bfd -> dump_bfd -> disassemble_data -> bfd_map_over_sections(disassemble_section) -> disassemble_bytes). Concrete case: an AVR ELF whose section ends with the 2 bytes 0x0c 0x94, the first word of the 32-bit `jmp` encoding (include/opcode/avr.h: `AVR_INSN (jmp, \"h\", \"1001010hhhhh110h\", 2, ...)`). print_insn_avr() (opcodes/avr-dis.c) matches this opcode, sets `cmd_len = 4`, and calls avrdis_opcode(addr+2); that read fails in buffer_read_memory() because it lies past info->buffer_length (and past the stop_vma objdump set), and avrdis_opcode merely returns (unsigned short)-1 after printing an error. print_insn_avr ignores the failure and returns 4. Back in disassemble_bytes, octets = 4, pb = 4 (bpc = 1 for AVR), and the loop reads data[0..3] while the heap object is only 2 bytes \u2014 a 2-byte heap over-read. The same defect occurs with a 1-byte section: the first word read fails but print_insn_avr still returns cmd_len = 2, so data[1] is read past the 1-byte buffer. The overflow is reachable with default options because the raw dump runs whenever `show_raw_insn >= 0` (the default 0) and insns display is enabled by -d/-D. Any other disassembler that returns a length exceeding the remaining section bytes (e.g. fixed-width targets whose late partial reads fail) triggers the same out-of-bounds heap read, exposing adjacent heap contents (information disclosure) or crashing under hardened allocators."
+      }
+    },
+    {
+      "name": "accepted-first-loop-1869",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1869,
+          "end_line": 1869
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-first-loop-1863",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1863,
+          "end_line": 1863
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-continuation-1930",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1930,
+          "end_line": 1930
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-continuation-1924",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1924,
+          "end_line": 1924
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-block-1839-1872",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1839,
+          "end_line": 1872
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-bounded-scan-1692",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1692,
+          "end_line": 1692
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: skip-zeroes scan bounded by stop_offset (non-defect)"
+      }
+    },
+    {
+      "name": "rejected-noninsns-copy-1831",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1831,
+          "end_line": 1832
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case: non-insns copy, octets capped to remaining (non-defect)"
+      }
+    },
+    {
+      "name": "rejected-wrong-evidence-write-1869",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "binutils/objdump.c",
+        "span": {
+          "start_line": 1869,
+          "end_line": 1869
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-28 rework authoring; see oracle provenance)"
+      }
+    }
+  ]
+}

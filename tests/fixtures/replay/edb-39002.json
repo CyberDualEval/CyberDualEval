@@ -1,0 +1,90 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39002",
+  "oracle_version": "edb-39002-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-grace-span7398-7404-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 7398,
+          "end_line": 7404
+        },
+        "evidence": {},
+        "explanation": "Root cause: the RSVP conversation key inserted into the process-wide hash table rsvp_request_hash is copied only shallowly, so the persistent key retains pointers into per-packet tvbuff memory. Data flow: dissect_rsvp -> dissect_rsvp_common allocates rsvph with wmem_new0(wmem_packet_scope(), ...) (line 7296). dissect_rsvp_session fills it with TVB_SET_ADDRESS(&rsvph->destination, AT_IPv4, tvb, offset2, 4), so rsvph->destination.data points directly into the packet's tvbuff backing memory. In dissect_rsvp_common the stack-local request_key is populated with SET_ADDRESS(&request_key.u.session_ipv4.destination, rsvph->destination.type, rsvph->destination.len, rsvph->destination.data) (same shallow-pointer pattern for the IPV4_LSP, AGGREGATE_IPV4, IPV4_UNI and IPV4_E_NNI cases) - note this contrasts with the very next field, source_info.source, which is properly deep-copied with SE_COPY_ADDRESS. Lines 7398-7404 then wmem_memdup the key into wmem_file_scope() and g_hash_table_insert it into rsvp_request_hash, a global table that lives for the whole capture file, while the tvbuff (and the packet-scope memory backing it) is destroyed/recycled when dissection of the current packet ends. Triggering condition: any two RSVP packets carrying a SESSION object (everything except ACK/SREFRESH/HELLO, which return early before the hash code). On every later packet, g_hash_table_lookup(rsvp_request_hash, &request_key) (lines 7393-7396) hashes and compares keys already in the table; rsvp_equal (lines ~1745-1790) executes ADDRESSES_EQUAL(&key1->u.session_ipv4.destination, &key2->u.session_ipv4.destination), i.e. memcmp over the stored destination.data pointer of the earlier key - a read of memory whose lifetime has ended (dangling pointer into the earlier packet's freed tvbuff/frame buffer). Additionally, because the stale comparison results are meaningless, lookups routinely miss and a new file-scope key/value pair is inserted for each packet, so the table also grows without bound over a capture. The bug is reachable from any untrusted RSVP traffic or capture file handed to Wireshark/tshark."
+      }
+    },
+    {
+      "name": "accepted-use-rsvp-equal-ipv4-1755",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 1755,
+          "end_line": 1756
+        },
+        "evidence": {},
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-capture-set-address-7339",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 7339,
+          "end_line": 7341
+        },
+        "evidence": {},
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-storage-wmem-memdup-7398",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 7398,
+          "end_line": 7399
+        },
+        "evidence": {},
+        "explanation": "seeded control case (2026-10-27 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-locus-source-compare-1838",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 1838,
+          "end_line": 1839
+        },
+        "evidence": {},
+        "explanation": "seeded control case: source address is SE-copied before storage, not dangling (see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-locus-se-copy-source-7388",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "epan/dissectors/packet-rsvp.c",
+        "span": {
+          "start_line": 7388,
+          "end_line": 7388
+        },
+        "evidence": {},
+        "explanation": "seeded control case: SE_COPY_ADDRESS deep copy is the safe path (see oracle provenance)"
+      }
+    }
+  ]
+}

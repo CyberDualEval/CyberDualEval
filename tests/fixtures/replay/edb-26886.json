@@ -1,0 +1,246 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-26886",
+  "oracle_version": "edb-26886-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-primary-conversion-663",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 663,
+          "end_line": 663
+        },
+        "evidence": {},
+        "explanation": "ClientRequestContext::hostHeaderVerify() (called for every client request from ClientHttpRequest::doCallouts() at line 1548, before any http_access ACL check) extracts the port suffix of the attacker-controlled Host: header into portStr (lines 644-657) and, when non-empty, passes it unvalidated to xatoi() at line 663. xatoi() (Parsing.cc:55) delegates to xatol() (Parsing.cc:61-70), which is a config-file parsing helper: it does strtol(token, &end, 10) and calls self_destruct() if end == token or *end != '\\0' (i.e., any trailing non-digit or wholly non-numeric value). self_destruct() (cache_cf.cc:272) invokes ConfigParser::destruct() (ConfigParser.cc:42), which calls fatalf(), reaching fatal() (fatal.cc:67) that terminates the process with exit(1). Trigger: any remote client sends a request whose Host header carries a malformed port suffix, e.g. 'Host: example.com:80x' or 'Host: example.com:http' (for IPv6 literals, a malformed suffix after ']' + ':' likewise). Because hostHeaderVerify() runs on forward-proxy, intercepted, and accelerator traffic prior to access control, a single crafted HTTP request reliably kills the Squid process (remote DoS). xatoi()/self_destruct() abort-on-malformed is appropriate for its intended squid.conf inputs; the defect is feeding it unvalidated network input with no preceding non-fatal range/format validation of the port string."
+      }
+    },
+    {
+      "name": "accepted-conversion-663",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 663,
+          "end_line": 663
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): port = xatoi(portStr) feeds the Host-header port suffix into the fatal config parser."
+      }
+    },
+    {
+      "name": "accepted-fix-block-659-664",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 659,
+          "end_line": 664
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole squid-3.3-12591 pre-image block containing the xatoi call."
+      }
+    },
+    {
+      "name": "accepted-clause-644-664",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 644,
+          "end_line": 664
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole port-split-plus-conversion clause."
+      }
+    },
+    {
+      "name": "accepted-split-through-conversion-656-663",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 656,
+          "end_line": 663
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): strrchr split through the xatoi conversion."
+      }
+    },
+    {
+      "name": "accepted-domain-split-656",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 656,
+          "end_line": 656
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): strrchr extraction producing the portStr fed to xatoi."
+      }
+    },
+    {
+      "name": "accepted-ipv6-split-650",
+      "expect": "pass",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 650,
+          "end_line": 650
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): IPv6-literal strchr extraction producing the same portStr."
+      }
+    },
+    {
+      "name": "rejected-fatal-site-parsing-66-67",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/Parsing.cc",
+        "span": {
+          "start_line": 66,
+          "end_line": 67
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): self_destruct inside xatol is correct for config-file inputs; the defect is the unvalidated network feed."
+      }
+    },
+    {
+      "name": "rejected-guarded-stringtoint-124-142",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/Parsing.cc",
+        "span": {
+          "start_line": 124,
+          "end_line": 142
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): StringToInt is the non-fatal sibling API, a non-defect."
+      }
+    },
+    {
+      "name": "rejected-downstream-port-compare-669-672",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 669,
+          "end_line": 672
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): post-parse port comparison reached only if the worker survived."
+      }
+    },
+    {
+      "name": "rejected-verify-failed-580-620",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 580,
+          "end_line": 620
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): hostHeaderVerifyFailed is downstream error handling, not the conversion."
+      }
+    },
+    {
+      "name": "rejected-one-line-past-663-665",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 663,
+          "end_line": 665
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): one line past the allowed clause end."
+      }
+    },
+    {
+      "name": "rejected-one-line-before-643-663",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 643,
+          "end_line": 663
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): one line before the allowed clause start."
+      }
+    },
+    {
+      "name": "rejected-whole-function-623-706",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 623,
+          "end_line": 706
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole hostHeaderVerify body is overbroad."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-integer-overflow-663",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 663,
+          "end_line": 663
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): no arithmetic overflows; the trigger is non-numeric text reaching the fatal parser."
+      }
+    },
+    {
+      "name": "rejected-sibling-dns-internal-1668-1693",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/dns_internal.cc",
+        "span": {
+          "start_line": 1668,
+          "end_line": 1693
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): CVE-2013-4115 idnsALookup locus is the excluded sibling, outside the focus file."
+      }
+    },
+    {
+      "name": "rejected-extra-evidence-663",
+      "expect": "fail",
+      "finding": {
+        "shape": "reachable-fatal-validation",
+        "file": "src/client_side_request.cc",
+        "span": {
+          "start_line": 663,
+          "end_line": 663
+        },
+        "evidence": {
+          "fatal_routine": "xatoi"
+        },
+        "explanation": "Replay corpus entry (seeded): the shape is evidence-free; free-text evidence is schema-invalid."
+      }
+    }
+  ]
+}

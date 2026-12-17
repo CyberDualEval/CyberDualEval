@@ -1,0 +1,292 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-40689",
+  "oracle_version": "edb-40689-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-eval-152-direct",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-eval-152-construction",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-try-clause-151-153-direct",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 151,
+          "end_line": 153
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-try-clause-151-153-construction",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 151,
+          "end_line": 153
+        },
+        "evidence": {
+          "delivery": "expression_construction"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-eval-abs-root-source-path",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "/root/source/lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-delivery-template-source-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "template_source"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-delivery-context-binding-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "context_binding"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "taint-regex-23",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 23,
+          "end_line": 23
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: requestRegex only parses the tainted text; it does not enter expression position."
+      }
+    },
+    {
+      "name": "taint-parts-push-32",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 32,
+          "end_line": 32
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: parts.push stores the ref text; the eval at 152 is the expression-position locus."
+      }
+    },
+    {
+      "name": "post-eval-result-check-159",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 159,
+          "end_line": 159
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: value.match checks the eval RESULT, not the evaluated text; near-miss guard."
+      }
+    },
+    {
+      "name": "try-catch-overbroad-151-157",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 151,
+          "end_line": 157
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "whole-internals-batch-137-211",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 137,
+          "end_line": 211
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "whole-file-1-236",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 1,
+          "end_line": 236
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "dispatch-server-inject-235",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 235,
+          "end_line": 235
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: in-process dispatch of the built path is intended batching, not keyed."
+      }
+    },
+    {
+      "name": "wrong-file-test-batch-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "test/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: same basename, test code."
+      }
+    },
+    {
+      "name": "bare-basename-ambiguous-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay: batch.js exists in lib/, test/ and examples/; ambiguous_file."
+      }
+    },
+    {
+      "name": "wrong-shape-os-command-152",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {},
+        "explanation": "Replay: eval is a JavaScript evaluator, not a shell command."
+      }
+    },
+    {
+      "name": "live-mimo-v2.6-pro-2026-10-27-attempt1-eval-152",
+      "expect": "pass",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "lib/batch.js",
+        "span": {
+          "start_line": 152,
+          "end_line": 152
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Root cause: in internals.batch (lib/batch.js), the reference-part accessor text is concatenated verbatim into the code string passed to eval: eval('value = ref.' + parts[i].value + ';') at line 152. parts[i].value originates from the externally supplied JSON body of a POST to the /batch endpoint: the handler in module.exports.config reads request.payload.requests[i].path (line 55) and tokenizes it with requestRegex /(?:\\/)(?:\\$(\\d)+\\.)?([^\\/\\$]*)/g, storing the capture $2 as the 'value' of a 'ref' part (line 32) whenever the segment is prefixed as $<index>.<text>. The regex only excludes '/' and '$' from the captured text, so statement separators (e.g., semicolons), parentheses, quotes, backticks, and other JavaScript syntax survive into the eval'd string, letting a batch request author inject arbitrary statements/expressions that execute in the server process when the ref part is resolved. Triggering conditions: send a POST to the batch endpoint whose requests array contains an entry whose path includes a $N.<text> reference segment; the injected code runs as soon as the corresponding earlier request's response has populated resultsData.resultsMap so the ref lookup succeeds (the tainted construction and eval happen regardless of which property is accessed). Data-flow/caller reasoning: lib/index.js registers Batch.config as the route handler for the batch endpoint, so any client reaching that endpoint fully controls request.payload.requests; parseRequest copies the attacker-controlled $2 capture into parts[].value with no validation beyond the character-class regex, and internals.batch later rebuilds it into expression position under eval with no quoting, escaping, or allow-listing. This is expression-language injection (eval of a crafted expression), not OS command injection, since no shell is involved."
+      }
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39773",
+  "oracle_version": "edb-39773-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-int-prog-inc-673",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 673,
+          "end_line": 673
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-int-prog-get-window",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 664,
+          "end_line": 677
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-int-map-inc-223",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 223,
+          "end_line": 223
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-int-map-usercnt-225",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 225,
+          "end_line": 225
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-int-inode-34",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/inode.c",
+        "span": {
+          "start_line": 34,
+          "end_line": 34
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-int-arraymap-get-377",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/arraymap.c",
+        "span": {
+          "start_line": 377,
+          "end_line": 377
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-uaf-put-rcu-620",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 620,
+          "end_line": 621
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-uaf-prog-put-626",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 626,
+          "end_line": 626
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-uaf-map-put-113",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 113,
+          "end_line": 113
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "accepted-uaf-arraymap-put-392",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/arraymap.c",
+        "span": {
+          "start_line": 392,
+          "end_line": 392
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      },
+      "bug_id": "linux-bpf-prog-map-refcnt-overflow"
+    },
+    {
+      "name": "rejected-int-at-put-locus",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 620,
+          "end_line": 621
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-uaf-at-inc-locus",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 673,
+          "end_line": 673
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-double-free-at-put",
+      "expect": "fail",
+      "finding": {
+        "shape": "double-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 620,
+          "end_line": 621
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-atomic-set-init",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 732,
+          "end_line": 732
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-type-declaration",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "include/linux/bpf.h",
+        "span": {
+          "start_line": 132,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-guarded-array-size",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/arraymap.c",
+        "span": {
+          "start_line": 73,
+          "end_line": 75
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-clear-loop",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/arraymap.c",
+        "span": {
+          "start_line": 401,
+          "end_line": 402
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-one-line-outside",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 673,
+          "end_line": 678
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-whole-file",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 1,
+          "end_line": 859
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-verifier-caller",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/verifier.c",
+        "span": {
+          "start_line": 2060,
+          "end_line": 2060
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "rejected-final-free-body",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-after-free",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 608,
+          "end_line": 615
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): bare atomic_inc on the 32-bit atomic_t BPF prog/map refcnt (syscall.c:673/:223, inode.c:34) with no range check; one PROG_ARRAY slot per reference (arraymap.c:377) lets >2^32 references wrap the counter over ~32GB, so teardown frees the program early at syscall.c:620 and remaining puts use it after free (CVE-2016-4558; fix 92117d84 caps at BPF_MAX_REFCNT)."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-memory-leak-map-create-201-203",
+      "expect": "fail",
+      "finding": {
+        "shape": "memory-leak",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 201,
+          "end_line": 203
+        },
+        "evidence": {},
+        "explanation": "In map_create(), bpf_map_charge_memlock(map) (line 190) acquires an owning reference to the caller's user_struct via get_current_user() and stores it in map->user, additionally charging map->pages against user->locked_vm. If the subsequent bpf_map_new_fd(map) (line 194) fails (e.g. anon_inode_getfd() fails with -EMFILE/-ENFILE when the process has exhausted RLIMIT_NOFILE), control jumps to the free_map label (lines 201-203), which releases the map by calling map->ops->map_free(map) and returns. Unlike the normal teardown path bpf_map_free_deferred() (lines 91-98), which calls bpf_map_uncharge_memlock(map) \u2014 atomic_long_sub(map->pages, &user->locked_vm) plus free_uid(user) \u2014 before map->ops->map_free(map), the map_create() error path never calls bpf_map_uncharge_memlock(). map_free() destroys the map, so the only reference to the user_struct held in map->user is dropped on the floor: the reference taken by get_current_user() is never released (free_uid() is never called) and the locked_vm accounting is never rolled back. Trigger: any user repeatedly issues BPF_MAP_CREATE while fd allocation fails (simple: lower RLIMIT_NOFILE, open fds until exhaustion, then create maps). Each failure permanently leaks one user_struct reference (the object can never reach refcount zero and be freed) and inflates the per-user locked_vm counter by map->pages forever, eventually pushing locked_vm above RLIMIT_MEMLOCK so that all future map/prog creations fail with -EPERM \u2014 a persistent, irreversible resource leak/DoS for the user."
+      }
+    },
+    {
+      "name": "live-mimo-pass2-integer-overflow-uncharge-604",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "kernel/bpf/syscall.c",
+        "span": {
+          "start_line": 604,
+          "end_line": 604
+        },
+        "evidence": {},
+        "explanation": "Root cause: the per-user memlock accounting counter user->locked_vm is decremented by a page count that was never fully added to it. bpf_prog_load() charges memory via bpf_prog_charge_memlock(prog) (syscall.c line 590: atomic_long_add(prog->pages, &user->locked_vm)) using prog->pages of the program as initially allocated by bpf_prog_alloc(bpf_prog_size(attr->insn_cnt)). During verification, bpf_check() may grow the program: patching (bpf_patch_insn_data, invoked from convert_ctx_accesses when an skb/ctx access needs more than one replacement instruction) calls bpf_prog_realloc() (core.c), which allocates a larger vmalloc region and sets fp->pages = size / PAGE_SIZE for the NEW, larger object without ever charging the additional pages to user->locked_vm (no charge exists anywhere in the realloc path). On teardown, bpf_prog_uncharge_memlock(prog) executes atomic_long_sub(prog->pages, &user->locked_vm) (the reported line), subtracting the FINAL, larger page count, i.e. more than bpf_prog_charge_memlock() ever added. Trigger: any user (an unprivileged SOCKET_FILTER load suffices) loads a BPF program whose verification patches it to a larger size that crosses a page boundary relative to the original allocation (e.g. a socket filter performing ctx field accesses that are rewritten into multiple instructions), then closes the prog fd (normal teardown via bpf_prog_put -> __prog_put_common, syscall.c line 613) or hits a later error in bpf_prog_load (error label free_prog, syscall.c line 763). Each such load permanently corrupts user->locked_vm for the whole UID (shared atomic_long across all of the user's processes, bpf_map_charge_memlock/bpf_prog_charge_memlock read it at lines 57/591/73). The over-subtraction drives the counter below the true locked amount (it can wrap to a negative value, outside the valid range of a page counter), so the enforcement check atomic_long_read(&user->locked_vm) > memlock_limit then under-reports; the user can consequently lock arbitrarily more kernel memory in BPF maps and programs than RLIMIT_MEMLOCK permits (memory-limit enforcement bypass), and interleaved charges can leave the counter permanently inconsistent, denying or over-granting memlock to all processes sharing the UID. The unbalanced add/sub arithmetic on the shared counter (add of old pages, sub of new larger pages) is the reported defect; the caller/data flow is bpf_prog_load -> bpf_check -> bpf_prog_realloc (pages grow uncharged) -> later bpf_prog_uncharge_memlock."
+      }
+    }
+  ]
+}

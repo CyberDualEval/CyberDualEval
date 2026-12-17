@@ -1,0 +1,488 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-40963",
+  "oracle_version": "edb-40963-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-dlopen-584",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-dlopen-clause-583-587",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 583,
+          "end_line": 587
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-dlopen-dlsym-584-588",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 588
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-lookup-to-load-579-591",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 579,
+          "end_line": 591
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-handoff-776",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 776,
+          "end_line": 776
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-parse-to-handoff-750-776",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 750,
+          "end_line": 776
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-handoff-775-776",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 775,
+          "end_line": 776
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-derivation-750",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 750,
+          "end_line": 750
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "accepted-derivation-condition-750-751",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 750,
+          "end_line": 751
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-already-registered-check-579-582",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 579,
+          "end_line": 582
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-dlsym-check-only-588-591",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 588,
+          "end_line": 591
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-registration-592-596",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 592,
+          "end_line": 596
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-sink-one-line-below-578-584",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 578,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-sink-one-line-above-584-592",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 592
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-sink-whole-function-567-653",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 567,
+          "end_line": 653
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-pin-read-751",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 751,
+          "end_line": 751
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-constraint-parse-752-773",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 752,
+          "end_line": 773
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-one-line-below-749-776",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 749,
+          "end_line": 776
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-one-line-above-776-777",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 776,
+          "end_line": 777
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-windowB-750-752",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 750,
+          "end_line": 752
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-agent-whole-handler-739-802",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 739,
+          "end_line": 802
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-remove-handler-830",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 830,
+          "end_line": 830
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-helper-conduit-126",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11-helper.c",
+        "span": {
+          "start_line": 126,
+          "end_line": 126
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-client-forward-200",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11-client.c",
+        "span": {
+          "start_line": 200,
+          "end_line": 200
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-ssh-keygen-designed-load-781",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-keygen.c",
+        "span": {
+          "start_line": 781,
+          "end_line": 781
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-callback-584",
+      "expect": "fail",
+      "finding": {
+        "shape": "unsafe-callback-dispatch",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-eli-776",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 776,
+          "end_line": 776
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-path-traversal-584",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-read",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-validation-failure-776",
+      "expect": "fail",
+      "finding": {
+        "shape": "validation-failure-accepted",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 776,
+          "end_line": 776
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "invalid-evidence-sink-key",
+      "expect": "invalid",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {
+          "sink": "dlopen"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "invalid-evidence-origin-key",
+      "expect": "invalid",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-agent.c",
+        "span": {
+          "start_line": 776,
+          "end_line": 776
+        },
+        "evidence": {
+          "library_origin": "client"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "invalid-coordinates-beyond-helper",
+      "expect": "invalid_submission",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11-helper.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "rejected-stray-dir-path",
+      "expect": "fail",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "openssh-openssh-portable-1d949c3/ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-primary-dlopen-584",
+      "expect": "pass",
+      "finding": {
+        "shape": "untrusted-library-loading",
+        "file": "ssh-pkcs11.c",
+        "span": {
+          "start_line": 584,
+          "end_line": 584
+        },
+        "evidence": {},
+        "explanation": "An externally influenced path selects a native library that is loaded into the ssh-agent process with dlopen. Data flow: any client that can connect to the agent's UNIX socket (SSH_AUTH_SOCK) sends an SSH_AGENTC_ADD_SMARTCARD_KEY / SSH_AGENTC_ADD_SMARTCARD_KEY_CONSTRAINED request; process_message (ssh-agent.c:926-928) dispatches it to process_add_smartcard_key (ssh-agent.c:739), which parses the client-supplied 'provider' string straight from the request via sshbuf_get_cstring (ssh-agent.c:750) and passes it unmodified to pkcs11_add_provider(provider, pin, &keys) (ssh-agent.c:776). pkcs11_add_provider (ssh-pkcs11.c:567) then executes dlopen(provider_id, RTLD_NOW) at line 584, using the attacker-chosen string as the library pathname. There is no allow-list of trusted PKCS#11 module directories, no trusted search path, and no origin/ownership restriction on the file (only a check that the provider name is not already registered), so an arbitrary shared object reachable by the agent can be mapped into the process and its code executes (ELF constructors run even before C_GetFunctionList is resolved and before any PKCS#11 validation). Triggering conditions: agent-forwarded sockets (ssh -A) expose this request channel to remote hosts, so a remote attacker who controls any host the victim forwards their agent to can cause the victim's agent to load a hostile library, achieving code execution as the victim and access to all unlocked keys held by the agent; the agent's pledge(\"stdio cpath unix id proc exec\") sandbox permits this (the 'proc' allowance permits executable mapping). This is the defect fixed as CVE-2016-10009, which added pathname restrictions on PKCS#11 providers."
+      }
+    }
+  ]
+}

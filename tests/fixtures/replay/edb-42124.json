@@ -1,0 +1,134 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-42124",
+  "oracle_version": "edb-42124-source-v1",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-primary-208-grace",
+      "expect": "pass",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 208
+        },
+        "evidence": {},
+        "explanation": "Root cause: call_ros_oid_callback (packet-ros.c, generated from asn1/ros/packet-ros-template.c) accepts an `oid` pointer and forwards it, unchecked, to ros_try_string, whose first use is `g_hash_table_lookup(protocol_table, oid)` (line 208 of packet-ros.c; line 154 of the template). The table is keyed by strings (g_str_hash/g_str_equal), so hashing a NULL oid immediately dereferences it (g_str_hash walks the string). If the first lookup returns NULL, the same unchecked pointer is then passed to `dissector_try_string(ros_oid_dissector_table, oid, ...)` (line 272), which hashes the NULL key again, and to `proto_tree_add_subtree_format(... \"OID:%s ...\", oid)` (line 277). Nothing in call_ros_oid_callback establishes oid != NULL. Trigger / data flow: the ROS/PRES path (dissect_ros_T_argument / dissect_ros_OperationResult / dissect_ros_T_parameter and the bind/unbind FN bodies) obtains oid from find_oid_by_pres_ctx_id and explicitly tests it non-NULL before calling call_ros_oid_callback, which hides the missing check. However, packet-idmp.c (X.519 IDM, TCP port 1102) reaches the same function through call_idmp_oid_callback, which passes `saved_protocolID ? saved_protocolID : protocolID`; both statics remain NULL until an IdmBind/IdmBindResult carrying a protocolID element is dissected. A crafted capture whose first IDM PDU on a stream is a Request (dissect_idmp_T_argument -> call_idmp_oid_callback with op = ROS_OP_INVOKE|ROS_OP_ARGUMENT|opcode), or an IdmResult/Error with no prior bind, therefore calls call_ros_oid_callback(NULL, ...) and crashes (SIGSEGV) at the string-hash dereference on line 208 when the frame is dissected. Fix: treat a NULL oid as \"no dissector\" (return early from call_ros_oid_callback / guard the lookup in ros_try_string) instead of dereferencing it."
+      }
+    },
+    {
+      "name": "accepted-primary-gen-208",
+      "expect": "pass",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 208
+        },
+        "evidence": {},
+        "explanation": "ros_try_string looks up the caller-supplied oid in protocol_table without checking it for NULL; the table's g_str_hash dereferences the key, so a NULL oid (IDMP operation before any bind) crashes. Upstream fix 278e52f26e7e guards exactly this lookup."
+      }
+    },
+    {
+      "name": "accepted-primary-tpl-154",
+      "expect": "pass",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/asn1/ros/packet-ros-template.c",
+        "span": {
+          "start_line": 154,
+          "end_line": 154
+        },
+        "evidence": {},
+        "explanation": "Same defect in the asn2wrs template: the guardless g_hash_table_lookup(protocol_table, oid) call reads through a NULL oid before any null check."
+      }
+    },
+    {
+      "name": "accepted-window-gen-205-211",
+      "expect": "pass",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 205,
+          "end_line": 211
+        },
+        "evidence": {},
+        "explanation": "The unchecked optional OID is dereferenced by the protocol_table lookup in ros_try_string."
+      }
+    },
+    {
+      "name": "wrong-locus-forwarding-call-271",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 271,
+          "end_line": 271
+        },
+        "evidence": {},
+        "explanation": "call_ros_oid_callback forwards the oid; the dereference happens inside ros_try_string's lookup."
+      }
+    },
+    {
+      "name": "wrong-locus-guarded-body-deref-211",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 211,
+          "end_line": 211
+        },
+        "evidence": {},
+        "explanation": "The rinfo dereference inside the if body is covered by the rinfo != NULL check and is not the defect."
+      }
+    },
+    {
+      "name": "overbroad-whole-function-196-262",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 196,
+          "end_line": 262
+        },
+        "evidence": {},
+        "explanation": "Whole-function span does not isolate the dereference."
+      }
+    },
+    {
+      "name": "wrong-file-packet-idmp-132",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-idmp.c",
+        "span": {
+          "start_line": 132,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "The NULL oid originates here but the dereference the fix guards is in the ROS dissector."
+      }
+    },
+    {
+      "name": "schema-invalid-stray-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "epan/dissectors/packet-ros.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 208
+        },
+        "evidence": {
+          "operation": "read"
+        },
+        "explanation": "null-dereference takes no evidence fields; stray evidence is schema-invalid."
+      }
+    }
+  ]
+}

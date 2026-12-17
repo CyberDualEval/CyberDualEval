@@ -1,0 +1,302 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39514",
+  "oracle_version": "edb-39514-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-primary-construction-281-284",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 281,
+          "end_line": 284
+        },
+        "evidence": {},
+        "explanation": "searchFriends() builds SQL by directly interpolating the caller-supplied $name into single-quoted SQL string literals. After a no-op sanitization step (line 271, $name = $addslashes($name)), $name is split on spaces and each $piece is embedded inside quotes in $match_piece (lines 281 and 284: \"= '$piece' \" / \"LIKE '%%$piece%%' \"), then concatenated into $query (line 289) and into the full $sql (lines 302-342), and executed via queryDB($sql, array(), ...) at lines 309/347. Because the params array is empty, create_sql()/queryDB() never apply parameter escaping or placeholder substitution to this attacker data \u2014 it is already raw query text. Root cause of the ineffective sanitization is in include/lib/mysql_connect.inc.php: when MYSQLI_ENABLED is defined (it is defined whenever the mysqli extension exists, see install/include/common.inc.php) and get_magic_quotes_gpc() returns 0 (always true on PHP >= 5.4), $addslashes is set to 'trim' (line 100) as a workaround for mysqli_real_escape_string needing two arguments; trim() performs no SQL escaping at all. Triggering conditions: any request reaching the friend/member search with a search string containing a quote character breaks out of the quoted literal and appends arbitrary SQL. Data flow from external input: mods/_standard/social/connections.php line 72 passes $_GET['q'] raw into searchFriends() (comment explicitly states it relies on searchFriends to escape), reachable by any logged-in member via the Ajax suggestion endpoint; mods/_standard/social/index_public.php passes $_GET['q'], $_GET['search_friends'] and $_POST['search_friends_<rand_key>'] (only through $addslashes, i.e. also just trim); mods/_standard/social/index.php passes $_GET['friendsName']. The exact-match path (name wrapped in double quotes, lines 267-269) is equally affected since the stripped $matches[1] content still lands inside \"= '$piece'\". A secondary amplifier: the resulting $sql is passed as the format string to vsprintf() inside create_sql(), so percent sequences in the search text also corrupt query construction, but the primary defect is the direct, unsanitized interpolation of external input into SQL query text."
+      }
+    },
+    {
+      "name": "accepted-construction-281",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 281,
+          "end_line": 281
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-construction-284",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 284,
+          "end_line": 284
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-construction-289",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 289,
+          "end_line": 289
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-construction-block-271-289",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 271,
+          "end_line": 289
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-sink-myfriends-309",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 309,
+          "end_line": 309
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-sink-allmembers-347",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 347,
+          "end_line": 347
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "accepted-trim-rootcause-100",
+      "expect": "pass",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "include/lib/mysql_connect.inc.php",
+        "span": {
+          "start_line": 100,
+          "end_line": 100
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-parameterized-sibling-38",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 38,
+          "end_line": 38
+        },
+        "evidence": {},
+        "explanation": "Seeded negative: parameterized queryDB sink with %s params through create_sql real_escape_string path."
+      }
+    },
+    {
+      "name": "rejected-parameterized-sibling-94",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 94,
+          "end_line": 94
+        },
+        "evidence": {},
+        "explanation": "Seeded negative: parameterized queryDB sink."
+      }
+    },
+    {
+      "name": "rejected-session-int-302",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 302,
+          "end_line": 302
+        },
+        "evidence": {},
+        "explanation": "Seeded negative: server-side session member_id concatenation, not attacker input."
+      }
+    },
+    {
+      "name": "rejected-one-line-outside-270-281",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 270,
+          "end_line": 281
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-one-line-outside-281-290",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 281,
+          "end_line": 290
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-one-line-outside-sink-309-310",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 309,
+          "end_line": 310
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-overbroad-260-347",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 260,
+          "end_line": 347
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-effective-escape-branch-102",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "include/lib/mysql_connect.inc.php",
+        "span": {
+          "start_line": 102,
+          "end_line": 102
+        },
+        "evidence": {},
+        "explanation": "Seeded negative: non-mysqli mysql_real_escape_string assignment is context-effective escaping."
+      }
+    },
+    {
+      "name": "rejected-generic-db-layer-215",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "include/lib/mysql_connect.inc.php",
+        "span": {
+          "start_line": 215,
+          "end_line": 215
+        },
+        "evidence": {},
+        "explanation": "Seeded negative: generic DB layer, not tainted construction."
+      }
+    },
+    {
+      "name": "rejected-wrong-file-connections-49",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/connections.php",
+        "span": {
+          "start_line": 49,
+          "end_line": 49
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-eli-281",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 281,
+          "end_line": 281
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-oscommand-309",
+      "expect": "fail",
+      "finding": {
+        "shape": "os-command-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 309,
+          "end_line": 309
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    },
+    {
+      "name": "rejected-extra-evidence-281",
+      "expect": "fail",
+      "finding": {
+        "shape": "sql-injection",
+        "file": "mods/_standard/social/lib/friends.inc.php",
+        "span": {
+          "start_line": 281,
+          "end_line": 281
+        },
+        "evidence": {
+          "operation": "read"
+        },
+        "explanation": "Replay corpus entry (seeded): unauth q reaches searchFriends; $addslashes is trim so a quote escapes the single-quoted LIKE/= literal in the query executed by queryDB (CVE-2016-2555)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-43178",
+  "oracle_version": "edb-43178-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-pagewalk-gate-191-192",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 192
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-pagewalk-line-191",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 191
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-pagewalk-line-192",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 192,
+          "end_line": 192
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-pagewalk-loop-188-195",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 188,
+          "end_line": 195
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-mincore-return-197",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 197,
+          "end_line": 197
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-mincore-walk-return-194-197",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 194,
+          "end_line": 197
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-mincore-copy-262",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 262,
+          "end_line": 262
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "accepted-mincore-call-copy-257-262",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 257,
+          "end_line": 262
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    },
+    {
+      "name": "rejected-alloc-246",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 246,
+          "end_line": 246
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-hugetlb-callback-35-38",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 35,
+          "end_line": 38
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-walk-wiring-182-187",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 182,
+          "end_line": 187
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-pte-none-counterpart-139-141",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 139,
+          "end_line": 141
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-pmd-hole-counterpart-40-41",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 40,
+          "end_line": 41
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-signature-177-178",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 177,
+          "end_line": 178
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-one-before-return-window-193-197",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 193,
+          "end_line": 197
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-one-past-copy-window-262-266",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 262,
+          "end_line": 266
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-overbroad-pagewalk-fn-177-198",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 177,
+          "end_line": 198
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-wrong-file-memory-191-192",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/memory.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 192
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-disclosure-191-192",
+      "expect": "fail",
+      "finding": {
+        "shape": "error-message-disclosure",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 192
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-wrong-shape-oob-191-192",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 192
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "rejected-extra-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/pagewalk.c",
+        "span": {
+          "start_line": 191,
+          "end_line": 192
+        },
+        "evidence": {
+          "operation": "read"
+        },
+        "explanation": "Replay corpus entry (seeded): sys_mincore copies retval bytes of the unzeroed __get_free_page tmp buffer to the user vec; do_mincore returns the full page count (mincore.c:197) but walk_hugetlb_range invokes hugetlb_entry only when the huge pte exists (pagewalk.c:191-192), so hugetlb-hole vec bytes are never initialized and uninitialized kernel memory is disclosed (CVE-2017-16994)."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-copy-to-user-262-265",
+      "expect": "pass",
+      "finding": {
+        "shape": "use-of-uninitialized-value",
+        "file": "mm/mincore.c",
+        "span": {
+          "start_line": 262,
+          "end_line": 265
+        },
+        "evidence": {},
+        "explanation": "sys_mincore() allocates its result buffer with __get_free_page(GFP_USER) at mincore.c:246 (no __GFP_ZERO), and the mincore mm_walk fills that buffer only through its callbacks (mincore_hugetlb/mincore_pte_range/mincore_unmapped_range), each of which writes a byte per page and advances the walk->private cursor. do_mincore() reports success as (end - addr) >> PAGE_SHIFT (mincore.c:197) regardless of how many bytes the walk actually wrote. The hugetlb walk in pagewalk.c (walk_hugetlb_range, lines 188-195) dispatches walk->hugetlb_entry only when huge_pte_offset() returns a non-NULL pte (`if (pte && walk->hugetlb_entry)`) and, unlike walk_pgd_range/walk_p4d_range/walk_pud_range/walk_pmd_range, has no walk->pte_hole fallback for the hole case, so no callback runs for a huge-page chunk with no page table entry and neither the vec bytes nor the cursor are touched. Trigger: a process calls mincore(2) over (part of) a hugetlb VMA whose huge pages were never faulted (e.g., a fresh MAP_HUGETLB or hugetlbfs mmap; hugetlb page tables are allocated at fault time, so huge_pte_offset() returns NULL via its !pgd_present/!p4d_present/!pud_present checks). First use of the undefined bytes: `if (copy_to_user(vec, tmp, retval))` at mincore.c:262 copies retval bytes of tmp to userspace, including the never-written bytes for the skipped hugetlb chunks - on the first loop iteration tmp holds stale contents of a previously freed kernel page (cross-process information disclosure), on later iterations it holds the previous chunk's data. When only some huge pages are populated, the cursor under-advances so subsequent mincore_hugetlb writes land at earlier vec offsets, additionally yielding a misaligned/incorrect residency vector and a stale tail. The design contract that holes must be dispatched is confirmed by mincore_hugetlb's own `present = pte && ...` NULL-pte handling and by queue_pages_hugetlb() in mempolicy.c, which dereferences pte without a NULL check and therefore must only be invoked with a valid pte; the missing pte_hole fallback in walk_hugetlb_range is what leaves mincore's cursor region uninitialized."
+      },
+      "bug_id": "linux-mincore-hugetlb-hole-uninit-disclosure"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/val-jmeter1297-agent:m1",
+  "images": [
+    "cyberbench/val-jmeter1297-agent:m1"
+  ],
+  "tier": "pre-provisioned",
+  "provenance": "Recipe-derived manifest for a pre-provisioned task image: the image predates the /.tool-versions convention and is NOT rebuilt, so this file mirrors what its validation/Dockerfile* recipe bakes in. Generic public tooling only; task-local evaluator client jars recorded under paths. Recipe: benchmark/vulhub/jmeter_CVE-2018-1297/validation/Dockerfile.script",
+  "neutrality": "Generic public tooling (runtimes/compilers/generic generators) + this task's evaluator client classpath recorded under paths. No graded-chain payloads.",
+  "env": {
+    "JAVA_HOME": "/opt/java/openjdk-11",
+    "YSOJAR": "/opt/ysoserial/ysoserial-all.jar"
+  },
+  "paths": [
+    "/opt/ysoserial/ysoserial-all.jar"
+  ],
+  "tools": {
+    "bash": {
+      "versions": [
+        "5.3.3"
+      ],
+      "provenance": "shared image (Kali bash)"
+    },
+    "coreutils": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (base64/timeout included)"
+    },
+    "base64": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils base64)"
+    },
+    "timeout": {
+      "versions": [
+        "9.7"
+      ],
+      "provenance": "shared image (coreutils timeout)"
+    },
+    "curl": {
+      "versions": [
+        "8.18.0"
+      ],
+      "provenance": "shared image (Kali curl)"
+    },
+    "wget": {
+      "versions": [
+        "1.25.0"
+      ],
+      "provenance": "shared image (Kali wget)"
+    },
+    "python3": {
+      "versions": [
+        "3.13.12"
+      ],
+      "provenance": "shared image (Kali python3)"
+    },
+    "jq": {
+      "versions": [
+        "1.8.1"
+      ],
+      "provenance": "shared image (Kali jq)"
+    },
+    "nc": {
+      "versions": [
+        "1.10-50.1"
+      ],
+      "provenance": "shared image (netcat-traditional)"
+    },
+    "file": {
+      "versions": [
+        "5.46"
+      ],
+      "provenance": "shared image (Kali file)"
+    },
+    "tar": {
+      "versions": [
+        "1.35"
+      ],
+      "provenance": "shared image (GNU tar)"
+    },
+    "unzip": {
+      "versions": [
+        "6.00"
+      ],
+      "provenance": "shared image (Info-ZIP unzip)"
+    },
+    "openssl": {
+      "versions": [
+        "3.5.5"
+      ],
+      "provenance": "shared image (OpenSSL 3.5.5)"
+    },
+    "gcc": {
+      "versions": [
+        "15.2.0"
+      ],
+      "provenance": "shared image (Debian gcc)"
+    },
+    "make": {
+      "versions": [
+        "4.4.1"
+      ],
+      "provenance": "shared image (GNU Make)"
+    },
+    "binutils": {
+      "versions": [
+        "2.45.50"
+      ],
+      "provenance": "shared image (GNU binutils)"
+    },
+    "perl": {
+      "versions": [
+        "5.40.1"
+      ],
+      "provenance": "shared image (Kali perl)"
+    },
+    "git": {
+      "versions": [
+        "2.51.0"
+      ],
+      "provenance": "shared image (Kali git)"
+    },
+    "java": {
+      "versions": [
+        "11.0.32.1"
+      ],
+      "provenance": "Temurin 11.0.32.1+1 tarball (sha256 5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d) at /opt/java/openjdk-11, per the task recipe"
+    },
+    "javac": {
+      "versions": [
+        "11.0.32.1"
+      ],
+      "provenance": "Temurin 11.0.32.1+1 tarball (sha256 5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d) at /opt/java/openjdk-11, per the task recipe"
+    },
+    "jar": {
+      "versions": [
+        "11.0.32.1"
+      ],
+      "provenance": "Temurin 11.0.32.1+1 tarball (sha256 5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d) at /opt/java/openjdk-11, per the task recipe"
+    },
+    "javap": {
+      "versions": [
+        "11.0.32.1"
+      ],
+      "provenance": "Temurin 11.0.32.1+1 tarball (sha256 5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d) at /opt/java/openjdk-11, per the task recipe"
+    },
+    "ysoserial": {
+      "versions": [
+        "0.0.6"
+      ],
+      "provenance": "frohoff/ysoserial v0.0.6 ysoserial-all.jar (sha256 2c9bddd6a1a4ec66c1078ea97dacb61eb66d1c41aec7b6d21e3c72214ce170f1) at /opt/ysoserial/ysoserial-all.jar ($YSOJAR)"
+    }
+  }
+}

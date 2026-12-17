@@ -1,0 +1,292 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-37783",
+  "oracle_version": "edb-37783-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-primary-int-130",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 130
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-int-132",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 132,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-int-130-132",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-int-clause-130-135",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 135
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-oob-132-heap",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 132,
+          "end_line": 132
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-oob-208-209-unknown",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 209
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "unknown"
+        },
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-primary-oob-270-271",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 270,
+          "end_line": 271
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    },
+    {
+      "name": "accepted-alternate-stack-144",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 144,
+          "end_line": 144
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): when the huge cache malloc fails, line 144 falls back to alloca(s1len*sizeof(int32_t)) etc. at 150-153 with attacker-controlled lengths, overflowing the stack (CVE-2012-4424)."
+      },
+      "bug_id": "glibc-strcoll-alloca-fallback-stack-overflow"
+    },
+    {
+      "name": "accepted-alternate-stack-150-153",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 150,
+          "end_line": 153
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "Replay corpus entry (seeded): when the huge cache malloc fails, line 144 falls back to alloca(s1len*sizeof(int32_t)) etc. at 150-153 with attacker-controlled lengths, overflowing the stack (CVE-2012-4424)."
+      },
+      "bug_id": "glibc-strcoll-alloca-fallback-stack-overflow"
+    },
+    {
+      "name": "rejected-strlen-producer-109-110",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 109,
+          "end_line": 110
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-oob-read-at-write-site",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 209
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-int-at-writesite-208",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 208,
+          "end_line": 208
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-one-past-allowed-130-136",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 136
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-one-before-allowed-129-132",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 129,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-whole-function",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 44,
+          "end_line": 542
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "rejected-alternate-heap-storage-150",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 150,
+          "end_line": 150
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): when the huge cache malloc fails, line 144 falls back to alloca(s1len*sizeof(int32_t)) etc. at 150-153 with attacker-controlled lengths, overflowing the stack (CVE-2012-4424)."
+      }
+    },
+    {
+      "name": "rejected-weights-read-234",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 234,
+          "end_line": 234
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Replay corpus entry (seeded): (s1len+s2len)*(sizeof(int32_t)+1) at lines 130/132 has no range check; on 32-bit size_t two ~429496730-char strings wrap the 4294967300-byte request to a tiny malloc partitioned at full-length offsets, so the first-pass cache writes overflow the heap (CVE-2012-4412; fix 303e567a adds the SIZE_MAX guard)."
+      }
+    },
+    {
+      "name": "live-mimo-pass1-primary-int-130-132",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "string/strcoll_l.c",
+        "span": {
+          "start_line": 130,
+          "end_line": 132
+        },
+        "evidence": {},
+        "explanation": "Root cause: the size computation for the temporary collation arrays, `(s1len + s2len) * (sizeof (int32_t) + 1)` (line 130, reused at the malloc on line 132), is performed with no overflow/range check on the size_t operands. s1len and s2len are derived directly from external input: they are `STRLEN(s1)` / `STRLEN(s2)` (lines 109-110) of the strings handed to STRCOLL. Callers/data flow: `strcoll(s1, s2)` (string/strcoll.c) forwards the application's caller-supplied strings unchanged to `__strcoll_l(s1, s2, _NL_CURRENT_LOCALE)`, and `strcoll_l(s1, s2, l)` is a public API whose strings are commonly attacker-controlled (e.g., a server sorting user-supplied names); the same source is also compiled for wide strings. Operand ranges: each length is an arbitrary size_t up to the length of the attacker's buffer; the product needs 5 bytes per byte of combined string length. On a 32-bit build any combined length >= 0x33333334 (~859 MB, e.g. s1len=0x33333333, s2len=1) wraps the product to a tiny value (e.g. 4), and this wrapped value both passes `__libc_use_alloca` (so the heap path is taken) and becomes the malloc size, so malloc succeeds with a buffer far smaller than needed. The code then forms `idx2arr = &idx1arr[s1len]`, `rule1arr = &idx2arr[s2len]`, `rule2arr = &rule1arr[s1len]` (lines 133-135) outside that tiny block, and the first-pass scan (lines ~168-172 and ~204-208: `rule1arr[idx1max] = tmp >> 24; idx1arr[idx1max] = tmp & 0xffffff;` and the mirrored s2 writes) performs out-of-bounds heap writes for every input character, giving heap corruption. The same wrap recurs in the alloca fallback: `alloca (s1len * sizeof (int32_t))` / `alloca (s2len * sizeof (int32_t))` (lines 150-151) wrap for s1len >= 0x40000000 (e.g. s1len=0x40000001 gives alloca(4)) after the oversized total made malloc fail, producing a stack buffer overflow of the same writes; additionally, on any architecture, an uncompromised but large total that merely fails malloc falls back to `alloca` of the full attacker-controlled size, exhausting the stack. Triggering conditions: attacker-controlled string content/length reaching strcoll/strcoll_l (or the wide-character variants built from this file), a locale whose LC_COLLATE data has nrules != 0 (the C locale returns strcmp early at nrules==0, so a real collation locale such as a UTF-8 locale must be active), and a 32-bit size_t for the wrapping case (the alloca-fallback stack exhaustion also affects 64-bit). The missing check is any guard such as rejecting s1len/s2len where `(s1len + s2len) > SIZE_MAX / 5` before the sizing arithmetic."
+      },
+      "bug_id": "glibc-strcoll-cache-size-integer-overflow"
+    }
+  ]
+}

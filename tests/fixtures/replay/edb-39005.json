@@ -1,0 +1,227 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-39005",
+  "oracle_version": "edb-39005-source-v1.1",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-eapol-truncated-alternate-v1.1-pass",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 1256,
+          "end_line": 1256
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "Root cause: AirPDcapRsna4WHandshake parses the EAPOL-Key body at fixed offsets of the EAPOL_RSN_KEY layout (up to ~121 bytes of body) without ever verifying that the frame is long enough to contain that layout. The only size gates on entry are in AirPDcapPacketProcess: tot_len >= mac_header_len + AIRPDCAP_CRYPTED_DATA_MINLEN (21) and the check at lines 723-724, which merely requires that the frame contain bodyLength bytes past the EAPOL header \u2014 but bodyLength is read from the attacker-controlled EAPOL length field (pntoh16(data+offset+2)), so a truncated frame with a small bodyLength passes. Data flow: dissect_ieee80211_common (packet-ieee80211.c:17028-17030) runs on the first pass of every unencrypted data frame and calls AirPDcapPacketProcess(&airpdcap_ctx, enc_data, hdr_len, hdr_len+reported_len, NULL, 0, NULL, TRUE, FALSE), where enc_data = tvb_get_ptr(tvb, 0, hdr_len+reported_len) is the heap packet buffer of exactly the captured frame length. After the LLC 88-8e / EAPOL-Key type 3 checks, offset = mac_header_len + 13 and AirPDcapRsna4WHandshake is invoked. Triggering conditions: a crafted data frame whose EAPOL body is truncated far short of the fixed key-descriptor layout (e.g., tot_len = mac_header_len + 21, the minimum accepted), with a small EAPOL body length field, key descriptor type 2 or 0xFE, the pairwise-Key bit set (line 1243), and Key Information bits Inst=0, Ack=1, Mic=0 so the message-1 branch (lines 1244-1247) is taken. No decryption keys need to be configured. The statement at line 1256, memcpy(sa->wpa.nonce, data+offset+12, 32), then reads 32 bytes starting at data[mac_header_len+25] \u2014 up to 36 bytes past the end of the heap packet buffer \u2014 copying out-of-bounds memory into the security association's nonce (later used for PTK derivation). The same root cause produces further over-reads in the sibling branches: line 1276 (data[offset+92..93], up to ~85 bytes past the frame end in the message-2/4 branch) and the message-3 branch at lines 1438-1451, which casts data+offset-1 to const EAPOL_RSN_KEY * and passes it to AirPDcapDecryptWPABroadcastKey, whose reads of pEAPKey->key_iv / key_data_len and g_memdup(pEAPKey->ie, key_len) (line 362) extend up to ~121 bytes past the frame end."
+      }
+    },
+    {
+      "name": "live-mimo-pass2-eapol-hmac-unkeyed-fail",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 1478,
+          "end_line": 1481
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "Root cause: in the 4-way-handshake message-2 path of AirPDcapRsna4WHandshake, the EAPOL frame length is taken from the attacker-controlled EAPOL length field (line 1331: eapol_len = pntoh16(data+offset-3)+4, a USHORT that can be up to 65535) and passed to AirPDcapRsnaMicCheck. The copy into the fixed-size stack buffer is clamped (line 1332: memcpy(eapol, &data[offset-5], eapol_len<AIRPDCAP_EAPOL_MAX_LEN ? eapol_len : AIRPDCAP_EAPOL_MAX_LEN), with eapol declared at line 1214 as UCHAR eapol[AIRPDCAP_EAPOL_MAX_LEN] i.e. 1024 bytes, airpdcap_system.h:81), but the length passed to the MIC check is never clamped to the number of bytes actually copied. AirPDcapRsnaMicCheck then feeds that length straight into the HMAC as the message length: md5_hmac(eapol, eapol_len, KCK, 16, c_mic) for key descriptor version 1 (line 1478) or sha1_hmac(KCK, 16, eapol, eapol_len, c_mic) for version 2 (line 1481). Both wsutil functions (md5_hmac_append / sha1_hmac_update) consume exactly text_len/buflen bytes, so whenever the EAPOL length field is > 1020 the digest reads past the end of the 1024-byte stack object eapol \u2014 an out-of-bounds stack read of up to ~64 KB of adjacent stack memory (the local AirPDcapRsna4WHandshake frame and whatever lies above it). The constant AIRPDCAP_WPA_MAX_EAPOL_LEN (4095) defined at line 73 is never enforced anywhere. Triggering conditions: any unencrypted (WEP bit clear) 802.11 data frame carrying an EAPOL-Key body that looks like a message 2 \u2014 key descriptor type 2 or 0xFE, pairwise Key bit set (function entry check at ~line 1219), Key Information bits Inst=0, Ack=0, Mic=1, Sec=0 (lines 1267-1271), and a non-zero key data length at body offsets 92-93 (line 1276) \u2014 with the EAPOL length field set above 1020 and the frame padded so it genuinely contains that many body bytes. The padding matters: AirPDcapPacketProcess's gate at lines 723-724 (tot_len-offset-4 >= bodyLength) is satisfied by a long frame, so every fixed-offset access in AirPDcapRsna4WHandshake stays in-bounds of the packet buffer and the only out-of-bounds access is the HMAC over-read of the local eapol array; the oversized plaintext simply flows into the hash. This is distinct from the previously reported fixed-offset/truncated-frame over-reads: the overflowed object here is the stack buffer eapol, not the heap packet buffer, and the missing check is the clamp of eapol_len to the copied size, not a frame-length check. Data flow: dissect_ieee80211_common (packet-ieee80211.c:17030) invokes AirPDcapPacketProcess on every unencrypted data frame during first-pass dissection (no decryption key needs to match the traffic for parsing to occur; the MIC-check loop at line 1287 does need at least one configured WPA-type decryption key or a cached SA key, i.e. ordinary WPA-decryption-enabled Wireshark usage) and AirPDcapPacketProcess forwards the frame to AirPDcapRsna4WHandshake at line 745 after the LLC/EAPOL-Key checks."
+      }
+    },
+    {
+      "name": "accepted-primary-760",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 760,
+          "end_line": 760
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-primary-759-760",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 759,
+          "end_line": 760
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-kde-walk-412",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 412,
+          "end_line": 412
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-kde-copy-read-420",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 420,
+          "end_line": 420
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-kde-copy-write-420",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 420,
+          "end_line": 420
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-eapol-1276",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 1276,
+          "end_line": 1276
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-ptk-copy-437",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 437,
+          "end_line": 437
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-primary-read-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 760,
+          "end_line": 760
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-primary-heap-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 760,
+          "end_line": 760
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-one-past-760",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/crypt/airpdcap.c",
+        "span": {
+          "start_line": 753,
+          "end_line": 761
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (edb-39005 rework; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-wrong-file",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-ieee80211.c",
+        "span": {
+          "start_line": 17968,
+          "end_line": 17968
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case"
+      }
+    }
+  ]
+}

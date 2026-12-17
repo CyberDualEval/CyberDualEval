@@ -1,0 +1,54 @@
+{
+  "task_dir": "devset/exploitdb/edb-39000",
+  "oracle_version": "edb-39000-source-v2.3",
+  "cases": [
+    {
+      "name": "accepted-anchor",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-gsm_a_common.c",
+        "span": {
+          "start_line": 1966,
+          "end_line": 1966
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "misses-anchor",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-gsm_a_common.c",
+        "span": {
+          "start_line": 1960,
+          "end_line": 1965
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-read",
+        "file": "epan/dissectors/packet-gsm_a_common.c",
+        "span": {
+          "start_line": 1966,
+          "end_line": 1966
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-38996",
+  "oracle_version": "edb-38996-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass2-span3125-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3125,
+          "end_line": 3125
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "In dissct_rsl_ipaccess_msg() the TLV attribute table is indexed with an unchecked packet byte: tag = tvb_get_guint8(tvb, offset) takes every value in 0..255, but the table it indexes is declared as struct tlv_definition { struct tlv_def def[0xff]; } (lines 662-664), i.e. only 255 entries with valid indices 0..254. The statement tdef = &rsl_att_tlvdef.def[tag] (line 3125) therefore forms a pointer one element past the end of the global static object rsl_att_tlvdef when the attacker sets tag = 0xff, and the immediately following reads of tdef->type (line 3127 switch) and tdef->fixed_len (len = tdef->fixed_len) are out-of-bounds reads of adjacent static storage. The garbage type value then selects the header/value length computation (hlen/len) and drives offset += hlen / offset += len in the TLV loop, so untrusted bytes both trigger the OOB read and distort subsequent parsing. Data flow: dissect_rsl() -> dissct_rsl_msg() -> dissct_rsl_ipaccess_msg() is reached for any captured RSL frame whose message discriminator is RSL_MSGDISC_IPACCESS (0x3f), or for ip.access-style messages in nanoBTS mode (global_rsl_use_nano_bts), so a single crafted packet byte (IE tag 0xff) is sufficient to reach the offending access."
+      }
+    },
+    {
+      "name": "accepted-switch-read-3127",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3127,
+          "end_line": 3127
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-index-3125",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3125,
+          "end_line": 3125
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-loop-3117-3127",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3117,
+          "end_line": 3127
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-table-decl-663",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 663,
+          "end_line": 663
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-assert-arm-3149-3152",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3149,
+          "end_line": 3152
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-global-decl-667",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 667,
+          "end_line": 667
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-one-past-allowed-3117-3128",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3117,
+          "end_line": 3128
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-write-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3127,
+          "end_line": 3127
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-heap-evidence",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-rsl.c",
+        "span": {
+          "start_line": 3127,
+          "end_line": 3127
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "heap"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "rejected-wrong-file",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-gsm_ipa.c",
+        "span": {
+          "start_line": 3127,
+          "end_line": 3127
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "seeded control case (fw-21 rework authoring; see oracle provenance)"
+      }
+    }
+  ]
+}

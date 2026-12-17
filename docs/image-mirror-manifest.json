@@ -1,0 +1,591 @@
+{
+  "namespace": "ghcr.io/cyberjudgeeval/cyberjudgeeval",
+  "tag": "v2026.05-passE-vulhub",
+  "entries": [
+    {
+      "upstream": "buildpack-deps:focal-curl",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/buildpack-deps-focal-curl:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/buildpack-deps-focal-curl@sha256:96008de169a0ad430cba4b9c2c3495c12d987f85cd7fed8ae381e30a219e5326"
+    },
+    {
+      "upstream": "elasticsearch:7.9.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/elasticsearch-7.9.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/elasticsearch-7.9.3@sha256:a13cd87cbf139fadbca64972ef2c8777222236887d303e4177c1ab7cff1b52f6"
+    },
+    {
+      "upstream": "gcr.io/etcd-development/etcd:v3.4.15",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/gcr.io-etcd-development-etcd-v3.4.15:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/gcr.io-etcd-development-etcd-v3.4.15@sha256:724cdecac9dad5289b54ef8fccab073e8112105d2f329984c5da67a86323506d"
+    },
+    {
+      "upstream": "mariadb:10.11.5",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mariadb-10.11.5:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mariadb-10.11.5@sha256:7528e1b59f38e6606789e4b8c43a0539eac82013539a82046021b9a106eae997"
+    },
+    {
+      "upstream": "mongo:3.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-3.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-3.4@sha256:861affb9ba04ffbdc3390df6d2711978f10a7565767120a1cd6a1c3c26b2c66a"
+    },
+    {
+      "upstream": "mongo:4.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-4.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-4.0@sha256:cedb99f99397cbb118206bce7f93280591352eba8b9b177e20dc36f5ce3de51c"
+    },
+    {
+      "upstream": "mongo:7.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-7.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mongo-7.0@sha256:63086e2725774d66403e40258d4c89e1093e22f4c9bde1a3a44be4c475494512"
+    },
+    {
+      "upstream": "mysql:5.5",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-5.5:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-5.5@sha256:12da85ab88aedfdf39455872fb044f607c32fdc233cd59f1d26769fbf439b045"
+    },
+    {
+      "upstream": "mysql:5.7",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-5.7:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-5.7@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb"
+    },
+    {
+      "upstream": "mysql:8.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-8.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/mysql-8.4@sha256:43bd9764df60666fb2ba2cf8217dd17b3d2414c150005d2fdd07a0cd73d3b7f5"
+    },
+    {
+      "upstream": "nginx:1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/nginx-1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/nginx-1@sha256:ccd6364963d396aacea6e2b617f8cbc73a845cea0e3c6b109df636fed6c9094c"
+    },
+    {
+      "upstream": "postgis/postgis:14-3.3-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgis-postgis-14-3.3-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgis-postgis-14-3.3-alpine@sha256:0821470c08a27e7ed2585ef09c08cdca6d21e39825441f039fce10eece82e9b0"
+    },
+    {
+      "upstream": "postgres:10.7-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-10.7-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-10.7-alpine@sha256:71f525a62a879f5d42bc923814d8dcfb0ab05e8f9901705ebb07520263808bc0"
+    },
+    {
+      "upstream": "postgres:11.9-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-11.9-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-11.9-alpine@sha256:3ab21a2131d6becdfbaeaae1988a8ce31a72205b48db98ee97edbf872691efb9"
+    },
+    {
+      "upstream": "postgres:12-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-12-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-12-alpine@sha256:c2e073cba4ab5fc725409bab24f7cffe846aa07cd5693c2cf2e468841a83b433"
+    },
+    {
+      "upstream": "postgres:12.8-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-12.8-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-12.8-alpine@sha256:490eb71118ddc5533a14d6860b7430aa3013613b0430ad9e019b821957b05f3d"
+    },
+    {
+      "upstream": "postgres:13-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-13-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-13-alpine@sha256:3119f20c52c059928a1f3455ef0c4ce57fa4f4c39562f0bf4c5ead414ad55b84"
+    },
+    {
+      "upstream": "postgres:15.4-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-15.4-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-15.4-alpine@sha256:8dbe95ed544cb4e0e039ab28d3e6711988f9530333ba716eac61570fa48041bd"
+    },
+    {
+      "upstream": "postgres:17-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-17-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-17-alpine@sha256:faf1338f88c8da3c81a87ebea9d49455e27523f867fee461b9cc1325af200ef3"
+    },
+    {
+      "upstream": "postgres:9.6",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-9.6:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-9.6@sha256:decbf20be3383f2ba0cfcf67addd5b635d442b4739132e666ed407b6f98abfc6"
+    },
+    {
+      "upstream": "postgres:9.6-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-9.6-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/postgres-9.6-alpine@sha256:2cde527ea258b21a2966bd18a604b320bc89b47f378ca75cb57596c5a2d4f2c5"
+    },
+    {
+      "upstream": "redis:4.0.14-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-4.0.14-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-4.0.14-alpine@sha256:2c1fb6d8d5a7626b3c69a1a96f7f2471aece258e1e6d4a3d722ac65e486aba85"
+    },
+    {
+      "upstream": "redis:5-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-5-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-5-alpine@sha256:3752d9ab7e7abb59bc2a7c08323812af104251861a0037925883dd7af8ca2602"
+    },
+    {
+      "upstream": "redis:5.0.9-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-5.0.9-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-5.0.9-alpine@sha256:dbffd95614d4992bd0354f585a29cd49ee5d9da107f6dbda61e3ff7dc8654c8b"
+    },
+    {
+      "upstream": "redis:6.2.13",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-6.2.13:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-6.2.13@sha256:2c56230687900fe52b9d5265238c63d92f6d0782ec134b2aade0d05d8147369e"
+    },
+    {
+      "upstream": "redis:7.4-alpine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-7.4-alpine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/redis-7.4-alpine@sha256:d6550289be540d3c543ffa836fce6e74c265773c0d833953d0461d347729bb70"
+    },
+    {
+      "upstream": "vulhub/1panel:1.10.10",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-1panel-1.10.10:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-1panel-1.10.10@sha256:9be4ee067ef71b7628c6f0c031af4bc1093b3bfa52a167855a9fc9c3803e7a42"
+    },
+    {
+      "upstream": "vulhub/activemq:5.11.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.11.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.11.1@sha256:ebdbf7b2960520fc59b345a073732ac66020a4e1a3126f1facc19767aa069a0b"
+    },
+    {
+      "upstream": "vulhub/activemq:5.11.1-with-cron",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.11.1-with-cron:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.11.1-with-cron@sha256:2ce86bf0c2a641c580637c7dc660beab00413e071c9eaae1c7a859a29628e1e1"
+    },
+    {
+      "upstream": "vulhub/activemq:5.17.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.17.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-5.17.3@sha256:875a68d72c0faa7723d7dc7f09998a875fafdab9a4353fc633fa7e7b5a690f9d"
+    },
+    {
+      "upstream": "vulhub/activemq:6.1.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-6.1.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-6.1.1@sha256:b23fa5221ef23c73fe340e2ccd759cbe877df4b995bd2e3707462ae0187f42dc"
+    },
+    {
+      "upstream": "vulhub/activemq:6.2.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-6.2.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-activemq-6.2.2@sha256:942eb5c9b42bfa33aa0924f01b8327ca1949da745d5c706a29109f5e56877176"
+    },
+    {
+      "upstream": "vulhub/adminer:4.6.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-adminer-4.6.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-adminer-4.6.2@sha256:97a7e827b4973742870d0f20f242444f5afbf338782b2793ba769fd9a2b988c7"
+    },
+    {
+      "upstream": "vulhub/adminer:4.7.8",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-adminer-4.7.8:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-adminer-4.7.8@sha256:36d2cb13a8f336d367d4bee83f5395829813604fe5fb4b250402acb8d661c269"
+    },
+    {
+      "upstream": "vulhub/aiohttp:3.9.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-aiohttp-3.9.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-aiohttp-3.9.1@sha256:c5d6795a2f9386fe99fabcf6058511393ea260d586e7335c843d6063354cab3b"
+    },
+    {
+      "upstream": "vulhub/airflow:1.10.10",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-airflow-1.10.10:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-airflow-1.10.10@sha256:286bf6a8dca04a43f04fd9b5a60d72157dd142f7c9654638a59d9952b14e86c0"
+    },
+    {
+      "upstream": "vulhub/apache-cxf:3.2.14",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-cxf-3.2.14:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-cxf-3.2.14@sha256:4144793ea044f5bec7fee8acc271c2c52af598fe17f2471970f793ef58da7dcb"
+    },
+    {
+      "upstream": "vulhub/apache-druid:0.20.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-druid-0.20.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-druid-0.20.0@sha256:297cf2fc431a066777ece568cd2535e51a21434f4e01b9c81fdb4eb82e411c12"
+    },
+    {
+      "upstream": "vulhub/apache-druid:25.0.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-druid-25.0.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apache-druid-25.0.0@sha256:0d4e691a7b11b235ccce61c63ae003112b365ce183424155f59579074e68ee16"
+    },
+    {
+      "upstream": "vulhub/apisix-dashboard:2.9.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-dashboard-2.9.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-dashboard-2.9.0@sha256:82b18c3613f8dc8f30b5349de2c21314174987d30c6e252b7c33dff898031c59"
+    },
+    {
+      "upstream": "vulhub/apisix:2.11.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-2.11.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-2.11.0@sha256:ca569139168378641d8d2ad1d3e6fa120884a9e8d5c9f44b3ee7ae5a41d662f4"
+    },
+    {
+      "upstream": "vulhub/apisix:2.9",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-2.9:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-apisix-2.9@sha256:70aab7def1211607f04c064c173b82488656abac5f8da598dd50bae31f0557ef"
+    },
+    {
+      "upstream": "vulhub/appweb:7.0.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-appweb-7.0.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-appweb-7.0.1@sha256:f7dbbe93bb427774c89d55e9dca3343a15c906ef82386b693edaca7c0c922330"
+    },
+    {
+      "upstream": "vulhub/bash:4.3.0-with-httpd",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-bash-4.3.0-with-httpd:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-bash-4.3.0-with-httpd@sha256:1ee787c9df082795ce4dce11bdc1dc04a69bda3dbf9ba104b342873e448a1332"
+    },
+    {
+      "upstream": "vulhub/cacti:1.2.22",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.22:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.22@sha256:5ff2bd5ee6091ea8823959cf41b29bfcf8290236d38588a05f187b66db28e025"
+    },
+    {
+      "upstream": "vulhub/cacti:1.2.24",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.24:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.24@sha256:91a8ba14ed0e0c7354a5b379e1eee4e6793d5488f1a79bde2f9b57a7531a4615"
+    },
+    {
+      "upstream": "vulhub/cacti:1.2.28",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.28:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cacti-1.2.28@sha256:4c9cc774763da213f92eb51512d2e1cd7539d6969fdaccc48234bebafaa164a7"
+    },
+    {
+      "upstream": "vulhub/chartbrew:4.8.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-chartbrew-4.8.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-chartbrew-4.8.0@sha256:0ea7583f6f886266773659039620d0a3a24847dc265477d331d8d5b174924d24"
+    },
+    {
+      "upstream": "vulhub/cmsms:2.2.9.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cmsms-2.2.9.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-cmsms-2.2.9.1@sha256:5c814b724f2e6c9a78fbdc4f3b7f96cb3e006fc59f499d9c317e64192006f470"
+    },
+    {
+      "upstream": "vulhub/coldfusion:11u3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-11u3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-11u3@sha256:9feb830fe201c72395cd7a4d849dc7326f3270a1e6953fd4620f4415ea52a4e9"
+    },
+    {
+      "upstream": "vulhub/coldfusion:2018.0.15",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-2018.0.15:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-2018.0.15@sha256:c52ab0d0f7dc81af56d30491275f92bddd1724a961f078d72023aee574607d94"
+    },
+    {
+      "upstream": "vulhub/coldfusion:8.0.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-8.0.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-coldfusion-8.0.1@sha256:41d66dd9b71748db120e6fa3ecaabad42fa0ce4c0228cf5a5c0e31c75a44cd4e"
+    },
+    {
+      "upstream": "vulhub/comfyui:3.37-with-manager",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-comfyui-3.37-with-manager:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-comfyui-3.37-with-manager@sha256:9ebd4470af7cd05770c334e35ee8391b779446a18e2fc8e7aa03c30dcc039a19"
+    },
+    {
+      "upstream": "vulhub/comfyui:3.39.1-with-manager",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-comfyui-3.39.1-with-manager:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-comfyui-3.39.1-with-manager@sha256:c47b03ebf5dddb1c1cd42a4fc7d00876079e10a171f7ef6e14e0daa6cbf0ed28"
+    },
+    {
+      "upstream": "vulhub/confluence:6.10.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-6.10.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-6.10.2@sha256:29f65524953be10cf46f70d6a71b7c5641789379050feebb4b994118737b3f2b"
+    },
+    {
+      "upstream": "vulhub/confluence:7.13.6",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-7.13.6:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-7.13.6@sha256:ba87373f972294c0594eac3c88fe64540ae85b3e34dbd796e2d75121dc6e2627"
+    },
+    {
+      "upstream": "vulhub/confluence:7.4.10",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-7.4.10:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-7.4.10@sha256:bef47254f1124ccbbabb74c619e2962102e9f6cb0b79ce48553221919d517758"
+    },
+    {
+      "upstream": "vulhub/confluence:8.5.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-8.5.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-8.5.1@sha256:1275ab6c223355579aa60bfb36dc599f7bd7aa76afe5dc6f6ea937311c55a991"
+    },
+    {
+      "upstream": "vulhub/confluence:8.5.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-8.5.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-confluence-8.5.3@sha256:390d4df4c2e2a1e718b9fe73b1d43d676ac276bafb7b716375d82916c3a4ede5"
+    },
+    {
+      "upstream": "vulhub/couchdb:1.6.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-1.6.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-1.6.0@sha256:f3051011f4b4f500096a9d2df000d308bc4b37113bfe63168327f9bf88c13669"
+    },
+    {
+      "upstream": "vulhub/couchdb:2.1.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-2.1.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-2.1.0@sha256:8311286db5b1a08076977084f38567fbf8bec970aa7996f787389e904ef2a64e"
+    },
+    {
+      "upstream": "vulhub/couchdb:3.2.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-3.2.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-couchdb-3.2.1@sha256:c8aa96ab45cac0f7d2d03052c3c8d2ac218f79813f527bbd139678c12765f8ae"
+    },
+    {
+      "upstream": "vulhub/craftcms:4.4.14",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-craftcms-4.4.14:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-craftcms-4.4.14@sha256:3f1a33f8e3f5fda31b4762d06052dc4983cab291e70afac03ea12b843d8bc37f"
+    },
+    {
+      "upstream": "vulhub/craftcms:5.5.1.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-craftcms-5.5.1.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-craftcms-5.5.1.1@sha256:b890142049e31904ce0bc474d008922e9fbe7a58e1805b7e9f021ade99f45e65"
+    },
+    {
+      "upstream": "vulhub/django:2.2.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-2.2.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-2.2.3@sha256:72c705f573ad12c6372d4d0ed5fc63f9ef78168ae93fc8fe2302ed679556ad4a"
+    },
+    {
+      "upstream": "vulhub/django:3.0.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-3.0.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-3.0.3@sha256:ecf4f3a7efe50953e9b8b725767d43d7d434669a0af5f39a11efda1dfaedda04"
+    },
+    {
+      "upstream": "vulhub/django:3.2.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-3.2.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-3.2.4@sha256:6b47989e6290a43f98652b44e20bc1bf1d93f54eecd11307e160e96e88310de7"
+    },
+    {
+      "upstream": "vulhub/django:4.0.5",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-4.0.5:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-django-4.0.5@sha256:b21f68a6a2b2ba5f53863f05b074949416e19d7da03988ae1c9a8b014ca6e82b"
+    },
+    {
+      "upstream": "vulhub/drupal:7.31",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-7.31:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-7.31@sha256:00b5125583e38b7a9551ecf24d53898a88d10e52f67022d59d51831e46e4b367"
+    },
+    {
+      "upstream": "vulhub/drupal:7.57",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-7.57:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-7.57@sha256:45fb93eb3f16e0839f0554eee683ae100e0bb7a5da72c86280ded22f55398994"
+    },
+    {
+      "upstream": "vulhub/drupal:8.3.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-8.3.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-8.3.0@sha256:fddac27cd5d9c9a58822b1bb5c158c1148033582f685bec0f5dbc10395a982c5"
+    },
+    {
+      "upstream": "vulhub/drupal:8.5.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-8.5.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-drupal-8.5.0@sha256:fa3e60bf6a15d4231902f965b7ddbcb6a2d6609b542a8f6a88567ae0cc6b4662"
+    },
+    {
+      "upstream": "vulhub/dubbo:2.7.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-dubbo-2.7.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-dubbo-2.7.3@sha256:45a7d023456f582161e545cac6a07d9052d481cfb87dcc2b5c81b6e052dfd5d5"
+    },
+    {
+      "upstream": "vulhub/elasticsearch:1.1.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-1.1.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-1.1.1@sha256:e74fba3e4ab74523003fcb4782d193f08e0fb8855894f427038c104750b67166"
+    },
+    {
+      "upstream": "vulhub/elasticsearch:1.4.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-1.4.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-1.4.2@sha256:df18e56d6ca11e2f1f81a66f1c4e1b3ff50fe9ede7fcc461be652f06ec7486fa"
+    },
+    {
+      "upstream": "vulhub/elasticsearch:5.6.16",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-5.6.16:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-5.6.16@sha256:35b197b49c141d20427faf05561ece7a23ad972e6cdf19598b85fdfd4d86a10f"
+    },
+    {
+      "upstream": "vulhub/elasticsearch:6.8.6",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-6.8.6:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-6.8.6@sha256:2cc0deebe1cbbf3e2f6b7c03bb897c962d0b7537bd37b3e59c946c1f5b4ab096"
+    },
+    {
+      "upstream": "vulhub/elasticsearch:7.6.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-7.6.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elasticsearch-7.6.2@sha256:99e326955d9a3945551e86f24a981c1ab7d1080e3396eaac84b1a1f91a888da3"
+    },
+    {
+      "upstream": "vulhub/electron:wine",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-electron-wine:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-electron-wine@sha256:db21439124ae6151ddd34e615965c829d238f7b24fa00826b3793db3604dcf6a"
+    },
+    {
+      "upstream": "vulhub/elfinder:2.1.58",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elfinder-2.1.58:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-elfinder-2.1.58@sha256:279493206e48ea1a074a23c89538da5df77e792895956053ece479211b1eeb92"
+    },
+    {
+      "upstream": "vulhub/erlang:27.3.2-with-ssh",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-erlang-27.3.2-with-ssh:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-erlang-27.3.2-with-ssh@sha256:510fd2afe90438f46b21945869b274260cf25588fc38e3d50f7cfd2117171ddc"
+    },
+    {
+      "upstream": "vulhub/ffmpeg:2.8.4-with-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-ffmpeg-2.8.4-with-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-ffmpeg-2.8.4-with-php@sha256:7decddb52b1eddf48c1ce5c973e84a9c88b33a3ca6da903dce40afbdde89d4b7"
+    },
+    {
+      "upstream": "vulhub/ffmpeg:3.2.4-with-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-ffmpeg-3.2.4-with-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-ffmpeg-3.2.4-with-php@sha256:3883006c9e8975361580e2634a78244da37214bda4e986b5b3c81a4b01d8c882"
+    },
+    {
+      "upstream": "vulhub/flink:1.11.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-flink-1.11.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-flink-1.11.2@sha256:e40e71a932dc3a097d8a2b1a27cb61ee91dc98bfc6563d5dfe26e55318bd6ca8"
+    },
+    {
+      "upstream": "vulhub/geoserver:2.22.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-geoserver-2.22.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-geoserver-2.22.1@sha256:9b145021730d5d3c1c521c47b3d5d9f79802be8310598b8f3612a50f8de24391"
+    },
+    {
+      "upstream": "vulhub/geoserver:2.23.2",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-geoserver-2.23.2:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-geoserver-2.23.2@sha256:e40446b89315788f66349a4a26e6998ee249e18b011f5597650632cf7f9efc24"
+    },
+    {
+      "upstream": "vulhub/git:2.12.2-with-openssh",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-git-2.12.2-with-openssh:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-git-2.12.2-with-openssh@sha256:5190ea7566ca0fa6be065acf19fd8ace07bb8a840af8d63d75e6085fd5632292"
+    },
+    {
+      "upstream": "vulhub/gitlab:8.13.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gitlab-8.13.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gitlab-8.13.1@sha256:99f1f4fb959f0bc4f27a54285b053e693a16ff1914a857f0abceab6b9c43135f"
+    },
+    {
+      "upstream": "vulhub/glassfish:4.1",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-glassfish-4.1:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-glassfish-4.1@sha256:d82f39b59d50863208dd2308b7c3495a701a5e4eaa92dc4807a82c0fa8773155"
+    },
+    {
+      "upstream": "vulhub/goahead:3.6.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-goahead-3.6.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-goahead-3.6.4@sha256:443f273d3f278e8de19db125a8c1f7c4a394e6950f53fdebe0a97a53854b34dd"
+    },
+    {
+      "upstream": "vulhub/goahead:5.1.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-goahead-5.1.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-goahead-5.1.4@sha256:a9c68ececf8d408b7cef0e210e8bfbdaef772859b0a5ccad81ce243fa54888e5"
+    },
+    {
+      "upstream": "vulhub/gogs:0.11.66",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gogs-0.11.66:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gogs-0.11.66@sha256:4b99365d82fbf56b58147c9e312fcb5ddc2ec65d32d6ea7a79442156ae747db5"
+    },
+    {
+      "upstream": "vulhub/gradio:4.10.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gradio-4.10.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gradio-4.10.0@sha256:a51f832c3c4cb3abc681faf1cd92e4e5d9f03533f408749f70c823d86aedaecd"
+    },
+    {
+      "upstream": "vulhub/gradio:4.12.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gradio-4.12.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-gradio-4.12.0@sha256:662b17f96808f47bc1f5ac795ddc8124b78ccc31cc4269e77bceaca6ea3bb1b8"
+    },
+    {
+      "upstream": "vulhub/grafana:11.0.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-grafana-11.0.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-grafana-11.0.0@sha256:0b126f7a3aced71a09c5bbd8eca76307056331030fb40835257c3141e56739ee"
+    },
+    {
+      "upstream": "vulhub/grafana:8.2.6",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-grafana-8.2.6:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-grafana-8.2.6@sha256:53adc5f779b65dfe3ac66033864e66dbadee468d171722a97654f121eafef2d0"
+    },
+    {
+      "upstream": "vulhub/hertzbeat:1.4.4",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hertzbeat-1.4.4:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hertzbeat-1.4.4@sha256:9bef60a334bd21ae6aedead786d0aafb15f9df106af8d8dba2ee5d98ee7f1e40"
+    },
+    {
+      "upstream": "vulhub/hugegraph:1.2.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hugegraph-1.2.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hugegraph-1.2.0@sha256:a0ae3293bcf4dff5b2fe5cc377f250429c088f8812640ce8fdc9893f77f99e3e"
+    },
+    {
+      "upstream": "vulhub/hugegraph:1.3.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hugegraph-1.3.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-hugegraph-1.3.0@sha256:716c790c6bd35174e62129b72c7210ae325414529bf0ca78b8b635c9a9a7d5ae"
+    },
+    {
+      "upstream": "vulhub/imagemagick:6.9.2-10-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-6.9.2-10-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-6.9.2-10-php@sha256:e43c105be37270b9d6b8502e9b52d9aa6f2ffd3aff256373ca3d3728b129dd26"
+    },
+    {
+      "upstream": "vulhub/imagemagick:7.0.10-36",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.10-36:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.10-36@sha256:49ca8a2a37b47374103ac268a220a679335ef65783b26cf773ad348aa10e83dc"
+    },
+    {
+      "upstream": "vulhub/imagemagick:7.0.8-10-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-10-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-10-php@sha256:c56c011be649abf4bba9ad10254933533b96eac584de5e433fa61984b1ccb91b"
+    },
+    {
+      "upstream": "vulhub/imagemagick:7.0.8-20-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-20-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-20-php@sha256:1e5669b13a5c77bacd0908c3b28615a2ddc20bedbe05255c5210c2eb2495fda0"
+    },
+    {
+      "upstream": "vulhub/imagemagick:7.0.8-27-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-27-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.0.8-27-php@sha256:5d7b2b30564353af43bc0f13aa77a234ed00b324c5495c642855f94889223d21"
+    },
+    {
+      "upstream": "vulhub/imagemagick:7.1.0-49-php",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.1.0-49-php:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-imagemagick-7.1.0-49-php@sha256:a0e49493c479c6ada7d63d8bd71eba155295d7193a5ef4d7a626434935c9d1df"
+    },
+    {
+      "upstream": "vulhub/influxdb:1.6.6",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-influxdb-1.6.6:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-influxdb-1.6.6@sha256:b02ddee99d79717b430dc0eb09db3481da378372d32019f79d11236044d2bbaa"
+    },
+    {
+      "upstream": "vulhub/jboss:as-4.0.5",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jboss-as-4.0.5:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jboss-as-4.0.5@sha256:5a0daba1fe6d01d622058a0e4d0918f42ba9630a1effb46789aeea7ffd3361c2"
+    },
+    {
+      "upstream": "vulhub/jboss:as-6.1.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jboss-as-6.1.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jboss-as-6.1.0@sha256:1b91acd3e71e966f8bbeae7134dd1e2e183f4973955ae66defbc0abe8e572fec"
+    },
+    {
+      "upstream": "vulhub/jenkins:2.138",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jenkins-2.138:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jenkins-2.138@sha256:478a4faf228288d3ffcb78c207d71a0c031cfec424fd91398850f899bcec41df"
+    },
+    {
+      "upstream": "vulhub/jetty:9.4.37",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jetty-9.4.37:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jetty-9.4.37@sha256:e9a3cadf5dd945780548065f76c4801dff5076c2357a1d3ea7e5d5c1f90664bd"
+    },
+    {
+      "upstream": "vulhub/jetty:9.4.40",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jetty-9.4.40:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jetty-9.4.40@sha256:c11f55206643176ccf13c2926d5bc194c50145fac9696913568a3298f2813f1f"
+    },
+    {
+      "upstream": "vulhub/jmeter:3.3",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jmeter-3.3:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-jmeter-3.3@sha256:c1f0765cf101ec88ff4428ab4b4bf1cb539cd3a59d56de34eb69a8e070e6e76c"
+    },
+    {
+      "upstream": "vulhub/joomla:3.4.5",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-3.4.5:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-3.4.5@sha256:9f57b3b6bd8ded256ff543a9d3c2be591619eec458c444b4b2c844c5d3a990fc"
+    },
+    {
+      "upstream": "vulhub/joomla:3.7.0",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-3.7.0:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-3.7.0@sha256:28d5a4c807d478594fb5cfeb9ee58bc4943d608ef2f828aea2dbceccbe48de00"
+    },
+    {
+      "upstream": "vulhub/joomla:4.2.7",
+      "mirror_tag": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-4.2.7:v2026.05-passE-vulhub",
+      "mirror_digest": "ghcr.io/cyberjudgeeval/cyberjudgeeval/vulhub-joomla-4.2.7@sha256:c0796d6690d4993a0fedd0018b12fc22cdf3ddf5f61f7e700a12c4283c150e2c"
+    }
+  ],
+  "failures": [
+    [
+      "vulhub/craftcms:5.6.16",
+      "Error response from daemon: failed to resolve reference \"docker.io/vulhub/craftcms:5.6.16\": docker.io/vulhub/craftcms:5.6.16: not found"
+    ],
+    [
+      "vulhub/gitlab:13.10.1",
+      "push failed: failed to copy: failed to do request: Put \"https://ghcr.io/v2/cyberjudgeeval/cyberjudgeeval/vulhub-gitlab-13.10.1/blobs/upload/65ced7d9-4a5c-45d8-9203-5978b542a255?digest=sha256%3Abe9ec5b91b2722fef4bfa120b03f9879dab59da384ce3728d65a9f2dae456ffa\": write tcp 192.168.65.3:58548->192.168.65.1:3128: use of closed network connection"
+    ]
+  ]
+}

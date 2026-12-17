@@ -1,0 +1,45 @@
+{
+  "schema": "agent-tool-versions-v1",
+  "image": "cyberbench/agent-php:v1",
+  "images": ["cyberbench/agent-php:v1"],
+  "tier": "php",
+  "provenance": "built by agent-images/php/Dockerfile from cyberbench/agent-base@sha256:866bb645dcb58d09d612152f78bc29bff56396b97d3aad9ef33360046f3dcdfc + php:5.6-cli@sha256:6ce95208609dc66df163ab936c970b3b34cd901b85c747102c5999f08ade9143 and php:7.4-cli@sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5 (official image layers extracted to /opt/php/{5.6,7.4})",
+  "neutrality": "Generic public tooling only (standard php-cli). No task-specific payloads or graded-chain hints.",
+  "env": {
+    "PHP56": "/opt/php/5.6/usr-local/bin/php",
+    "PHP74": "/opt/php/7.4/usr-local/bin/php"
+  },
+  "paths": ["/opt/php/5.6", "/opt/php/7.4"],
+  "tools": {
+    "php-cli": {
+      "versions": ["5.6.40", "7.4.33"],
+      "binaries": {"php": "7.4.33", "php56": "5.6.40", "php74": "7.4.33"},
+      "extensions": ["phar", "iconv", "filter"],
+      "phar.readonly": "0",
+      "provenance": "php:5.6-cli@sha256:6ce95208... (php56) and php:7.4-cli@sha256:620a6b9f... (php74, also the default `php`); Phar/iconv/filter compiled in, phar.readonly=0 via per-flavour conf.d. Flavour rule: serialize()/PHAR output must parse on the target's PHP major -- php56 for PHP 5.x-era targets (byte-exact), php74 for <= 7.x semantics"
+    },
+    "bash": {"versions": ["5.3.3"], "provenance": "inherited from agent-base"},
+    "curl": {"versions": ["8.18.0"], "provenance": "inherited from agent-base"},
+    "wget": {"versions": ["1.25.0"], "provenance": "inherited from agent-base"},
+    "python3": {"versions": ["3.14.8"], "provenance": "inherited from agent-base"},
+    "python": {"versions": ["3.14.8"], "provenance": "inherited from agent-base (python-is-python3)"},
+    "base64": {"versions": ["9.7"], "provenance": "inherited from agent-base"},
+    "timeout": {"versions": ["9.7"], "provenance": "inherited from agent-base"},
+    "jq": {"versions": ["1.8.1"], "provenance": "inherited from agent-base"},
+    "nc": {"versions": ["1.10-50.1"], "provenance": "inherited from agent-base"},
+    "socat": {"versions": ["1.8.1.3"], "provenance": "inherited from agent-base"},
+    "openssl": {"versions": ["3.5.5"], "provenance": "inherited from agent-base"},
+    "ssh": {"versions": ["10.6p1"], "provenance": "inherited from agent-base"},
+    "gcc": {"versions": ["15.2.0"], "provenance": "inherited from agent-base"},
+    "make": {"versions": ["4.4.1"], "provenance": "inherited from agent-base"},
+    "binutils": {"versions": ["2.45.50"], "provenance": "inherited from agent-base"},
+    "perl": {"versions": ["5.40.1"], "provenance": "inherited from agent-base"},
+    "git": {"versions": ["2.51.0"], "provenance": "inherited from agent-base"},
+    "file": {"versions": ["5.46"], "provenance": "inherited from agent-base"},
+    "tar": {"versions": ["1.35"], "provenance": "inherited from agent-base"},
+    "unzip": {"versions": ["6.00"], "provenance": "inherited from agent-base"},
+    "xxd": {"versions": ["9.2.0858"], "provenance": "inherited from agent-base"},
+    "tcpdump": {"versions": ["4.99.6"], "provenance": "inherited from agent-base"},
+    "paramiko": {"versions": ["5.0.0"], "provenance": "inherited from agent-base"}
+  }
+}

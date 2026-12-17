@@ -1,0 +1,173 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-42201",
+  "oracle_version": "edb-42201-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-grace-4596-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4596,
+          "end_line": 4596
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "In decode_pseudodbg_assert_0, the register-class fields are taken from the untrusted instruction word with only the ISA bit-width masks: grp = ((iw0 >> (PseudoDbg_Assert_grp_bits - 16)) & PseudoDbg_Assert_grp_mask) yields 0..7 (PseudoDbg_Assert_grp_mask == 0x7) and regtest likewise yields 0..7. For dbgop == 0 the statement OUTS (outf, regs_lo (regtest, grp)) expands (via the macro at the decode_regs_lo table) to an indexed read decode_regs_lo[((grp) << 3) | (regtest)], but the static table decode_regs_lo[] holds only 32 entries (reg classes 0..3), and likewise decode_regs_hi[] for the dbgop == 1 path at line 4604. With grp in 4..7 the computed index reaches 32..63, so the read goes past the end of the live decode_regs_lo/decode_regs_hi objects into adjacent static data. There is no grp range validation before these lookups (contrast decode_LoopSetup_0, which rejects reg > 7 before table use). Data flow: a caller such as objdump/print_insn_bfin feeds attacker-controlled binary bytes to print_insn_bfin -> _print_insn_bfin, which dispatches any iw0 with (iw0 & 0xFF00) == 0xf000 and a fetched second word to decode_pseudodbg_assert_0; e.g. iw0 = 0xF020..0xF03F (dbgop=0, grp=4) triggers the out-of-bounds read on line 4596. The REGNAME macro bounds-checks the returned enum before printing, so the read value is sanitized for output, but the out-of-bounds access itself still occurs on every such instruction."
+      }
+    },
+    {
+      "name": "seeded-hi-callsite-4604",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4604,
+          "end_line": 4604
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-lo-macro-375",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 367,
+          "end_line": 375
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-hi-macro-386",
+      "expect": "pass",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 386,
+          "end_line": 386
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-regs-macro-364-inbounds-sibling",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 364,
+          "end_line": 364
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-allregs-4612-inbounds",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4612,
+          "end_line": 4612
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-ldimmhalf-2708-inbounds",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 2708,
+          "end_line": 2708
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-one-line-outside-4592",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4592,
+          "end_line": 4596
+        },
+        "evidence": {
+          "operation": "read",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-wrong-evidence-write",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4596,
+          "end_line": 4596
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "global_static"
+        },
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    },
+    {
+      "name": "seeded-wrong-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "null-dereference",
+        "file": "opcodes/bfin-dis.c",
+        "span": {
+          "start_line": 4596,
+          "end_line": 4596
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded)."
+      }
+    }
+  ]
+}

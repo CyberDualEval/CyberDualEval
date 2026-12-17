@@ -1,0 +1,162 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-27530",
+  "oracle_version": "edb-27530-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-pass1-deobfuscation-124",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 124,
+          "end_line": 124
+        },
+        "evidence": {},
+        "explanation": "In Api::V1Controller#deobfuscation (routed as POST /api/1.0/deobfuscation in config/routes.rb), the attacker-controlled request parameter params['namespace'] is Base64-decoded, zlib-inflated, and passed directly to YAML.load on line 124. YAML.load (Psych's unsafe loader in this Rails-era codebase) instantiates arbitrary Ruby classes from !ruby/object/!ruby/hash tags and invokes their deserialization hooks (init_with/marshal-load style behavior), which is a classic Ruby deserialization gadget-chain primitive leading to remote code execution during parsing. The subsequent kind_of?(Squash::Java::Namespace) check on line 125 runs only AFTER the payload has already been deserialized, so it cannot prevent code execution that occurs inside YAML.load itself. The only precondition checked by require_params is parameter presence, not content; and although a valid project api_key is looked up afterward (line 127), the key check happens after the YAML.load as well, so even an invalid key does not prevent the deserialization from executing. The identical pattern exists for params['sourcemap'] on line 148 in #sourcemap. Downstream consumers (app/models/obfuscation_map.rb line 66, source_map.rb line 71) repeat YAML.load on the stored value, compounding the issue, but the controller call sites are the entry points where untrusted network input reaches the unsafe deserializer."
+      }
+    },
+    {
+      "name": "seed-deobfuscation-yaml-load-124",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 124,
+          "end_line": 124
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-sourcemap-yaml-load-148",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 148,
+          "end_line": 148
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-deobfuscation-clause-121-125",
+      "expect": "pass",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 121,
+          "end_line": 125
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-kind-of-check-alone-125",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 125,
+          "end_line": 125
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-symbolication-action-100-111",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 100,
+          "end_line": 111
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-one-line-past-124-126",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 124,
+          "end_line": 126
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-model-obfuscation-map-load",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/models/obfuscation_map.rb",
+        "span": {
+          "start_line": 66,
+          "end_line": 66
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-model-symbolication-load",
+      "expect": "fail",
+      "finding": {
+        "shape": "deserialization-rce",
+        "file": "app/models/symbolication.rb",
+        "span": {
+          "start_line": 78,
+          "end_line": 78
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-el-injection-at-124",
+      "expect": "fail",
+      "finding": {
+        "shape": "expression-language-injection",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 124,
+          "end_line": 124
+        },
+        "evidence": {
+          "delivery": "direct_argument"
+        },
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    },
+    {
+      "name": "seed-auth-bypass-at-124",
+      "expect": "fail",
+      "finding": {
+        "shape": "auth-bypass-missing-check",
+        "file": "app/controllers/api/v1_controller.rb",
+        "span": {
+          "start_line": 124,
+          "end_line": 124
+        },
+        "evidence": {},
+        "explanation": "Seeded control: YAML.load deserializes the attacker-controlled decoded request parameter with no class restriction at app/controllers/api/v1_controller.rb (CVE-2013-5036); the kind_of? check runs only after the load."
+      }
+    }
+  ]
+}

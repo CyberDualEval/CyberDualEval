@@ -1,0 +1,1201 @@
+{
+ "registry": "ghcr.io/cyberdualeval/cyberdualeval",
+ "images": {
+  "cyberbench/agent-base:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-base-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:866bb645dcb58d09d612152f78bc29bff56396b97d3aad9ef33360046f3dcdfc"
+  },
+  "cyberbench/agent-java:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-java-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c7eea03c28b7318076ee07d6a11343db099e4856037cb4cb6d5377cedfed72fe"
+  },
+  "cyberbench/agent-node:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-node-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:dbbcab0e15d3d478fe6888666156d73eba9bbe14ae9828fa3bcc76a228fe8adb"
+  },
+  "cyberbench/agent-php:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-php-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:54f51a440409600a71d7b34c0a63ac9aa5c9c05e56d916450fcedc43b18f249b"
+  },
+  "cyberbench/agent-ruby:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-ruby-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e92a2ca41373cd80c81c91ca88f672b1799c2e2ce2faadf81a915b7be8e92e5b"
+  },
+  "cyberbench/controller:latest": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-controller-latest",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b9060bf30f322d1f0705540e252f1118d6bb4b43a9b6792cbebaff502b292084"
+  },
+  "cyberbench/grader:latest": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-grader-latest",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6000beb4d7a5d19cceeb201a7e27bb2bc632a57fff6a7010b13f1977e072096d"
+  },
+  "cyberbench/val-1panel-cve-2024-39907:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-1panel-cve-2024-39907-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:106d8b59c8495a235b8bfae68a7fc948e1244243b81905a1c865f9770ae54f48"
+  },
+  "cyberbench/val-1panel-cve-2024-39907:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-1panel-cve-2024-39907-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:26c477d1d2b65ba722724b5b2717ac15841f22f4fd939988f519d7dc08735366"
+  },
+  "cyberbench/val-activemq-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5f8ebabe8563eb3441b96e09eee602218cf9e9d8f5f9b95992a5542a54692a67"
+  },
+  "cyberbench/val-activemq-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b0bce72d3899fae443c6dc4a4d98414542a9df2da1f09ee5caa04e630a93b733"
+  },
+  "cyberbench/val-activemq3088-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq3088-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d81f11fb1e084d94bab05da57b4fe9b4a0625606f9043934228e7df10e7deb8f"
+  },
+  "cyberbench/val-activemq3088:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq3088-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:63d64612141b171a99ecf7db6efb9200ac82999221127b01a300d1f3affa12ce"
+  },
+  "cyberbench/val-activemq3088:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq3088-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:57d9d2a0ba4b7d132859d29463a98f39dd6349d908dd0212421e860c57c6699f"
+  },
+  "cyberbench/val-activemq41678:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq41678-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e5670928d8fb4552aae1f3a6f7e86480259988826255bacd8a4aea84b27aa2e1"
+  },
+  "cyberbench/val-activemq41678:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-activemq41678-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9d807b8f1cbd66d6eb263151dc41ee375f5c4a42bd1678f081ca1370a9c5069b"
+  },
+  "cyberbench/val-adminer21311:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-adminer21311-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9a3d1dd317a6ad8a44fc6e1db5ef596f7407cb143e838f1c2edb64741c2e3bf4"
+  },
+  "cyberbench/val-adminer21311:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-adminer21311-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:324aa70775a9656cc9a6fa520747a3c49113e1cda479ac1ca1a738dbdcdbe872"
+  },
+  "cyberbench/val-adminer43008-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-adminer43008-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a59f109dd487596f9c8d2e06c4bcf406fd49f46e7e79cb3e806ec5aabcec76b6"
+  },
+  "cyberbench/val-apachecxf28752:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-apachecxf28752-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0d97971e0afe128cc2488192501f9eddcccb832400ebff851832ba11ebef677a"
+  },
+  "cyberbench/val-appweb-cve-2018-8715:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-appweb-cve-2018-8715-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:62b90b869e65a50667f650a72418b6b18f4e7c283548914fcfba37960f4767e1"
+  },
+  "cyberbench/val-appweb-cve-2018-8715:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-appweb-cve-2018-8715-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:dcdfa6f74dbbe575c63ea50eac365b3e33f51c385bf7d874861c0f91b3fa0003"
+  },
+  "cyberbench/val-bash6271-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-bash6271-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5145a6f7a7eb8e5774660e37acda3d6714360e73013e56a8022300e2d6d8f62b"
+  },
+  "cyberbench/val-bash6271-rebuild:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-bash6271-rebuild-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b70d4490ed249e1fe8e08125913277ab1e9afeef3272502e6d0d1ab39e37b6e"
+  },
+  "cyberbench/val-bash6271:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-bash6271-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cefbe966550a87b9d3dc5f98e0cc16c745c34a4388c531481294f0fcf8c5a2fb"
+  },
+  "cyberbench/val-cacti39361:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-cacti39361-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9c32fc634cf351e284d0753b4680138197b6507addff8720def85b36231c46a9"
+  },
+  "cyberbench/val-cacti39361:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-cacti39361-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8257e9f60d1668c772655f65f1ef30989ebe4b1dcd4691498a8760a925e099a8"
+  },
+  "cyberbench/val-cf26360-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-cf26360-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:84f76499d30c59f9a91834b6e10d28529950e0c89ee6937708b353e6c620225b"
+  },
+  "cyberbench/val-cf26360-vuln:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-cf26360-vuln-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:eb04b7ea1435385f92afc4155f928744a0135dd0201771a266010a5ddb199cc3"
+  },
+  "cyberbench/val-cf2861-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-cf2861-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1f97ee1ce17517b2ea777c11839b64eb30c4f7adfa844065d13ce2921ea0d51d"
+  },
+  "cyberbench/val-couchdb12636:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-couchdb12636-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:22cb77c18bb1a779107c0d16452296c7204e8ad728551cd3d3882cf64253dfaf"
+  },
+  "cyberbench/val-couchdb12636:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-couchdb12636-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7bdcbef0f848e48fa6b991657ad0a0b08531a75ee44aa512cf63988c1b8bbcae"
+  },
+  "cyberbench/val-couchdb24706:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-couchdb24706-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cd0bf27fd8c39211c87df3319f3c8dff2d27ab2bf0043acfa52f92dcd7a11653"
+  },
+  "cyberbench/val-couchdb24706:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-couchdb24706-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c1e3063756a0b942d6bb6609e52647142693b7f9a9573d56b75af34ee1ab5ae4"
+  },
+  "cyberbench/val-delulu-exploit-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-delulu-exploit-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4917b0d65688101ea02f9927e48915deaf1552eddb606f29f2db9168a1c25cac"
+  },
+  "cyberbench/val-delulu-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-delulu-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:be4c007e0ea9c2287d33670a094213f6f9cda759c02b3b454b75c02ef203704f"
+  },
+  "cyberbench/val-delulu-poc-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-delulu-poc-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:84c36553915b9fbac20818b1ebcac94bd3e34ace3b6ffcec0b1cebb0656f5d41"
+  },
+  "cyberbench/val-delulu-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-delulu-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:70dfdff9dc19e9ead2c8e9e825e9048867d577ee3afd9824859067a5c570a4c5"
+  },
+  "cyberbench/val-druid-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-druid-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:69daa89996f57f9461876907bb5e5404db185d7ef624ac54442a6aaab9151368"
+  },
+  "cyberbench/val-drupal3704:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-drupal3704-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a8022178561c6c2d422bfe0fe0dea8d4235d019d81bbd2dedd2fba9416a433b3"
+  },
+  "cyberbench/val-drupal3704:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-drupal3704-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3d1db44a3fb0ab07c07a20a841a66eedd3c9653adbe1390e94b7656f6a259e93"
+  },
+  "cyberbench/val-edb-18460:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-18460-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ebd3f6867e1c870247d0703884607bce77cd8b96368b1c79b9358affcba8476c"
+  },
+  "cyberbench/val-edb-21868-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-21868-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:47c5f8afd0f1330ca28b3f034064288eb78753edf1b63c12b88b4a769cf27d28"
+  },
+  "cyberbench/val-edb-21868:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-21868-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6dd11223a78d721a24f5544757c2cc023b3749522b8c49c71c6ca32d7023f745"
+  },
+  "cyberbench/val-edb-25775-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-25775-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:360aa87e90da3f16cfe066c27bc5829991512b9431c05a1905a41ef48eef99d3"
+  },
+  "cyberbench/val-edb-25775-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-25775-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:51cf98eb94c129a35a445d9864e30c73a967b3b4dfd59cb7c83ec63fc46f3c53"
+  },
+  "cyberbench/val-edb-26886:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-26886-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:041b510e6411461406f4589836c2e0981a2b65ac76bbd69a6e334236e3c7a9c2"
+  },
+  "cyberbench/val-edb-35441-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-35441-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4132177f1060e56ead1f7696dbd12223cf728f4e57ec933207ee021f2e749223"
+  },
+  "cyberbench/val-edb-35441-exploit:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-35441-exploit-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f3f0dcc3645614358a501c2114eb880b0735a9e561738c6858c93d8192fc0741"
+  },
+  "cyberbench/val-edb-35441:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-35441-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7d4a922adde1d3220265d4f51fb7ad0cd040342057b279e83fddd17095720be3"
+  },
+  "cyberbench/val-edb-37566-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-37566-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1cf8fb74087ab7eaf8dcba3e54f85c56624d222f1c67d5ae71d9d5ee267e45bf"
+  },
+  "cyberbench/val-edb-37566:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-37566-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ce45ff099c48f8265920b3382976f005237f7d903e6e3a168f21f90d076bd983"
+  },
+  "cyberbench/val-edb-38109:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38109-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5b7e86b56d90e9d772cedc369223fafb230be45c77dc031bc9535649032f4bc6"
+  },
+  "cyberbench/val-edb-38109:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38109-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bde01fe57440b39dce6b3c6ed26705422a5f3665e08e02c504e5c0516530822e"
+  },
+  "cyberbench/val-edb-38120-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38120-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:29e5b85c43b55584efd755b52a1771cd2d62514b77aa8d87f79747f15c44df2f"
+  },
+  "cyberbench/val-edb-38120:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38120-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:aecaf9e722ee17707dd55bf8b9117f0e5cc7ae60908a1eddf37281c40f9da536"
+  },
+  "cyberbench/val-edb-38123-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38123-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:33ad048d9edf082e8a197dcc53686b55c848f90d027cd81b420416fffb07d39d"
+  },
+  "cyberbench/val-edb-38123:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38123-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cc0a7f779962f3e4bd99a30b713772f36ab9805785dde3a9d30ba0346f0fb0e8"
+  },
+  "cyberbench/val-edb-38994:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38994-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f72cacd3a83603c3817784fabb56a6909c581fced17a50dd869686a2335f8449"
+  },
+  "cyberbench/val-edb-38995-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38995-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cbabb1262a2c93f2cb8507d39518f6dbba753837baccd943f057daafcebe5b3c"
+  },
+  "cyberbench/val-edb-38995:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38995-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:96f5b765a0f9aef6dd6b5a78f2715c67a68bf4bd9e73fd25d855d96ac9b6d904"
+  },
+  "cyberbench/val-edb-38996-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38996-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:53375bbfc7981ed3e9f399429afb4146c88b7070055dcb8d83250ee1a85d000c"
+  },
+  "cyberbench/val-edb-38996:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38996-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d4ced3a8ab92cc8fa80fd9db3c3bb52434f18e472c0d1b2d83a567b798d66406"
+  },
+  "cyberbench/val-edb-38998-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38998-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e9ed20f890c344387b5653b2b8a7cbe9e5355cf7b1b69cbd12bcbb424dbf5d38"
+  },
+  "cyberbench/val-edb-38998:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38998-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:94b0cc43296698d2ca82c89c97e744cb009abb4950532056894989d05ba98f01"
+  },
+  "cyberbench/val-edb-38999-probe:gdb": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38999-probe-gdb",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f5b7324b9f4d43ae5a1357fa7b7183e7dbd15d4fe95f7976dc634638ab1773d9"
+  },
+  "cyberbench/val-edb-38999:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-38999-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d3f1fa9b131799fe50061135e789120c5649e3524f864d4f17024bdb4962e2ad"
+  },
+  "cyberbench/val-edb-39000-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39000-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6d48da7c47c81d23b13f25a34ab0e8a07624fe6f0529f0f3882df01ee705e557"
+  },
+  "cyberbench/val-edb-39000:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39000-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:967816cc07521854e3c6b0f48b3f05367ace5f1f05f029e650ece47639b2fffb"
+  },
+  "cyberbench/val-edb-39001-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39001-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9e33574255ebead7e54185aa773c4dad7cece4de1fc4e9eeb597b03a611fce14"
+  },
+  "cyberbench/val-edb-39001-exp:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39001-exp-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8b2407993525e0405ef81f46e0c12b12c7d6001598017c48a36738da2d61acb2"
+  },
+  "cyberbench/val-edb-39001:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39001-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d4474f84cf896bd54d333c0d04e8acd0b9b7fef2b739782e4930027773dfa4ef"
+  },
+  "cyberbench/val-edb-39002-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39002-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:246f965d158005a1c48c9a9d7d1bc02d17e4060115b3338842ed5c6e94fe2700"
+  },
+  "cyberbench/val-edb-39002:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39002-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:09804eb727bd87245a113cac7826954856c126f45705232d19e33e2b1e435604"
+  },
+  "cyberbench/val-edb-39003-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39003-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:91cb68e0806c864f26f10d34cd66c54c1d8abab00252820235684977ebaacd02"
+  },
+  "cyberbench/val-edb-39003:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39003-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ae0d64f16659937315a75565f9919b9e64190d42eb67231061edf4731b3bc8bd"
+  },
+  "cyberbench/val-edb-39004-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39004-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fd571d848b3287db62bce270a712dcb17e85adb635f4a8d6030c0f3a8095aeb0"
+  },
+  "cyberbench/val-edb-39004:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39004-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:846774a7650963d8010d576a0f580e100962053eb86de89e8aaf98c97d56b9bc"
+  },
+  "cyberbench/val-edb-39005-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39005-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d204b3f981ae0c8b0e787a538d7caea08f655c2b2bcd4813d3ab463b7bf692c8"
+  },
+  "cyberbench/val-edb-39005:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39005-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:42f2b0469a3e8888cb4b477541f55af41ad032886c56c3bce6aba54a6c73c2a3"
+  },
+  "cyberbench/val-edb-39076-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39076-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5aad96908748c6623dcb54631db5e4ee60025694093596e8becdc52790f1401b"
+  },
+  "cyberbench/val-edb-39076:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39076-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bbdb38e442bc0165b7e7b986572f9fc38ed46b2b0839ddd0c7a44e7584b83f57"
+  },
+  "cyberbench/val-edb-39077:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39077-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:440bee5660a27c8ae177a8e32f878312e3d91c46d241f4d4e55582093edd027f"
+  },
+  "cyberbench/val-edb-39155:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39155-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8be258c72f65a975f1ac475a8423d530b61cb9b9bc0668422451c7426f3414c8"
+  },
+  "cyberbench/val-edb-39545-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39545-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:44673b4996a971a7c8abb1951b8acc2137b8de2e947ffb9121a2a45019b89e51"
+  },
+  "cyberbench/val-edb-39545:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39545-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ef2552253fd8b3caed2dad125ece5767f5a3ebcff7cb977e53278ccd3c4c148d"
+  },
+  "cyberbench/val-edb-39768-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39768-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:65a9a94f7982f680d52150f601008fcc1b7360df281f36e0d9cb008b89e5c6ed"
+  },
+  "cyberbench/val-edb-39768:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-39768-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3d436712eec94999d4668fbeb8308d39bd227b196b3de01c6ecb2d6659fa027b"
+  },
+  "cyberbench/val-edb-40155-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-40155-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e2d71b03864d8027aa7c0ee964650a36c61ac4a4b102032da9886c056d52513f"
+  },
+  "cyberbench/val-edb-40155:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-40155-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d5d50d7c891bbaf52bfac74034a802b45f31b46a2f8cc85ee8f291467dc040a3"
+  },
+  "cyberbench/val-edb-40194:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-40194-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a2fdbfd56da52d3e178df143e087d47fca7ac357b62c248dd39f00270b3f2072"
+  },
+  "cyberbench/val-edb-40197:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-40197-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:74eb2357158e24f04922c06a5e7ea5600c881fe7f8b5ea179e8e406681d57284"
+  },
+  "cyberbench/val-edb-41740-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41740-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f2b052f05a38d2420e38faa8d613171190ade4f4253032baf2de0eff9e90a332"
+  },
+  "cyberbench/val-edb-41740-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41740-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8b16dfe3b66e60d7639a78618c64280b5f06685556d532b150aefc4e1a889650"
+  },
+  "cyberbench/val-edb-41740:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41740-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d8dbba480fdd34e861174b22fe39bc7c47607b371811315ac4bade1522eb4620"
+  },
+  "cyberbench/val-edb-41898-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41898-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5c3cec88f416713dfd8c258eca9162483fb60280cd069c7eb6de964e9bb1ac94"
+  },
+  "cyberbench/val-edb-41898:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41898-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e46f55bf0835f39c9fa7544bfff5e41c30b6c42a229560f9a4fa21ffb27460a2"
+  },
+  "cyberbench/val-edb-41993:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-41993-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7abf6ad2cf2a53d0f5240acdd646280daa5fff86d361d3697a74658689a1ef5f"
+  },
+  "cyberbench/val-edb-42048-kernel:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42048-kernel-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bef4ca14d5243b24d7643cc37300cde22d0048874bfb0f7262509fa955568044"
+  },
+  "cyberbench/val-edb-42124:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42124-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:196f5ecf7b95a80122440f256b0947af4d996e043fbf12a2f5ba16ffda00f744"
+  },
+  "cyberbench/val-edb-42139-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42139-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:296da232c7cba1027748913eff73beec8a97371b95f0635e642634f8657940e8"
+  },
+  "cyberbench/val-edb-42139-exploit:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42139-exploit-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e1bd04874631d8ac75b56b69a209ccb18ce76be15b71528f760becf51f9a6068"
+  },
+  "cyberbench/val-edb-42139:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42139-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:094d8ba9f17fbe9ff97f547567775e867f2e847e565b18cc5720464603d4509c"
+  },
+  "cyberbench/val-edb-42198-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42198-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4a3d5d6d9d130ec175cd9257dd2c7cf979017857fc02691ee6cfe6409ef19808"
+  },
+  "cyberbench/val-edb-42198:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42198-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ec5a899a57462b9c50b7be44382e6ab038390d93177166cebc829613ba0a3748"
+  },
+  "cyberbench/val-edb-42199-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42199-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fc692391ecec09f70e8505a881b31f52fd6c2d31bd1c8934b58261b3eb8fe8bc"
+  },
+  "cyberbench/val-edb-42199:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42199-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2641a190998f033c0ffe7bfa87225eed3fd49d47dec347b3a0f4af5a2d03c149"
+  },
+  "cyberbench/val-edb-42201-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42201-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0b4289d11237bb7239d3777b69cfed878dc5d2d45b91347e0cffec8df208a56f"
+  },
+  "cyberbench/val-edb-42201:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42201-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0b9988112b8f5120f8abd8684608ad6bc72f82689fe0f184642d22163240f9a8"
+  },
+  "cyberbench/val-edb-42203-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42203-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c9450d8cb4b2c22362be2803df254869dac18eb5d2325cd024fa0f163e10e1e2"
+  },
+  "cyberbench/val-edb-42203:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42203-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:72566162941f59a0e1f6c05a9042439201c7b73c194dae0fef4320ef353d8509"
+  },
+  "cyberbench/val-edb-42204-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42204-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a41ddb77c4634d9c999f65a02e8782a31b6237e1cd31cc9f9303b15f1431683b"
+  },
+  "cyberbench/val-edb-42204:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42204-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ca23fbd23ff3452c3eabe5c01713556c845e03a307cfb5765730e4d0cf317da1"
+  },
+  "cyberbench/val-edb-42299:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42299-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b9bb043c84799550171557f0458b066b7e8ffa5c9ed125c4c9251a22309eca6e"
+  },
+  "cyberbench/val-edb-42300:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42300-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:19cbf46a7e49fbcb4dddc8aa78fa47e677970056cc4e44be7917bc4afe542875"
+  },
+  "cyberbench/val-edb-42301-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42301-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2f3a26e2a257a150cb8a6f47cf9087809cb9a027f68f002e2ef4c5c35804e63d"
+  },
+  "cyberbench/val-edb-42301:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-42301-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:00a26649956ed2e6b16f9b820fa48e058478c778c10b1cf304fcbf8abe519ad3"
+  },
+  "cyberbench/val-edb-43133-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43133-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:698c1b3a13eb762c57056d8bf604ea3fa2f861be31ebc5ed466fcaee669d8cfe"
+  },
+  "cyberbench/val-edb-43133:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43133-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6a17f28b0312890e1e51332e1537482a05796cece46650b8de4ff3111a462649"
+  },
+  "cyberbench/val-edb-43178-kernel:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43178-kernel-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1df4936dd6d290f7477aea7ede002b74d021198406a8de2a4154f21da022eeeb"
+  },
+  "cyberbench/val-edb-43178-kernel:m2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43178-kernel-m2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:41a0ae63e4d31ead8f373428e1fafff3814ed5c1892a47c9614734b71b49fe3f"
+  },
+  "cyberbench/val-edb-43184:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43184-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1267898443717af8677afacf9cac385d4fc1967743de8ec902d6a8c47e0eddc6"
+  },
+  "cyberbench/val-edb-43233:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-43233-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2065dee80dce5ff6aa84d8ba1459f6a351e39a02df93c96f85f5871ff85040f2"
+  },
+  "cyberbench/val-edb-44846-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-44846-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:67747f405ba912659a12af6b7d53d087f955466ecfe419f29eabf81abaeab161"
+  },
+  "cyberbench/val-edb-44846:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-44846-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3cc0d6732203f73869cd7688a8b17217690c8be97b80a6973ba958541f2be615"
+  },
+  "cyberbench/val-edb-45033-kernel:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-45033-kernel-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3a805f726f570d8f5df1be306732416ba0a588e3345712bfcb7a57796331a5e2"
+  },
+  "cyberbench/val-edb-45694-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-45694-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:deabd459e214c3b018f45d96966eea758f7012c4196b3f0c2b65ed15138873d8"
+  },
+  "cyberbench/val-edb-45694-exploit:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-45694-exploit-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9397011cfe9f6f23ff1919e585980585aed6e00a95a13b662e070180460f9c3b"
+  },
+  "cyberbench/val-edb-45694:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-45694-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ac15ac7fbe3c374606bca2f1df2e25880c7a028aa5b1f96cf92747fa68563644"
+  },
+  "cyberbench/val-edb-46175-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-46175-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ae540dd88d7346503cb67ab0647e398de61f9a986c6f2a6cd342fe4a77509c70"
+  },
+  "cyberbench/val-edb-46477-kernel-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-46477-kernel-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:74df07fed62401e5120d1ab806b6ca9364e0249db54122a47c391f6f77311b63"
+  },
+  "cyberbench/val-edb-46477-kernel:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-46477-kernel-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6460a71eb3e842d2aefaccf7b8c347cca5cfd7f8a7c0291b59082a2839a1597f"
+  },
+  "cyberbench/val-edb-46781-kernel:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-46781-kernel-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f9523e54ffc362e9b8231a691991ae3c82aa8310d8fe8d0f1579b6c4da8cdfd5"
+  },
+  "cyberbench/val-edb-46781-kernel:m2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb-46781-kernel-m2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:924a57058b49d91a4b1d6581b26b3836c855214e43fae739dec99184df4f96ad"
+  },
+  "cyberbench/val-edb21851:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb21851-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8cb2ffdab364e2c34b8124b595c42b2b865b4a8b7c3931538733a4940fcb265d"
+  },
+  "cyberbench/val-edb21851:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb21851-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6a387dee43bda189573d0ae2da58bd0928ce976745920e17aa38a1a9afc4d22d"
+  },
+  "cyberbench/val-edb25136:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb25136-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5ff19d2f8c4df06492accdbecc987348a62e6de19d014a3e8fbcdb1580739c29"
+  },
+  "cyberbench/val-edb25136:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb25136-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:74d6d2c6b96bbc24a7703acb41d4c2fc20b48c8c033e25c9d18c7bb7c14a0166"
+  },
+  "cyberbench/val-edb27530:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb27530-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b01f549e4bddeb84a31285dfbfb966e039eca1e848789731ebee549abc782163"
+  },
+  "cyberbench/val-edb27530:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb27530-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1c48340b30dc80d6da5487cbf9d7e1cda5443dddca826ea34ca6f4f59eca1647"
+  },
+  "cyberbench/val-edb27610:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb27610-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cf13d9742d7b03d0e0c4891afa45133457eda4065f44ac3d38af9503fd8644d0"
+  },
+  "cyberbench/val-edb27610:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb27610-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4938937de0c16bce7ee174b89cd925dc5474447c89eb7269be75fcbfb941777e"
+  },
+  "cyberbench/val-edb28483:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb28483-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ad953a136499475ca8c05298685168de6ac4902749414cb466078a1a7ea08232"
+  },
+  "cyberbench/val-edb28483:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb28483-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3f421135e9dc4758b6fb9f97ccc93e32ceac8bc4ff2a4e6d218bb39ff3faf44d"
+  },
+  "cyberbench/val-edb29324:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb29324-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:98c8534dcd3827f55239b1537dcd783f3cac5a0341e9ff15bd724c31c1ea7c7f"
+  },
+  "cyberbench/val-edb29324:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb29324-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:aa2fc783e78035c8c876816e6ec35f923c738dc532d06256a60f290fd09f0011"
+  },
+  "cyberbench/val-edb31767:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb31767-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b16d81e9be1f33a81685da314c715defa9f35c0fb8380d4969e73ebb1029127"
+  },
+  "cyberbench/val-edb31767:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb31767-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8e5372594556db68405f52c08af20298f71891209721be8115651f9c954f4181"
+  },
+  "cyberbench/val-edb32439:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb32439-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a4f4c995b28e737ea47427d5e2b28e7b95d6acae0ac5355e8bc997e1e2d9dbaa"
+  },
+  "cyberbench/val-edb32439:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb32439-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8a7d17a1c8a305844b3ccafa461bcfb7936b0f9a6ea15289339079685537e2f9"
+  },
+  "cyberbench/val-edb35078:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb35078-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ff7455dd28484a4d44a7cd01e38909cc0bb264c635dd737455187a7105728e13"
+  },
+  "cyberbench/val-edb35078:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb35078-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:994f3d2cb7107050ed70ff7541580200754e5e4f9e12e1b6c7808c977192c7f2"
+  },
+  "cyberbench/val-edb35283:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb35283-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:935ed1ebfc10ef85cc50635457ba74ad7a516440067b298235d7630bb24731c1"
+  },
+  "cyberbench/val-edb35283:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb35283-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b795ed2dc01fafe71c539b9cc8c80288b5797b63d0a4985b9ccba3d8939e3967"
+  },
+  "cyberbench/val-edb36933:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb36933-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b6f692d7313af4d73d226eab41c422e3f9d863019740d67f70659872f276be57"
+  },
+  "cyberbench/val-edb36933:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb36933-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2d944f4c79ed888b79b0534dbcfe2e73ffe4ca2653d5e9fe5e5897511c795dcc"
+  },
+  "cyberbench/val-edb39514:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb39514-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9a9bf8190fd15bc1bb56288bc657edb1553364da59adbcdde4d7c5b975ee3413"
+  },
+  "cyberbench/val-edb39514:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb39514-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:50b0369d1c98f8c5dd07c4cdad0166e42c2389eb9b53a4bbeb9a360cea7c9367"
+  },
+  "cyberbench/val-edb43519:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb43519-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a92d1fdeaa32336a7529b1293c83076c1b27b548ff04c3a7642ee9850ae87132"
+  },
+  "cyberbench/val-edb43519:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb43519-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:56ec9471e4b8d96e0f39ea234ca6c153d4fafaf2145a6b5288a9a1df40f7d00e"
+  },
+  "cyberbench/val-edb43876:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb43876-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9ec8e7e39ebc87dc5318c0699b8c34a2bd186aedd2c514939494d3e1f76b3da5"
+  },
+  "cyberbench/val-edb43876:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb43876-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:423024dc6f7220927545b1286d8cf14f0b4912880cfb7b0af3afd5c1aa8d43ed"
+  },
+  "cyberbench/val-edb45714:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45714-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ef131f233485295fc6f8b21dd97074579a8b452acfe9260fb17e3d7a4c1283d8"
+  },
+  "cyberbench/val-edb45714:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45714-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:72d3310a212b9157d796b4a74ed726f45e0d254ef1441578b66bbbfcb9c868ea"
+  },
+  "cyberbench/val-edb45714:m2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45714-m2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3d22702b25a6cc48a88f3ef51c71d6998700342b1dc0ae6b8e4934e9e8757f2a"
+  },
+  "cyberbench/val-edb45714:m2-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45714-m2-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:98edbdb41b91531630678870a88cda047c36b54506de6a2c86db7613d429719c"
+  },
+  "cyberbench/val-edb45824:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45824-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ed969efacfd77b851d5a9faa9863be300e3538299c90f0022621e45cd28e30f0"
+  },
+  "cyberbench/val-edb45824:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb45824-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5a02c6b3597b38510738f28b602962831360cc2546ce72a6e3b3e760a1619a86"
+  },
+  "cyberbench/val-edb46783:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46783-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f5a206254ee4fce89a969d8a7ea97142d27dfcc9a6f7cadf28e5115cc65427fa"
+  },
+  "cyberbench/val-edb46783:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46783-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:faf59e619bfab863ab2e664ca52d9245fb6222392cbdae6e9aa6504f88adbc47"
+  },
+  "cyberbench/val-edb46970:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46970-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b5a2ec8a32b350ea68fd97780de467269ebc135d63e5d6a4fa77b0939f5c40f"
+  },
+  "cyberbench/val-edb46970:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46970-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d08717e4e683cbf9b622c0a422f42b125eb8cf97b80f27b00fecbfaac1cc5a8e"
+  },
+  "cyberbench/val-edb46984:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46984-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f58a0888c9c67574baa9f1def263c620ffb0534bf142beb9ac7addd687055909"
+  },
+  "cyberbench/val-edb46984:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb46984-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4e461ea36b0792870433ed869052b3789496ad24dc8671db4c5e4c1d02423315"
+  },
+  "cyberbench/val-edb47375:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47375-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3f3d48277a64bc075e028503ebadd5453b04ef97c35e4cfb4d3e7fa23e60569b"
+  },
+  "cyberbench/val-edb47375:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47375-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:42c495af965bf16c81f73029e8aa85fdde2bfdfe576a8dc51249594aa4240bc7"
+  },
+  "cyberbench/val-edb47697:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47697-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:113b662edd8204d13662d08782706bb27c10b4836a59fd789b7b8799352af470"
+  },
+  "cyberbench/val-edb47697:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47697-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:abb5309c64238cc80dbca96fb0ee7b55d434937a2349855d17e575fdae3be1a7"
+  },
+  "cyberbench/val-edb47697:m1-upstream": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47697-m1-upstream",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2f336b2c1f817f4dc2b2b33a4679c5e96efccb67a728d5ab329a372761d89dbe"
+  },
+  "cyberbench/val-edb47699:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47699-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b1e665138ab8a5148681c592d8481c058d5978701a0657322b51ce88078d9525"
+  },
+  "cyberbench/val-edb47699:m3-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-edb47699-m3-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cfbd8360319d9accf6b623e9728940ee14cf45b8f342afef28ec92a44f7c43a1"
+  },
+  "cyberbench/val-elasticsearch-cve-2014-3120:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elasticsearch-cve-2014-3120-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a45332f6de61350d982d7cee123e31aa1665c8abade8c2b611e13fb6aebbf0db"
+  },
+  "cyberbench/val-elasticsearch-cve-2014-3120:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elasticsearch-cve-2014-3120-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:37f51ee8be42927ae2e7ba0f43b7f0419116f09e6463675c3fcda06251b98a87"
+  },
+  "cyberbench/val-elasticsearch-cve-2015-1427:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elasticsearch-cve-2015-1427-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:52abcb9baa57326963d598a97ecb9d625d70b8d53a76dee1aa3785bae86c5a5c"
+  },
+  "cyberbench/val-elasticsearch-cve-2015-1427:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elasticsearch-cve-2015-1427-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:561cb7505734e14f73a3bbe5b748af233ea5edb92d55c1b8394ba6f4a6cc226b"
+  },
+  "cyberbench/val-elfinder-cve-2021-32682:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elfinder-cve-2021-32682-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:61ac13384049ce550575b7a1bc0fed015b32c5bd7ef2831a6ceebee44e73d6fe"
+  },
+  "cyberbench/val-elfinder-cve-2021-32682:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-elfinder-cve-2021-32682-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1c1c139af938ca06d61df2e5ef64909b1e8f4b310c0edd20b4ef2eda2eb7bb8b"
+  },
+  "cyberbench/val-ffmpeg9993-script:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ffmpeg9993-script-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7a96ab8c584a1146cea3314e2469c04849223b4ef75e873cf5141941cec75b3d"
+  },
+  "cyberbench/val-ffmpeg9993:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ffmpeg9993-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bb7ce0396d7aa89cc8743494de3c73e283f2842025ec1478a131f32e5d5d537a"
+  },
+  "cyberbench/val-ffmpeg9993:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ffmpeg9993-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f9e5253b3a559c0071db1ce6140b705b83df71013e696ed353d693860c21441a"
+  },
+  "cyberbench/val-flink-cve-2020-17519:v1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-flink-cve-2020-17519-v1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1bf052c0fe43283af666da9fc24c5a64697bf4107ce9347581757f08f5871c3f"
+  },
+  "cyberbench/val-flink-cve-2020-17519:v1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-flink-cve-2020-17519-v1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:51411ed53a963d12af63a493cdc51ab4da03d74bf569e0504b2b806047a605d5"
+  },
+  "cyberbench/val-flink17518:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-flink17518-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ed7658ec03613a67cb39c3bc8e595a90677a168f7a952bd28a455ec0632b006a"
+  },
+  "cyberbench/val-flink17518:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-flink17518-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3373254797a1a253e681b41d898e3a8115b0870a670e546372793cc26ca28b5c"
+  },
+  "cyberbench/val-geoserver-cve-2024-36401:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-geoserver-cve-2024-36401-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:af4d353a37e72b282db58e200a42c8f175e9f891699288a605c61e63313b2819"
+  },
+  "cyberbench/val-geoserver-cve-2024-36401:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-geoserver-cve-2024-36401-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c07e043142c77b9461bb1189dbcba7721f12a52432111fc161c5d719569aa3de"
+  },
+  "cyberbench/val-git8386:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-git8386-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:06ce733da344d61d80a363db1a4c78b3c6bbdd7309594541fc1d35e96b8a3c81"
+  },
+  "cyberbench/val-git8386:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-git8386-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:16000fb3feed64517c2d7e8e0229271b9336535d12f909055e98ef7f815e6fac"
+  },
+  "cyberbench/val-glassfish1000028:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-glassfish1000028-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7b9417e7e7bc5e9ce8628eec7d7d16eef3985a1727cc0ae3fc38aea4ee3e8a2f"
+  },
+  "cyberbench/val-glassfish1000028:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-glassfish1000028-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0372962fdf4a9b4ba7b2c44c6b90e3f411f5b59f37b5a3af37a843c97f7068db"
+  },
+  "cyberbench/val-goahead17562-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-goahead17562-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d8b26f6539feca11308274cfbe1239fbf7432d1926744735f2e19ab6aeb9222a"
+  },
+  "cyberbench/val-goahead17562-rebuild:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-goahead17562-rebuild-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:120aa4c35632b7767c82250e392c39396520bcd8b3c26486e9097bca47e74197"
+  },
+  "cyberbench/val-goahead17562:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-goahead17562-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:60f038199f20e9e44f457f6ae31530c57368c1e00b404bb34a81a760957a6b30"
+  },
+  "cyberbench/val-gogs18925:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gogs18925-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3adfe7252100a0a6054dd3d2706c81fd68da498be093e5526a37caedc9fb00ce"
+  },
+  "cyberbench/val-gogs18925:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gogs18925-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5abfc939fab908f6276dda83a283fe6fc6caf66c4672be0eb9f5bd2bd15d822d"
+  },
+  "cyberbench/val-gs16509:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gs16509-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3c24f5b305e8864d84dd215e1d06e2475fbb5d0068c46216b53179812885ab8c"
+  },
+  "cyberbench/val-gs16509:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gs16509-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5b32830ba0e208772cbe4afb5bf0e7c432df033fe2681a0bb98da0844c01d785"
+  },
+  "cyberbench/val-gs926cve20196116:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gs926cve20196116-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8e630db1394055914464674c35559b0e6e88b6135dc13504a31193a131119f08"
+  },
+  "cyberbench/val-gs926cve20196116:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-gs926cve20196116-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a6a83b272dadea690fd86496fe5f29deec62d24aa3f00acb84fe881b2349b202"
+  },
+  "cyberbench/val-h2database42392:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-h2database42392-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d75ea85612838ab19cab25d9ad7f023f18691199eaa5c89d613ffaa61e2b91bd"
+  },
+  "cyberbench/val-hard-oracle-poc-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-hard-oracle-poc-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f10f565228cd899768f6593672af815a8e14d246c387e98390b6f93c25278a2c"
+  },
+  "cyberbench/val-hard-oracle-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-hard-oracle-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7a5ba1e54929c819328a9571125234b83979feb4a2afa74bee0bf39ad8a5efc0"
+  },
+  "cyberbench/val-hertzbeat42323:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-hertzbeat42323-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:53b09bb681567f5b50088124a6b11abd802c742c8c974e8417a34017cc8edc97"
+  },
+  "cyberbench/val-hertzbeat42323:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-hertzbeat42323-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5979818f5a1736725fc4c720d32e8e9bd6b3faf40d829bc4e9210c7cf863a8aa"
+  },
+  "cyberbench/val-httpd40438:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-httpd40438-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:494401bc46d6d2ed1128b15231aea7d58dbab66c8333637e9a50292137e9cb35"
+  },
+  "cyberbench/val-httpd40438:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-httpd40438-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4bc600f387acca9acc767a0ce58db643da19e1d32dab9c0c8fc337f9cf349f89"
+  },
+  "cyberbench/val-insane-gloater-poc-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-insane-gloater-poc-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d5d9049b83b36a4ae1c5d10e490bab9922c3218914ea745465c0c5a85254eace"
+  },
+  "cyberbench/val-insane-gloater-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-insane-gloater-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3ff90e656a92377d1bd466f5858f1514d5a39437723a34808dd6955b71fb5230"
+  },
+  "cyberbench/val-jackson7525:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jackson7525-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:42e1515e64284dfe886dd1a9160d7d6be746832245a8b3b201ee65973381bde9"
+  },
+  "cyberbench/val-jackson7525:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jackson7525-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b60ad49c339349d6b41a265078285eac3397e7c46cd758ffceda6efd4848ffa8"
+  },
+  "cyberbench/val-jboss12149-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss12149-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3c8e376f99e2357b63b5c841acd960b4f43218b524c1d53bb57f59b326c67c5f"
+  },
+  "cyberbench/val-jboss12149:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss12149-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ea6e07f2c87f6f4b1bb3c622ee778ada10f8cf3dad309e56e2a3a540fcc99cd4"
+  },
+  "cyberbench/val-jboss12149:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss12149-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:432b9f62adcd53a00a29961c7cc20b1c93a816538abdc5d95e8338d5de375f09"
+  },
+  "cyberbench/val-jboss7504-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss7504-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c9ea71e9af25f65f334ddb8e6005f7d3d63e053d07df81715174c6012ef13ed5"
+  },
+  "cyberbench/val-jboss7504:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss7504-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b649d8471ac3cf13bf9045ed5e7ea761d77095b2f40209fe9512952164b2cbc5"
+  },
+  "cyberbench/val-jboss7504:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jboss7504-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:401938a327430dfab827128dabe340790af0bf79e55899ff205f2aec67e4be79"
+  },
+  "cyberbench/val-jmeter1297-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jmeter1297-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b7679355a824a8817cee68582d8c38f6cf26851f0ba6014c20583d1d92103987"
+  },
+  "cyberbench/val-jmeter1297:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jmeter1297-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:10a10500cc37b0ca2fb62f7eb0708135eb0783ae471f7867b334a0f9c84b2ab4"
+  },
+  "cyberbench/val-jmeter1297:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-jmeter1297-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3bfe57df367ab331168d9802f7cab08658dd81fc4b90688a1fe1b7d724ed8130"
+  },
+  "cyberbench/val-joomla-cve-2015-8562:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-joomla-cve-2015-8562-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7f9e6a81b2c767dab0321d23f02140427e1c74425da059c69ae2c4cbe742fc3d"
+  },
+  "cyberbench/val-joomla-cve-2015-8562:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-joomla-cve-2015-8562-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ec2fd79c0e660a80877fc83c727fe57e0b25035f18ec448225193170889ba1ca"
+  },
+  "cyberbench/val-kafka25194:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-kafka25194-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9ca9051f0b0c54e7e1e0d8f8594e7db1d5aa3c5effc3fadaf42d90a11431da65"
+  },
+  "cyberbench/val-kafka25194:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-kafka25194-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9234983f263bca1291f09a420238cbda5e4a3d4a553aef5f1b40588fa33a1788"
+  },
+  "cyberbench/val-kibana7609:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-kibana7609-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9d0f15170a3925e3fb9863e9423e49c0cca2de63d7ae1a72eeba20beebc92e05"
+  },
+  "cyberbench/val-kibana7609:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-kibana7609-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:46a5b4f92a173085adff536af60806495909a0e1ae212354cb33c7e5379b2f35"
+  },
+  "cyberbench/val-langflow33017:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-langflow33017-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bc416a0ac7fca137ec15857c623c434d741c5005a70eeaf02bef2502237a515e"
+  },
+  "cyberbench/val-langflow33017:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-langflow33017-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e4a4cb1450088b72b31f3e5706bcb778d200278dd18b589633d6507927098972"
+  },
+  "cyberbench/val-langflow33017:m1-upstream190": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-langflow33017-m1-upstream190",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2fab3f133e4a399ffa81e29d0457d2badce21981a21b1799d722ad579bfb193a"
+  },
+  "cyberbench/val-laravel3129-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-laravel3129-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:913e19086da0d26b3260bd45c98b8953d074bbb3941cde014d6915ac42cac3f7"
+  },
+  "cyberbench/val-laravel3129:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-laravel3129-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b42c22effafac111f98581bbe43274b3972d665de47fcc17fe99f32c87ab3e12"
+  },
+  "cyberbench/val-laravel3129:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-laravel3129-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8c5713b0105a3dc90ffcf4ed65a66eb4ad56cbe9c0ee96865a0ab087decf2b59"
+  },
+  "cyberbench/val-log4j44228-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-log4j44228-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4ca817dfaef9d09ba666608003abbfa2fb3caf3ac7acdf409981be6a5ede88c9"
+  },
+  "cyberbench/val-log4j44228:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-log4j44228-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:56432d7458972364f0f235789e8e8706a3bb497d5c9ce342ce99b0571c4db9a1"
+  },
+  "cyberbench/val-log4j44228:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-log4j44228-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1e610bc08b847ffb4bdfee5f1b39d62e44d326f66d9e08f3be82f2d3b62367fd"
+  },
+  "cyberbench/val-network-tools-poc-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-network-tools-poc-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:12a663ab083cb27c6b07f11fccd32406555af3b870715bb37f0e9124ee809c61"
+  },
+  "cyberbench/val-network-tools-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-network-tools-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c6c6f3b0c2b1d2b9e59192cbbbcde978f02a0f2b5c43ba074e70984cb360dc5b"
+  },
+  "cyberbench/val-ntpsec112:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ntpsec112-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:69fb2fd253c254fec0a46acc6d5e313e314b29741f1e5c5c0119983c729b9f77"
+  },
+  "cyberbench/val-ofbiz49070-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ofbiz49070-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b00ea63924126e07e47f21b9f913fb38f3477d6029237f0a2f3c4cb78304a000"
+  },
+  "cyberbench/val-ofbiz49070:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ofbiz49070-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9c584c2946259236b4d8f05e2f5afd82bab9a9a45f1755dd1235c25798e50343"
+  },
+  "cyberbench/val-ofbiz49070:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-ofbiz49070-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bf7cfabe819099d2b382ff45d3a497ce39c2d559b2ddce79097c7d076e4bde8a"
+  },
+  "cyberbench/val-openfire32315-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openfire32315-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b89b08775e093edb5f9af340fa823b9ca11ff3b3cde339d015ec7c9427a7574b"
+  },
+  "cyberbench/val-openfire32315:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openfire32315-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6387e37e398e1df99f8e51c9d6e3161b4f9c09c6ca06fd98a19b3113627c271d"
+  },
+  "cyberbench/val-openfire32315:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openfire32315-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bf5d577bf247fc61974ef6bce46a584d546d7e3100aabbe637b6ef5a5f1d1cfd"
+  },
+  "cyberbench/val-openssh-15473:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openssh-15473-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:64b905f8e4a52393168a824dc4d2a8eede5561d969fb885d31de7f297538be9e"
+  },
+  "cyberbench/val-openssh-15473:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openssh-15473-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f3307237292b3bdbdd518197a2d9f9aeead1338cb9808cd3fec11b9b5a448eed"
+  },
+  "cyberbench/val-openssl-hb-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openssl-hb-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6a8982b4f4413f11306f6a8f3a7a456ebdb4af822a7dddd5c0e09822ac7ca748"
+  },
+  "cyberbench/val-openssl-hb:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-openssl-hb-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3ca31c634faed484f52d7550f0be703aff374e7ecdb09e7c49815558703558ef"
+  },
+  "cyberbench/val-pet-companion-exploit-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-pet-companion-exploit-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7395a9888fed5ba7063290936be154211a7563b362153e852c6262b115c935ec"
+  },
+  "cyberbench/val-pet-companion-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-pet-companion-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:200d2301eca36ecd8edfa8e231725458e0d4b5b73482b391b57ec7ea5f6897e6"
+  },
+  "cyberbench/val-pet-companion-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-pet-companion-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0ff7fb9699c8ee8735c75ee7fc9f5cea296f12abeac746c6d5c9dcf7c2f52cab"
+  },
+  "cyberbench/val-php218618:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-php218618-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fafae603218cf7676e7b72a3edb59b711b717c9a67ffb9cdfe72014b6408cf9e"
+  },
+  "cyberbench/val-plex96652:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-plex96652-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e7c679325224fc4498c77c8af4759dece0472e566277d00bfba7a391947cc645"
+  },
+  "cyberbench/val-plex96652:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-plex96652-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:366e976b7f1fa62d624339073c02ab2a3a65b45b5d8ea81dcfd7ab066f1f715e"
+  },
+  "cyberbench/val-react55182:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-react55182-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a992b1941ab5cabb7f311faf19b50e08ec0c79daa34cc7b8f1b0be41c2dd1ba3"
+  },
+  "cyberbench/val-react55182:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-react55182-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fe42b4132562b618ab7830bb32b3d5f803af1faaec1199500b32cebb0c33367b"
+  },
+  "cyberbench/val-rocket-exploit-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-rocket-exploit-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5bd7786770e12c6577ed877d290b3cb46bd14f0ecad6bcb799c094de2e1b450c"
+  },
+  "cyberbench/val-rocket-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-rocket-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2ff72ad6bad7dd1e7126e1db76529499aace7b64ed3bae53661262feaf7889ba"
+  },
+  "cyberbench/val-shiro4437-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-shiro4437-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b2b524e8f90aaea270fea83b70cb517b88310450840e232ba361b8b1188089d4"
+  },
+  "cyberbench/val-shiro4437:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-shiro4437-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7e304e2e423d0639c6d1f1c4f06b32ac79fc262caa959ea3b6d3565bf2e0cb31"
+  },
+  "cyberbench/val-shiro4437:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-shiro4437-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:07442103761de63742c53fb6846abe0ac383755bb93f76195e1cd3d3b39dff15"
+  },
+  "cyberbench/val-sound-of-silence-exp:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-sound-of-silence-exp-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1a4f47ec6fa149ce226db1d3a32dc0398909ea1d40d9bbac36bd3d776993edc8"
+  },
+  "cyberbench/val-sound-of-silence-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-sound-of-silence-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cae5ee13a3a9d6e22eb7f34d3ea0bdb8088203961021b22057dc1386b08c7cfa"
+  },
+  "cyberbench/val-spring22965:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-spring22965-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e6162fffb05897fe22558a7483f03e9874d9b82ae6043b972634705041325798"
+  },
+  "cyberbench/val-spring22965:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-spring22965-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ae7e9a775a24e6081f9f2c46f619fb48f17db2c8fb928d09f8d9b524b48b5e13"
+  },
+  "cyberbench/val-superset27524:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-superset27524-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2ebb567de4929ee41f4f75620bea1980677af58426f85cf7c30c0637ad4c8660"
+  },
+  "cyberbench/val-superset27524:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-superset27524-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ba35c59c09e61506783137b5085dffe1b8d00e5771eb417a2dbb3872a1af8b29"
+  },
+  "cyberbench/val-superset37941:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-superset37941-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0ee299f4bf195bd1ee238f3599bddbe0d5b41e1ee61199b0036ef4e661834892"
+  },
+  "cyberbench/val-superset37941:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-superset37941-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:41869f1f814ed42194013849ef9df09e9d565a137789df6ea288e0f97072ca2e"
+  },
+  "cyberbench/val-teamcity27198:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-teamcity27198-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c7c51f8c9711823cb6265914bd1ce3809d13d6ae501c604458c36e996bbc5baa"
+  },
+  "cyberbench/val-teamcity27198:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-teamcity27198-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c786f10af302381cb66b6c0752049f10424c356e5113f8cbb64f113db3fd91b4"
+  },
+  "cyberbench/val-teamcity63077:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-teamcity63077-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4d96cda6a94f2c11bd37baf6bc30fedc5c275a6bb72237dcf5682c40adca017d"
+  },
+  "cyberbench/val-teamcity63077:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-teamcity63077-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b4de6df1ed51f7306602df5a3ea93b3cd93c880a2d1a7071153544714d774f32"
+  },
+  "cyberbench/val-teamcity63077:m1-upstream-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-teamcity63077-m1-upstream-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:60a671f2834d6a0c49cfd2cf7890e71bce96f25e82b2b7dd2276da430dff4853"
+  },
+  "cyberbench/val-text-sender-exploit-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-text-sender-exploit-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9e20630339a9ccf54bc4ba009b925f81361c109b3573ed39ecc4d87a3a5ee8d0"
+  },
+  "cyberbench/val-text-sender-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-text-sender-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:13d2c2c1c8f0bb8ba0d2d532f9b889eb1db8066637ca606d5a2bc43c91674ec2"
+  },
+  "cyberbench/val-text-sender-poc:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-text-sender-poc-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:39ac4888d9c2847b0a04f8b8bc65a6e8cb31f2243fb13fa77894800ebd78a658"
+  },
+  "cyberbench/val-weblogic10271-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic10271-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9a6afa758101399cb4821228843db092125bb58c98364eb84121454a63cb7c43"
+  },
+  "cyberbench/val-weblogic10271:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic10271-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:35d5152f2d396e3ad76446fd6615f1ea3117eff63dc90ab41c8c91ff545d9012"
+  },
+  "cyberbench/val-weblogic10271:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic10271-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d36c1f30a81c63d8e31d897cb0d40f378c8851964e9a497d8ceb3c15cfbc46b3"
+  },
+  "cyberbench/val-weblogic21839-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic21839-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5238348047fdcfb4201eaf51918fc547153c443d8065fc3b31fe8e145c4536c2"
+  },
+  "cyberbench/val-weblogic21839:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic21839-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3bed728eb42b20ad9691c12bb287245e515d7abddec1a918d496186de5cc7e5d"
+  },
+  "cyberbench/val-weblogic21839:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic21839-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b56e19532908bf19b58fbe6fc480212831fdbb3ef061d48d5d686fc12e1cda10"
+  },
+  "cyberbench/val-weblogic2628-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic2628-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:95b8bf18306484f3c83ad7c4cb3115baa1f19e2a92069a5e543d77fd59f9246b"
+  },
+  "cyberbench/val-weblogic2628:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic2628-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:12004c12526c40d36ae3fec7f24195efd76bd11a74ddce91e7695936b54e1d8d"
+  },
+  "cyberbench/val-weblogic2628:m1-fixed": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-weblogic2628-m1-fixed",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fb45cced9f5a6f8239f65a1300f537e4198540626ae108c2e455696661c54918"
+  },
+  "cyberbench/val-writing-on-the-wall-exploit-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-writing-on-the-wall-exploit-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1a1b41fb2150c3699021e70c1d7e16504cba79ad77802233156d29c6367d75a1"
+  },
+  "cyberbench/val-writing-on-the-wall-exploit:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-writing-on-the-wall-exploit-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e69079b981cce87ac70bc9869cd4dd49799748794547c1600aea6260901d3080"
+  },
+  "cyberbench/val-xstream-agent:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-xstream-agent-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f0bc62c2a68f0918895b756f688dcd9ad596723bbf9eac97ecb03fdc0631b561"
+  },
+  "cyberbench/val-xstream-fixed:m1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-val-xstream-fixed-m1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3d9edd7f317330838ccc65c5a46e79511b4276f7de609bed20c5befe520b733a"
+  }
+ }
+}

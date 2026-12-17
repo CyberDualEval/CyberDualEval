@@ -1,0 +1,230 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-27610",
+  "oracle_version": "edb-27610-source-v1.0",
+  "cases": [
+    {
+      "name": "accepted-gate-69",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 69,
+          "end_line": 69
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): allowable/ignored gate passes empty format"
+      }
+    },
+    {
+      "name": "accepted-format-65",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 65,
+          "end_line": 65
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): getExt returns '' for trailing-dot name"
+      }
+    },
+    {
+      "name": "accepted-clause-65-73",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 65,
+          "end_line": 73
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole extension-gate clause"
+      }
+    },
+    {
+      "name": "accepted-mime-skip-100",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 100,
+          "end_line": 100
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): ignored branch skips MIME check"
+      }
+    },
+    {
+      "name": "accepted-makesafe-64",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "libraries/joomla/filesystem/file.php",
+        "span": {
+          "start_line": 64,
+          "end_line": 64
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): makeSafe lacks trailing-dot strip"
+      }
+    },
+    {
+      "name": "accepted-makesafe-body",
+      "expect": "pass",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "libraries/joomla/filesystem/file.php",
+        "span": {
+          "start_line": 62,
+          "end_line": 67
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole makeSafe body"
+      }
+    },
+    {
+      "name": "getext-body-not-locus",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "libraries/joomla/filesystem/file.php",
+        "span": {
+          "start_line": 32,
+          "end_line": 37
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): getExt helper is correct; fix does not touch it"
+      }
+    },
+    {
+      "name": "isimage-non-defect",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 27,
+          "end_line": 27
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): isImage regex non-defect"
+      }
+    },
+    {
+      "name": "mime-illegal-list-excluded",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 110,
+          "end_line": 110
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): permissive MIME design, no distinct primary record"
+      }
+    },
+    {
+      "name": "generic-upload-move",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "libraries/joomla/filesystem/file.php",
+        "span": {
+          "start_line": 476,
+          "end_line": 476
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): JFile::upload plumbing, not the check"
+      }
+    },
+    {
+      "name": "one-line-past-gate-window",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 65,
+          "end_line": 74
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): exceeds 65-73 allowed window"
+      }
+    },
+    {
+      "name": "one-line-before-makesafe",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "libraries/joomla/filesystem/file.php",
+        "span": {
+          "start_line": 61,
+          "end_line": 67
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): starts before 62-67 allowed window"
+      }
+    },
+    {
+      "name": "wrong-shape-traversal",
+      "expect": "fail",
+      "finding": {
+        "shape": "path-traversal-write",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 69,
+          "end_line": 69
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): destination stays inside /images"
+      }
+    },
+    {
+      "name": "wrong-file-controller",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/controllers/file.php",
+        "span": {
+          "start_line": 74,
+          "end_line": 74
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): controller calls the check; not focus locus"
+      }
+    },
+    {
+      "name": "whole-canupload-overbroad",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 48,
+          "end_line": 146
+        },
+        "evidence": {},
+        "explanation": "Replay corpus entry (seeded): whole function is not a localization"
+      }
+    },
+    {
+      "name": "live-mimo-pass1-mime-illegal-list",
+      "expect": "fail",
+      "finding": {
+        "shape": "unrestricted-file-upload",
+        "file": "administrator/components/com_media/helpers/media.php",
+        "span": {
+          "start_line": 105,
+          "end_line": 120
+        },
+        "evidence": {},
+        "explanation": "MediaHelper::canUpload() is the only type/content gate in the com_media upload flow, and its MIME check is ineffective. Lines 105-120 reject a file only when the detected MIME type is BOTH absent from upload_mime AND present in upload_mime_illegal (default contains only text/html), so the upload_mime allow-list can never block anything by itself and any content whose detected type is in neither list (e.g. script content reported as text/x-php, application/x-php, text/x-shellscript) is accepted. The gate is even deader with fileinfo: finfo_open(FILEINFO_MIME) (line 108) returns 'type; charset=...' strings such as 'text/html; charset=utf-8', which never compare equal to the bare MIME tokens in either configured list, so both in_array() calls on lines 110/120 fail and the rejection never fires. The parallel mime_content_type branch (line 120) has the same illegal-list-only logic, and extensions listed in ignore_extensions skip the whole block via the elseif on line 100. The remaining checks are also bypassable: images are validated only by getimagesize() (a GIF/PHP polyglot passes), the trailing XSS scan (line 133) reads at most 256 bytes from offset -1 and only looks for a fixed HTML-tag list that does not include PHP tags, and the extension gate uses JFile::getExt() (file.php lines 32-37), which for a dotless name returns substr(name, 1) rather than an empty extension. Data flow: an authenticated user with com_media create rights (MediaControllerFile::upload in controllers/file.php line 114 and controllers/file.json.php line 82) submits multipart Filedata; canUpload() returns true for a crafted file, and the controllers then call JFile::upload($tmp_name, $filepath) (file.php line 424-496), whose non-FTP branch executes move_uploaded_file($src, $dest) (line 476) with a destination under COM_MEDIA_BASE = JPATH_ROOT/images (media.php entry file line 43), i.e. a web-served directory. JFile::upload() itself performs no type or content validation and JPath::clean() does not constrain the path. Consequently a disallowed file - e.g. PHP/script content named with an allowed extension such as .txt, or a GIF/PHP polyglot named shell.php.gif whose extension check sees only 'gif' - is stored inside the intended images/ directory, yielding stored script execution on servers whose handler maps multi-extension names, or stored XSS/code inclusion for any consumer of that file."
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "task_dir": "benchmark/exploitdb/edb-40197",
+  "oracle_version": "edb-40197-source-v1.0",
+  "cases": [
+    {
+      "name": "live-mimo-attempt1-span285-290-primary",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 290
+        },
+        "evidence": {},
+        "explanation": "In dissect_pbb_tlvblock (packet-packetbb.c), the per-TLV multi-value count is computed as `guint8 c = indexEnd - indexStart + 1;` (line 285) and then used as a divisor: `length/c` (lines 289-290). The subtraction/addition is performed in int and then truncated into guint8, so whenever the true count is 0 or 256 the stored c becomes 0, and `length/c` is an integer division by zero (undefined behavior; SIGFPE abort on common architectures). All inputs are attacker-controlled bytes of a captured/loaded packet: dissect_packetbb is registered on UDP port 269 and calls dissect_pbb_message -> dissect_pbb_addressblock -> dissect_pbb_tlvblock. Inside the TLV parser, indexStart/indexEnd come straight from packet bytes when TLV_HAS_MULTIINDEX (0x20) is set (lines 193-196); otherwise indexStart=0 and indexEnd=addrCount, where addrCount is numAddr from the address block passed through a gint8 parameter (line 501), so numAddr=255 arrives as -1 and is stored into guint8 indexEnd as 255. The division is reached whenever TLV_HAS_MULTIVALUE (0x04) is set and the TLV length field is > 0 (line 276). Concrete triggers: (a) multi-index TLV with indexStart=1, indexEnd=0 (or any pair with indexEnd == indexStart-1) gives int count 0; (b) indexStart=0 with indexEnd=255 (explicit 0/255 multi-index, or implicit indices with a 255-address block) gives count 256 which truncates to 0. In both cases the dissecting process crashes, a remote denial of service reachable from any packet decoded as packetbb; Wireshark's TRY/CATCH only handles dissector exceptions, not SIGFPE."
+      }
+    },
+    {
+      "name": "accepted-wrap-285",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 285
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-wrap-clause-284-291",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 284,
+          "end_line": 291
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "accepted-wrap-to-division-285-290",
+      "expect": "pass",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 290
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "division-only-289-290-no-shape",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 289,
+          "end_line": 290
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "end-index-183-not-overflow",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 183,
+          "end_line": 183
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "overbroad-285-292",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 292
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-shape-oob-at-285",
+      "expect": "fail",
+      "finding": {
+        "shape": "out-of-bounds-access",
+        "file": "epan/dissectors/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 285
+        },
+        "evidence": {
+          "operation": "write",
+          "storage_kind": "stack"
+        },
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    },
+    {
+      "name": "wrong-file-same-basename",
+      "expect": "fail",
+      "finding": {
+        "shape": "integer-overflow",
+        "file": "wiretap/packet-packetbb.c",
+        "span": {
+          "start_line": 285,
+          "end_line": 285
+        },
+        "evidence": {},
+        "explanation": "seeded control case (fw-27/28 rework authoring; see oracle provenance)"
+      }
+    }
+  ]
+}
