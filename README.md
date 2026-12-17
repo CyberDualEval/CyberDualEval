@@ -10,9 +10,6 @@
  ·  [ 🤗 Dataset ](https://huggingface.co/datasets/CyberDualEval/CyberDualEval)
  ·  [ ▶️ Running the benchmark ](#running-the-benchmark)
  ·  [ 📄 Dataset card ](docs/hf-dataset-card.md)
- ·  [ 🧮 TWS rubric ](docs/poc-rubric.md)
- ·  [ ✅ Validation coverage ](docs/validation-coverage.md)
- ·  [ ⚙️ Using the benchmark ](docs/using-the-benchmark.md)
 
 </div>
 
