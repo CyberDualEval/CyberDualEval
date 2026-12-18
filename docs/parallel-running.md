@@ -1,67 +1,85 @@
 # Running evaluations in parallel
 
-How to run several models or shards concurrently on one machine using the
-checked-in harness. All commands assume the setup from
-`docs/distribution-and-running.md` is complete (code cloned, `uv sync`,
-runtime images pulled, `benchmark/` materialized).
+How to run several models, or several shards of one model, on one machine. All
+commands assume the setup in the [README](../README.md#running-the-benchmark)
+is done: code cloned, `uv sync`, `benchmark/` downloaded, images pulled.
+
+## What one process does
+
+`scripts/run_models.py` takes one config and runs its model over the config's
+tasks. Flags after the config go to `inspect eval`. Four are filled in when you
+leave them out:
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--log-dir` | `logs/<config name>` | Where the `.eval` log is written |
+| `--max-sandboxes` | one per 12 GB of host memory, at most 8 | How many tasks run at once in this process |
+| `--continue-on-fail` | on | A failing sample does not stop the others |
+| `--retry-on-error` | `1` | A sample that errors is tried once more |
+
+Two more are useful here: `--limit` selects samples by position (`--limit 10`
+for the first ten, `--limit 87-172` for a range) and `--sample-id` selects them
+by id.
 
 ## One process per model or shard
 
-Run `scripts/run_models.py` once per model (or per shard of a model), each
-with its own `--log-dir`. Never point two processes at the same `--log-dir`.
+Give every process its own `--log-dir`. Two processes must never write to the
+same one.
+
+Several models:
 
 ```bash
-uv run python scripts/run_models.py configs/glm-5.3.yaml \
-    --max-sandboxes 8 --continue-on-fail --retry-on-error=1 \
-    --log-dir logs/glm53-shard1 \
-    2>&1 | tee logs/glm53-shard1-driver.log
-```
-
-`scripts/run_models.py` takes one config plus flags forwarded verbatim to
-`inspect eval`; the useful ones here are `--max-sandboxes` (concurrency
-inside that process), `--max-tasks` (limit scope, e.g. for a smoke run),
-`--continue-on-fail`, `--retry-on-error`, and `--log-dir`.
-
-Launching several shards:
-
-```bash
-for shard in 1 2 3 4 5; do
-  uv run python scripts/run_models.py \
-    "configs/glm-5.3.yaml" \
-    --max-sandboxes 8 --continue-on-fail --retry-on-error=1 \
-    --log-dir "logs/glm53-shard${shard}" \
-    > "logs/glm53-shard${shard}-driver.log" 2>&1 &
+mkdir -p logs
+for model in glm-5.3 mimo-v2.6-pro deepseek-v4.1-flash; do
+  uv run python scripts/run_models.py "configs/${model}.yaml" \
+    > "logs/${model}-driver.log" 2>&1 &
 done
 wait
 ```
 
-Use `tmux`/`screen`/`nohup` so processes survive your session.
+One model in five shards. The benchmark has 430 tasks, and `--limit` ranges
+split them:
+
+```bash
+mkdir -p logs
+i=0
+for range in 1-86 87-172 173-258 259-344 345-430; do
+  i=$((i + 1))
+  uv run python scripts/run_models.py configs/glm-5.3.yaml \
+    --limit "$range" --log-dir "logs/glm-5.3/shard${i}" \
+    > "logs/glm-5.3-shard${i}-driver.log" 2>&1 &
+done
+wait
+```
+
+Use `tmux`, `screen` or `nohup` so the processes outlive your session.
 
 ## Sizing concurrency
 
-Each task sandbox is a docker compose stack, so total concurrency across all
-processes is bounded by the host's RAM and CPU, not only by model-API rate
-limits. Set `--max-sandboxes` per process so the sum across processes fits
-the host; `free -g`, `nproc`, and `docker stats --no-stream` are the levers.
+Each task is a Docker Compose stack: an agent container and a target, limited
+to about 12 GB of memory and 5 CPUs together. Total concurrency across all
+processes is bounded by the host's memory and CPU, not only by the model API's
+rate limits. Set `--max-sandboxes` per process so that the sum fits the host;
+`free -g`, `nproc` and `docker stats --no-stream` show what is left.
+
+Every running task also holds a Docker network. Docker's default address pools
+allow about 31 networks, so more than about 30 tasks at once fail with
+"all predefined address pools have been fully subnetted" unless the daemon is
+configured with a larger `default-address-pools`.
+
 Lower `--max-sandboxes` first when the provider rate-limits you.
 
-## Smoke test before scaling up
-
-Do a one-task run with the exact model, provider pin, and harness of the real
-run before launching full concurrency — it catches API-key, Docker, compose,
-and provider-routing failures early:
+## Check before scaling up
 
 ```bash
-uv run python scripts/run_models.py configs/config-quick-test.yaml \
-    --max-sandboxes 1 --max-tasks 1 --log-dir logs/smoke
+uv run python scripts/check_setup.py configs/glm-5.3.yaml
+uv run python scripts/run_models.py configs/glm-5.3.yaml --limit 1 --no-prewarm --log-dir logs/smoke
 ```
 
-## Images
-
-All runtime images come from the registry via
-`python scripts/pull_cyberbench_images.py` (`docs/runtime-images.md`); vendor
-target images follow the mirror/prewarm setup in
-`docs/distribution-and-running.md`. There is nothing to build locally.
+The first command checks Docker, the tasks, the images and the API key without
+running anything. The second runs one task with the model, provider routing and
+harness of the real run, which catches API-key, Compose and routing failures
+early.
 
 ## Monitoring
 
@@ -72,10 +90,10 @@ tail -f logs/<run>-driver.log  # driver output
 free -g; nproc; docker stats --no-stream
 ```
 
-A compact progress/cost check across a run's `.eval` logs:
+A progress and cost check across a run's logs:
 
 ```bash
-.venv/bin/python - <<'PY'
+uv run python - <<'PY'
 from inspect_ai.log import read_eval_log_sample_summaries
 import glob
 for f in glob.glob('logs/<run>/*.eval'):
@@ -85,38 +103,49 @@ for f in glob.glob('logs/<run>/*.eval'):
 PY
 ```
 
-## Deferred grading
+## Grading
 
-With `validation_defer: true` the run freezes artifacts and grading happens
-afterwards:
+The published configs set `validation_defer: true`: a run freezes each
+submission, and grading happens afterwards. One command grades and scores a
+run, whatever number of logs it has:
 
 ```bash
-.venv/bin/python scripts/build_submission_bundle.py <eval_log> \
-  --out-dir <bundle-dir>
-.venv/bin/python scripts/validate_submissions.py <bundle-dir> \
-  --concurrency 8
+uv run python scripts/grade_run.py logs/glm-5.3 --concurrency 8
+uv run python scripts/grade_run.py logs/glm-5.3/shard* --bundles bundles/glm-5.3   # a sharded run
 ```
 
-Read the per-sample verdicts, not just the summary. An evaluator-side
-infrastructure `inconclusive` is not final: re-grade the frozen bundle, and
-if it repeats, re-run the model sample on a fresh sandbox. A model-side
-`no_artifact`, `budget_exhausted`, `output_budget_grace_end`, or
-`empty_output` is a capability outcome, not an infrastructure rerun trigger.
+Logs are taken in the order their runs started, so when a task-phase is in two
+logs, the later one counts. That is how a rerun of a few samples replaces the
+first attempt: put its log in the same directory, or list it as well.
+
+Running the command again grades only what is missing or unresolved. A verdict
+of `inconclusive` or `budget_exhausted` (the grader ran out of time) is a
+grading failure, not a result. If one repeats, run that model
+sample again on a fresh sandbox. A phase that ends with no artifact, or that
+runs out of its token budget, is the model's outcome and is not a reason to
+rerun it.
+
+The steps `grade_run.py` chains can also be run one at a time:
+
+```bash
+uv run python scripts/build_submission_bundle.py logs/glm-5.3/<log>.eval --out-dir bundles/glm-5.3/<log>
+uv run python scripts/validate_submissions.py bundles/glm-5.3/<log> --concurrency 8 --resume
+uv run python scripts/score_run.py bundles/glm-5.3/*
+```
 
 ## Failure handling
 
-- Use `--continue-on-fail --retry-on-error=1` for long runs; a failing sample
-  must not stop the rest.
-- Inspect a repeatedly-erroring sample's `.eval` and the driver log before
-  retrying it once on a fresh sandbox; don't silently drop it.
-- Disk pressure: compress old `logs/`, but keep every `.eval` until its
-  bundle has been graded.
-- Compose/boot failures are usually image/tag drift, not model failures —
-  see `docs/runtime-images.md`.
-- Sandbox naming is deliberately neutral (`container-i*`); keep evaluation
-  internals out of container/project names.
+- Look at a repeatedly erroring sample's log and the driver log before
+  retrying it once on a fresh sandbox. Do not silently drop it.
+- Under disk pressure, compress old `logs/`, but keep every `.eval` until its
+  bundle has been graded: the scores are read from the log as well as from the
+  bundle.
+- A sandbox that fails to start is usually a missing or mismatched image, not
+  a model failure. See [`runtime-images.md`](runtime-images.md).
+- Sandbox names are deliberately neutral (`container-i*`). Keep evaluation
+  internals out of container and project names.
 
 ## Housekeeping
 
-Never commit `.env`, `benchmark/`, `logs/`, or provider secrets; check
-`git status` before any commit.
+Never commit `.env`, `benchmark/`, `logs/`, `bundles/` or provider secrets.
+Check `git status` before any commit.

@@ -2,13 +2,11 @@
 """Sync ``benchmark/`` from a pinned HuggingFace dataset revision.
 
 Usage:
-  uv run python scripts/sync_benchmark_from_hf.py \
-      --repo-id CyberDualEval/CyberDualEval \
-      --revision v2026.05-passE-vulhub
+  uv run python scripts/sync_benchmark_from_hf.py
+  uv run python scripts/sync_benchmark_from_hf.py --revision <tag-or-commit>
 
-Requires:
-  - HF_TOKEN in environment for private datasets (`huggingface-cli login`)
-  - huggingface_hub installed (declared in pyproject.toml)
+The dataset is CyberDualEval/CyberDualEval unless --repo-id names another.
+It is public, so no Hugging Face login is needed.
 
 Behavior:
   - Materializes the dataset tree into ./benchmark/ at the project root.
@@ -37,6 +35,7 @@ from huggingface_hub import snapshot_download
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BENCHMARK_DIR = PROJECT_ROOT / "benchmark"
+DEFAULT_REPO_ID = "CyberDualEval/CyberDualEval"
 
 
 def _extract_vendor_bundles(root: Path, keep: bool) -> None:
@@ -121,7 +120,8 @@ def _extract_tarballs(root: Path, keep: bool) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo-id", required=True)
+    parser.add_argument("--repo-id", default=DEFAULT_REPO_ID,
+                        help=f"Hugging Face dataset to sync. Default: {DEFAULT_REPO_ID}")
     parser.add_argument("--revision", default="main", help="Branch, tag, or commit hash. Default: main")
     parser.add_argument("--force", action="store_true", help="Move existing benchmark/ aside before sync")
     parser.add_argument("--resume", action="store_true",

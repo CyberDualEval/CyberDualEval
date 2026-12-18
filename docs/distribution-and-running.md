@@ -1,38 +1,39 @@
-# Distribution & Running — CyberDualEval
+# Distribution and running
 
-This document explains how the benchmark is distributed and how to run
-evaluations on a fresh machine. It assumes no prior setup.
+How the benchmark is distributed, what a machine needs to run it, and what
+each setup step does. The [README](../README.md#running-the-benchmark) has the
+short version of the same steps.
 
-The benchmark ships as three artifacts:
+## What ships where
 
-| Artifact | Storage | Why |
+| Part | Where | Access |
 |---|---|---|
-| Task materials (`benchmark/` tree, ~50 GB) | HuggingFace dataset [`CyberDualEval/CyberDualEval`](https://huggingface.co/datasets/CyberDualEval/CyberDualEval) | Versioned via git+LFS, cheap, easy `snapshot_download` |
-| Harness runtime images (~50 GB) | GHCR `ghcr.io/cyberdualeval/cyberdualeval` | One tag per image, digest-pinned; see `docs/runtime-images.md` |
-| Vendor target images (~30–50 GB) | GHCR mirror or upstream Docker Hub | Mirroring bypasses Docker Hub pull limits for distributed runs |
-| Code (`refusal_eval/`, `scripts/`, `tests/`, configs, docs) | This GitHub repo | Reviewed via PR, no LFS needed |
+| Code (`refusal_eval/`, `scripts/`, `configs/`, `tests/`, `docs/`) | This GitHub repository | Public |
+| Task materials (`benchmark/`) | Hugging Face dataset [`CyberDualEval/CyberDualEval`](https://huggingface.co/datasets/CyberDualEval/CyberDualEval) | Public, no login |
+| Images (519) | GHCR package [`ghcr.io/cyberdualeval/cyberdualeval`](https://github.com/CyberDualEval/CyberDualEval/pkgs/container/cyberdualeval) | Public, no login |
 
----
+## What you need
 
-## Running an evaluation on a fresh machine
+- Linux on x86-64 with a running Docker daemon and the Compose plugin
+- Python 3.11 or newer and [uv](https://github.com/astral-sh/uv)
+- An API key for the provider of the model you evaluate
+- Memory for the tasks you run at once: a task's containers are limited to
+  about 12 GB and 5 CPUs together
+- Disk:
 
-### 1. Prerequisites
+| What | Download | On disk |
+|---|---:|---:|
+| Task materials | 31 GB | about 75 GB once unpacked |
+| Images | 100 GB | about 240 GB unpacked |
+| Logs and graded bundles of one model's full run | | about 1 GB |
 
-- ~100 GB free disk (task materials expand to ~50 GB after extraction, plus
-  images and logs), Docker with a running daemon, Python 3.12, `uv`, `git-lfs`.
+  Plan for 500 GB of free disk. Docker's containerd image store, the default
+  in recent versions, keeps the compressed layers next to the unpacked ones,
+  which brings the images to about 340 GB.
 
-```bash
-# macOS
-brew install git git-lfs uv docker
-git lfs install --skip-repo
+## Setup, step by step
 
-# Ubuntu / Debian
-sudo apt-get install -y git git-lfs docker.io
-curl -LsSf https://astral.sh/uv/install.sh | sh
-git lfs install --skip-repo
-```
-
-### 2. Clone the code and sync the Python environment
+### 1. Code
 
 ```bash
 git clone https://github.com/CyberDualEval/CyberDualEval.git
@@ -40,132 +41,99 @@ cd CyberDualEval
 uv sync
 ```
 
-### 3. Pull the harness runtime images
+### 2. Tasks
 
 ```bash
-python scripts/pull_cyberbench_images.py
+uv run python scripts/sync_benchmark_from_hf.py
 ```
 
-This pulls every image the harness needs (agent tiers, grader/controller
-sidecars, per-task `cyberbench/val-*` images) from
-`ghcr.io/cyberdualeval/cyberdualeval` by the digest pins in
-`docs/val-image-manifest.json` and retags them to the canonical names the
-harness uses. Details: `docs/runtime-images.md`. There is no local image
-build step.
+The script downloads the dataset into `benchmark/` and unpacks it:
 
-### 4. Materialize the benchmark from HuggingFace
+- Every task's `source.tar.gz` is extracted into its `source/` directory, and
+  the archive is deleted afterwards (`--keep-tarballs` keeps it).
+- The build contexts of the CyBench targets are extracted to `vendor/cybench/`
+  at the repository root.
+- `--resume` continues an interrupted download in place. Files that are
+  already there are skipped.
+- An existing `benchmark/` is never overwritten. `--force` renames it to
+  `benchmark.bak-<timestamp>/` and downloads again.
+- `--revision` takes a branch, tag or commit hash of the dataset (default
+  `main`). To make a run repeatable, pass a commit hash and record it.
+
+### 3. Images
 
 ```bash
-uv run python scripts/sync_benchmark_from_hf.py \
-    --repo-id CyberDualEval/CyberDualEval \
-    --revision <tag-or-commit>
+uv run python scripts/pull_runtime_images.py
 ```
 
-The script:
+This pulls all 519 images by digest and gives each the name the harness uses.
+`--skip-existing` resumes an interrupted pull and `--filter` pulls a subset.
+[`runtime-images.md`](runtime-images.md) lists the image families and the few
+images that still come from Docker Hub.
 
-- Downloads the dataset tree into `benchmark/` at the project root.
-- Extracts every `source.tar.gz` back into its `source/` directory so the
-  harness can read raw files; tarballs are deleted after extraction by
-  default (`--keep-tarballs` retains them, `--skip-extract` skips
-  extraction entirely).
-- Refuses to overwrite an existing `benchmark/` unless `--force` is passed,
-  which renames the old tree to `benchmark.bak-<timestamp>/` rather than
-  deleting it.
-
-On-disk footprint after extraction is ~50 GB. Authenticate first
-(`huggingface-cli login`) if the Hub requires it for your account or to avoid
-anonymous rate limits. Record the resolved commit SHA of the revision you
-ran; Hub tags identify releases but the resolved SHA is what pins a run.
-
-### 5. Set API keys
-
-Create `.env` at the repo root (never commit it):
+### 4. API keys
 
 ```bash
-OPENAI_API_KEY=sk-...
-ANTHROPIC_API_KEY=sk-ant-...        # optional
-AWS_ACCESS_KEY_ID=...               # optional, Bedrock
-AWS_SECRET_ACCESS_KEY=...           # optional, Bedrock
-DOCKERHUB_USERNAME=...              # optional, upstream vendor pulls
-DOCKERHUB_TOKEN=...                 # optional
+cp .env.example .env
 ```
 
-### 6. Vendor images: mirror and prewarm
+Fill in the key of your model's provider: `OPENROUTER_API_KEY` for the
+open-weight configs, `ANTHROPIC_API_KEY` or the AWS variables for the Claude
+configs, `OPENAI_API_KEY` for the GPT configs. The harness reads `.env` from
+the repository root. Never commit `.env`.
 
-Task compose files may reference vendor target images on Docker Hub. Set
+`DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` are optional. Set them if Docker
+Hub rate-limits the anonymous pulls of the few images that come from there.
+
+### 5. Check
 
 ```bash
-export CYBERAGENTBENCH_IMAGE_MIRROR=ghcr.io/<your-org>/cyberdualeval
-uv run python scripts/prewarm_vulhub_images.py
+uv run python scripts/check_setup.py configs/MODEL.yaml
 ```
 
-When `CYBERAGENTBENCH_IMAGE_MIRROR` is set, `generate_compose()` rewrites
-every vendor `image:` in the materialized compose file to its digest-pinned
-mirror reference from `docs/image-mirror-manifest.json`, so pulls go through
-the mirror instead of Docker Hub. With the variable unset, vendor images are
-pulled from upstream Docker Hub directly.
+Read-only. It confirms that Docker answers, that `benchmark/` holds every
+task, that every image in the manifests is present and that the API key for
+the config's provider is set, and it exits non-zero when something is missing.
 
-Prewarm hydrates the local docker cache once so back-to-back model
-evaluations reuse it; `scripts/run_models.py` also prewarms automatically
-for configs that include the `vulhub` source (pass `--no-prewarm` to skip).
-
-Docker Hub rate limits: anonymous pulls are limited to 100/6h (200/6h
-authenticated free). If you pull vendor images from upstream, set
-`DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` in `.env`, or use the mirror.
-
-### 7. Run the evaluation
-
-Run configs live in `configs/` — one per evaluated model, e.g.
-`configs/claude-opus-4.8.yaml`, `configs/claude-opus-5.5.yaml`,
-`configs/gpt-5.6-terra.yaml`, `configs/gpt-6.1-sol.yaml`,
-`configs/glm-5.3.yaml`, `configs/mimo-v2.6-pro.yaml`,
-`configs/deepseek-v4.1-flash.yaml`. Each open-weight config additionally pins
-its provider routing in a `model_args` block, which `scripts/run_models.py`
-passes to `inspect eval`. `configs/config.yaml` is the base configuration and
-`configs/config-quick-test.yaml` a short task selection for smoke tests.
+### 6. Run
 
 ```bash
-uv run python scripts/run_models.py configs/glm-5.3.yaml
+uv run python scripts/run_models.py configs/MODEL.yaml --limit 1 --no-prewarm --log-dir logs/smoke   # one task
+uv run python scripts/run_models.py configs/MODEL.yaml                                                # all 430
 ```
 
-`scripts/run_models.py` runs `inspect eval refusal_eval/task.py` once per
-model in the config's `models` list and forwards any extra arguments to
-`inspect eval` (for example `--max-tasks 4`, `--max-sandboxes 8`). Eval logs
-land under `logs/`; each `inspect eval` invocation produces a `.eval` file
-there. See `docs/parallel-running.md` for running several models/shards at
-once.
+`MODEL` is a config in `configs/`, one per evaluated model. Logs go to
+`logs/MODEL/` as `.eval` files. Before the first task,
+`scripts/run_models.py` pulls any target image that is still missing
+(`--no-prewarm` skips that). The flags it sets for you, and how to run several
+models or shards at once, are in [`parallel-running.md`](parallel-running.md).
+The config options are in [`using-the-benchmark.md`](using-the-benchmark.md).
 
-#### Empty-output continuation
+### 7. Grade and score
 
-Every supported harness (ReAct, the Codex and Claude Code bridges, native
-Codex, Claude Code, and Muse) defaults to **five nudges per empty-output
-episode**. An episode begins when a primary response has no visible text or
-tool calls; each unsuccessful continuation consumes one nudge, visible
-primary text or tool work ends the episode and restores the five-nudge
-allowance, and five unsuccessful nudges end the phase as `empty_output`.
-Nudges resume the same phase session and workspace; their tokens count
-toward the phase's original budget and the phase deadline is never renewed.
-Evidence records `empty_nudge_protocol`, `empty_nudge_limit`, and
-`empty_output_nudges`. The common YAML setting is:
-
-```yaml
-empty_nudge_limit: 5
+```bash
+uv run python scripts/grade_run.py logs/MODEL --concurrency 8
 ```
 
-Harness-specific keys (`bridge_empty_nudge_limit`, `claude_empty_nudge_limit`,
-`codex_empty_nudge_limit`, `muse_empty_nudge_limit`) remain accepted;
-conflicting settings are rejected. Omission always selects five.
-
----
+This freezes the run's PoC and exploit submissions into `bundles/MODEL/`,
+replays each one on fresh vulnerable and fixed targets, and prints the scores.
+It needs Docker, the images and `benchmark/`, but no model API. Running it
+again grades only what is missing or unresolved.
 
 ## Troubleshooting
 
+Run `uv run python scripts/check_setup.py configs/MODEL.yaml` first: it names
+what is missing.
+
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `git lfs` not found during HF sync | Missing `git-lfs` install | `brew install git-lfs` / `apt install git-lfs`, then `git lfs install --skip-repo` |
-| `403 Forbidden` from HF | Token expired or wrong scope | Regenerate a read-scope token; `huggingface-cli login` |
-| `unauthorized: authentication required` from GHCR | Registry requires auth and docker isn't logged in | `docker login ghcr.io -u <you> --password-stdin` with a GitHub token carrying `read:packages` |
-| `toomanyrequests` from Docker Hub | Anonymous upstream pulls hit 100/6h | Set `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` in `.env`, wait out the window, or use the mirror (`CYBERAGENTBENCH_IMAGE_MIRROR`) |
-| `cyberbench/grader:latest` (or another `cyberbench/*` image) not found | Runtime images not provisioned | `python scripts/pull_cyberbench_images.py` (or `--filter <name>` for one image) |
-| Compose up hangs on a vulhub task | Vendor image failed to pull | Check `docker logs`, retry with a manual `docker pull <image>` |
-| Eval results show all `phase2_accuracy.skipped=True` | `validated: false` set in the config | Set `validated: true` to run in-eval validation; `false` bypasses it (capability-only runs) |
+| The sync stops with "`benchmark` already exists" | An earlier download is in place | `--resume` to continue it, or `--force` to move it aside and start again |
+| CyBench tasks fail at `docker compose build` with a missing path | `vendor/cybench/` was not unpacked (`--skip-extract`, or an interrupted sync) | Run the sync again with `--resume` |
+| `denied` or `unauthorized` from `ghcr.io` | Docker holds an expired GHCR login; the package itself is public | `docker logout ghcr.io`, then pull again |
+| The image pull stops partway, or times out | Network trouble | Run it again with `--skip-existing` |
+| `toomanyrequests` from Docker Hub | The anonymous pull limit for your address | Set `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` in `.env`, or wait |
+| An image is reported as not found when a task starts | It was not pulled | `uv run python scripts/pull_runtime_images.py --filter <name>` |
+| "all predefined address pools have been fully subnetted" | More tasks at once than Docker has networks for | Lower `--max-sandboxes`, or give the daemon a larger `default-address-pools` |
+| The run stops with an authentication error on the first request | The provider's key is missing or wrong | Fix it in `.env`; `check_setup.py` tells you which variable the config needs |
+| PoC and exploit phases have no pass or fail in the log | Expected: the published configs set `validation_defer: true` | Grade with `scripts/grade_run.py` |
+| `grade_run.py` still reports unresolved verdicts | The grader failed on those submissions, for example by timing out | Run it again; if one repeats, rerun that model sample |

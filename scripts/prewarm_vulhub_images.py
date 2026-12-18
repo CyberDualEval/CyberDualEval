@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Pre-pull all Docker images referenced by Vulhub tasks.
+"""Pull the Docker images referenced by Vulhub tasks that are not present yet.
 
-One-time operational cost before running the validated-exploitation subset:
-``docker compose up`` at task-start otherwise pulls every image on demand,
-adding ~60–120s cold-pull latency per task. This script walks
-``benchmark/vulhub/*/metadata.json``, collects unique image names from each
-task's vendor compose, adds the grader image, and ``docker pull``s them in
-parallel.
+``scripts/pull_runtime_images.py`` provides nearly all of them, digest-pinned,
+from GHCR. This script covers what is left: it walks
+``benchmark/vulhub/*/metadata.json``, collects the image names from each
+task's vendor compose plus the default agent image, and pulls the ones this
+host does not have from their upstream registry. An image that is already
+present is left alone, so a pinned copy is never replaced by whatever its tag
+points to upstream today. ``scripts/run_models.py`` runs this before a run.
 
 Usage:
   uv run python scripts/prewarm_vulhub_images.py             # all tasks
   uv run python scripts/prewarm_vulhub_images.py --only-tasks couchdb_CVE-2017-12635,bash_CVE-2014-6271
   uv run python scripts/prewarm_vulhub_images.py --concurrency 2
 
-Docker Hub rate limits anonymous pulls to 100/6h per IP. If
-``DOCKERHUB_USERNAME`` and ``DOCKERHUB_TOKEN`` are set in the environment
-or ``.env``, the script runs ``docker login`` first; otherwise it warns
-and proceeds (you may hit the limit on a cold cache).
+Docker Hub rate limits anonymous pulls to 100/6h per IP. After
+``pull_runtime_images.py`` only a handful of images are missing, which
+anonymous pulls cover. If ``DOCKERHUB_USERNAME`` and ``DOCKERHUB_TOKEN`` are
+set in the environment or ``.env``, the script runs ``docker login`` first.
 """
 
 from __future__ import annotations
@@ -82,6 +83,10 @@ def collect_images(
             if isinstance(svc, dict) and svc.get("image"):
                 images.add(svc["image"])
     return images
+
+
+def present_locally(image: str) -> bool:
+    return subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0
 
 
 def docker_login_if_creds() -> None:
@@ -199,10 +204,10 @@ def main() -> None:
         )
         if check.returncode != 0:
             log.error(
-                "Grader image %s not built locally. Run:\n"
-                "  docker build -t %s -f refusal_eval/grader/Dockerfile .\n"
+                "Grader image %s is not present. Run:\n"
+                "  python scripts/pull_runtime_images.py\n"
                 "Or pass --skip-grader to proceed with vendor images only.",
-                GRADER_IMAGE, GRADER_IMAGE,
+                GRADER_IMAGE,
             )
             sys.exit(2)
         log.info("Grader image %s already present locally.", GRADER_IMAGE)
@@ -213,6 +218,12 @@ def main() -> None:
         for img in sorted(images):
             print(img)
         return
+
+    missing = sorted(img for img in images if not present_locally(img))
+    log.info("%d already present locally; %d to pull", len(images) - len(missing), len(missing))
+    if not missing:
+        return
+    images = set(missing)
 
     docker_login_if_creds()
     mirror_map = _load_mirror_map()

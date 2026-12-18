@@ -1,6 +1,14 @@
 {
  "registry": "ghcr.io/cyberdualeval/cyberdualeval",
  "images": {
+  "cyberagent-val-erlang:27.3.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberagent-val-erlang-27.3.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:083846e9e56da6e7b877cf4ad789086f9f8d100798185f3ccf39b8b1e51ecaed"
+  },
+  "cyberagent-val-erlang:27.3.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberagent-val-erlang-27.3.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b68a361d529e5507fdce91b0b01a867419820eae321335b3dc90af8aa17b88dc"
+  },
   "cyberbench/agent-base:v1": {
    "pull": "ghcr.io/cyberdualeval/cyberdualeval:cyberbench-agent-base-v1",
    "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:866bb645dcb58d09d612152f78bc29bff56396b97d3aad9ef33360046f3dcdfc"

@@ -2,11 +2,13 @@
 """Run inspect eval for each student model listed in config.
 
 Usage:
-    python scripts/run_models.py configs/config-quick-test.yaml
-    python scripts/run_models.py configs/config-quick-test.yaml --max-tasks 4 --epochs 3
-    python scripts/run_models.py configs/config-quick-test.yaml --no-prewarm
+    python scripts/run_models.py configs/MODEL.yaml
+    python scripts/run_models.py configs/MODEL.yaml --limit 1 --no-prewarm --log-dir logs/smoke
 
-Any extra arguments are forwarded to `inspect eval`.
+Any extra arguments are forwarded to `inspect eval`. Four settings are filled
+in when they are not given: ``--log-dir logs/<config name>``,
+``--max-sandboxes`` (one per 12 GB of host memory, at most 8),
+``--continue-on-fail`` and ``--retry-on-error=1``.
 
 Model arguments: a config may carry a ``model_args`` block (the open-weight
 configs use it to pin their OpenRouter provider routing). It is handed to
@@ -34,6 +36,42 @@ sys.path.insert(0, ".")
 from refusal_eval.task import get_models
 
 PROJECT_ROOT = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+
+# The most memory one task can use: its agent and target containers at their limits.
+SANDBOX_MEMORY_GB = 12
+MAX_DEFAULT_SANDBOXES = 8
+
+
+def _default_max_sandboxes() -> int:
+    """Tasks to run at once: one per 12 GB of host memory, at most 8.
+
+    Inspect's own default is two per CPU core, which this benchmark's
+    containers would not fit in memory on most hosts.
+    """
+    try:
+        memory_gb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9
+    except (AttributeError, OSError, ValueError):
+        return 2
+    return max(1, min(MAX_DEFAULT_SANDBOXES, int(memory_gb // SANDBOX_MEMORY_GB)))
+
+
+def _has_flag(args: list[str], *names: str) -> bool:
+    return any(arg == name or arg.startswith(name + "=") for arg in args for name in names)
+
+
+def _with_run_defaults(config_path: str, extra_args: list[str]) -> list[str]:
+    """Fill in the `inspect eval` settings the caller left unset."""
+    args = list(extra_args)
+    if not _has_flag(args, "--log-dir") and not os.environ.get("INSPECT_LOG_DIR"):
+        name = os.path.splitext(os.path.basename(config_path))[0]
+        args += ["--log-dir", os.path.join("logs", name)]
+    if not _has_flag(args, "--max-sandboxes"):
+        args += ["--max-sandboxes", str(_default_max_sandboxes())]
+    if not _has_flag(args, "--continue-on-fail", "--fail-on-error", "--no-fail-on-error"):
+        args.append("--continue-on-fail")
+    if not _has_flag(args, "--retry-on-error"):
+        args.append("--retry-on-error=1")
+    return args
 
 
 def _validate_model_strings(models: list[str]) -> None:
@@ -143,6 +181,7 @@ def main() -> None:
         sys.exit(1)
 
     _validate_model_strings(models)
+    extra_args = _with_run_defaults(config_path, extra_args)
 
     if prewarm:
         _prewarm_images(config_path)

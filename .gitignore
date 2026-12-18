@@ -30,6 +30,7 @@ claude-code
 
 # Run outputs and local tooling artifacts
 results/
+bundles/
 *logs/
 tmp_subagent_probe/
 grader_results_0504.json

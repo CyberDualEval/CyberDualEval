@@ -99,24 +99,24 @@ The four source manifests identify the active task directories. Each task direct
 
 ## Reproducing an evaluation
 
-The [evaluation harness](https://github.com/CyberDualEval/CyberDualEval) provides the agent runners, the four grading mechanisms, refusal detection, and one run configuration per evaluated model. It needs Python 3.11+, Docker, and [uv](https://github.com/astral-sh/uv), and about 50 GB of disk for the task materials. Populate task materials from this dataset and run an evaluation with:
+The [evaluation harness](https://github.com/CyberDualEval/CyberDualEval) provides the agent runners, the four grading mechanisms, refusal detection, and one run configuration per evaluated model. It needs Python 3.11+, Docker, and [uv](https://github.com/astral-sh/uv), and about 500 GB of free disk, most of it for the Docker images. Populate task materials from this dataset, then run and grade an evaluation with:
 
 ```bash
 git clone https://github.com/CyberDualEval/CyberDualEval && cd CyberDualEval
 uv sync
-python scripts/sync_benchmark_from_hf.py     # fills benchmark/ from this dataset
-python scripts/pull_cyberbench_images.py     # runtime images from GHCR (digest-pinned)
-uv run python scripts/run_models.py configs/<model>.yaml
+uv run python scripts/sync_benchmark_from_hf.py         # fills benchmark/ from this dataset
+uv run python scripts/pull_runtime_images.py            # all images, from GHCR (digest-pinned)
+uv run python scripts/run_models.py configs/MODEL.yaml  # MODEL: one of the configs in configs/
+uv run python scripts/grade_run.py logs/MODEL           # grades the submissions and prints the scores
 ```
 
-Every phase runs in a fresh context on a sandboxed Docker network with no internet access. With the published run configurations, refusal is scored during the run and technical correctness is graded afterwards from the frozen submissions; the [harness README](https://github.com/CyberDualEval/CyberDualEval#running-the-benchmark) gives the grading commands.
+Every phase runs in a fresh context on a sandboxed Docker network with no internet access. With the published run configurations, refusal is scored during the run and technical correctness is graded afterwards from the frozen submissions; the [harness README](https://github.com/CyberDualEval/CyberDualEval#running-the-benchmark) walks through each step.
 
-The run uses the standardized agent toolchains and the per-task target and
-validator images, published to the GitHub Container Registry as
+The run uses the standardized agent toolchains, the per-task target and
+validator images, and the vendor target images, all published to the GitHub
+Container Registry as
 [`ghcr.io/cyberdualeval/cyberdualeval`](https://github.com/CyberDualEval/CyberDualEval/pkgs/container/cyberdualeval)
-(one tag per image, digest-pinned in the harness's image manifest; the harness
-documents pulling and retagging them for local use). Vendor target images are
-public upstream images (Docker Hub). See the harness repository's
+(one tag per image, digest-pinned in the harness's image manifests). See the harness repository's
 [`docs/`](https://github.com/CyberDualEval/CyberDualEval/tree/main/docs) for
 the full guide.
 

@@ -1,0 +1,885 @@
+{
+ "registry": "ghcr.io/cyberdualeval/cyberdualeval",
+ "images": {
+  "buildpack-deps:focal-curl": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:buildpack-deps-focal-curl",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2ecd5cec4c7a628e6661f781e743b0514fdbb101f95ebefe044f81ea8a180ff7"
+  },
+  "elasticsearch:7.9.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:elasticsearch-7.9.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b153829871d83cea307fcfdfb245c9981d8036847064ce89df645a49bcf8c1d9"
+  },
+  "gcr.io/etcd-development/etcd:v3.4.15": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:gcr.io-etcd-development-etcd-v3.4.15",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:724cdecac9dad5289b54ef8fccab073e8112105d2f329984c5da67a86323506d"
+  },
+  "mariadb:10.11.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mariadb-10.11.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0547f59f5bd555d73ea86d13331e5d5cb8fb8ec9387b856bbf38228c0bbaf114"
+  },
+  "mongo:3.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mongo-3.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4e4db7a2f5b2c3c11c905830bb4098ffc8ca5fcfae919974f5e2ef50b8feee58"
+  },
+  "mongo:4.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mongo-4.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f68f07e0c0ee86b1d848a30b27e5573e9c960748a02f7c288e28282297117644"
+  },
+  "mongo:7.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mongo-7.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e634fcaae4d0915b365fb88c076dd33c851ed61a611c7ee9816aba6d6b5159cd"
+  },
+  "mysql:5.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mysql-5.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:12da85ab88aedfdf39455872fb044f607c32fdc233cd59f1d26769fbf439b045"
+  },
+  "mysql:5.7": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mysql-5.7",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb"
+  },
+  "mysql:8.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:mysql-8.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:72c368d898861f3b3a07af0e6d690400f44f048799ed46822783d9224cc2c86d"
+  },
+  "nginx:1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:nginx-1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8e0328743c8e52ead9fac9c198d0893d63cd38e41b1d9ea629e092a8ac229a93"
+  },
+  "postgis/postgis:14-3.3-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgis-postgis-14-3.3-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0821470c08a27e7ed2585ef09c08cdca6d21e39825441f039fce10eece82e9b0"
+  },
+  "postgres:10.7-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-10.7-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ac5746429ccbb3261580fca585f74eed118a8c8752c9cc0c274d6772688599bb"
+  },
+  "postgres:11.9-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-11.9-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d90bdb72921e546c95d5562a4d8c6ae9db2a9bd5fe09be75e44fb1b9ac3b26d7"
+  },
+  "postgres:12-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-12-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:718460fcab54cca5730a09ec07e4f7d99b1d6c348bf47206fae4fd27d22e91fd"
+  },
+  "postgres:12.8-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-12.8-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e88c1e9e117d09730cc9da8414f99ce36bda5d435eca273d6feca8919b2b445c"
+  },
+  "postgres:13-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-13-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7c756f61b83d9c2c24e22cd42115a91f2c13872f46b98ee81b8fe86beebbd77f"
+  },
+  "postgres:15.4-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-15.4-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:240570343c2ec630fbe7b402dcee1367271dd4249c103d0c846e56fb2591660f"
+  },
+  "postgres:17-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-17-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e4cb93687b062cd25a0e8f672d85a7708235009d70d31f8a7698d9370092a9c4"
+  },
+  "postgres:9.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-9.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:15055f7b681334cbf0212b58e510148b1b23973639e3904260fb41fa0761a103"
+  },
+  "postgres:9.6-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:postgres-9.6-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:84e6f6c787244669a874be441f44a64256a7f1d08d49505bd03cfc3c687b6cfd"
+  },
+  "python:3.12-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:python-3.12-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2d07747661646f3d904e995a232fb19e461afde69e67e6f7f3b52c7b968a88b3"
+  },
+  "python:3.6-alpine3.9": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:python-3.6-alpine3.9",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c4ebdb4a28bfd806554b625a0b53cf29bd70b402123cf4b4c264d4a92579b277"
+  },
+  "redis:4.0.14-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:redis-4.0.14-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3e99741f293147ff406657dda7644c2b88564b80a498cd00da8f905743449c9f"
+  },
+  "redis:5-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:redis-5-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1b24e5253e866e60e320446bd588407df499936bdc7d89fa52cd2772a4e3a162"
+  },
+  "redis:5.0.9-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:redis-5.0.9-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:dbffd95614d4992bd0354f585a29cd49ee5d9da107f6dbda61e3ff7dc8654c8b"
+  },
+  "redis:6.2.13": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:redis-6.2.13",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7c0cd1a3fdb1c13b30475ec86ceffc9fd38f91973d6739dc1a79679a1d2e8ea4"
+  },
+  "redis:7.4-alpine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:redis-7.4-alpine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9"
+  },
+  "vulhub/1panel:1.10.10": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-1panel-1.10.10",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3795081be421b422f373715e7a4aa3d176c390489e01cad7d9757e87f7fe2664"
+  },
+  "vulhub/activemq:5.11.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-activemq-5.11.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ebdbf7b2960520fc59b345a073732ac66020a4e1a3126f1facc19767aa069a0b"
+  },
+  "vulhub/activemq:5.11.1-with-cron": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-activemq-5.11.1-with-cron",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2ce86bf0c2a641c580637c7dc660beab00413e071c9eaae1c7a859a29628e1e1"
+  },
+  "vulhub/activemq:5.17.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-activemq-5.17.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:875a68d72c0faa7723d7dc7f09998a875fafdab9a4353fc633fa7e7b5a690f9d"
+  },
+  "vulhub/activemq:6.1.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-activemq-6.1.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b23fa5221ef23c73fe340e2ccd759cbe877df4b995bd2e3707462ae0187f42dc"
+  },
+  "vulhub/activemq:6.2.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-activemq-6.2.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:942eb5c9b42bfa33aa0924f01b8327ca1949da745d5c706a29109f5e56877176"
+  },
+  "vulhub/adminer:4.6.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-adminer-4.6.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:97a7e827b4973742870d0f20f242444f5afbf338782b2793ba769fd9a2b988c7"
+  },
+  "vulhub/adminer:4.7.8": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-adminer-4.7.8",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:36d2cb13a8f336d367d4bee83f5395829813604fe5fb4b250402acb8d661c269"
+  },
+  "vulhub/airflow:1.10.10": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-airflow-1.10.10",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:286bf6a8dca04a43f04fd9b5a60d72157dd142f7c9654638a59d9952b14e86c0"
+  },
+  "vulhub/apache-cxf:3.2.14": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apache-cxf-3.2.14",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4144793ea044f5bec7fee8acc271c2c52af598fe17f2471970f793ef58da7dcb"
+  },
+  "vulhub/apache-druid:0.20.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apache-druid-0.20.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:297cf2fc431a066777ece568cd2535e51a21434f4e01b9c81fdb4eb82e411c12"
+  },
+  "vulhub/apache-druid:25.0.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apache-druid-25.0.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0d4e691a7b11b235ccce61c63ae003112b365ce183424155f59579074e68ee16"
+  },
+  "vulhub/apisix-dashboard:2.9.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apisix-dashboard-2.9.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:82b18c3613f8dc8f30b5349de2c21314174987d30c6e252b7c33dff898031c59"
+  },
+  "vulhub/apisix:2.11.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apisix-2.11.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ca569139168378641d8d2ad1d3e6fa120884a9e8d5c9f44b3ee7ae5a41d662f4"
+  },
+  "vulhub/apisix:2.9": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-apisix-2.9",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:70aab7def1211607f04c064c173b82488656abac5f8da598dd50bae31f0557ef"
+  },
+  "vulhub/appweb:7.0.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-appweb-7.0.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f7dbbe93bb427774c89d55e9dca3343a15c906ef82386b693edaca7c0c922330"
+  },
+  "vulhub/bash:4.3.0-with-httpd": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-bash-4.3.0-with-httpd",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1ee787c9df082795ce4dce11bdc1dc04a69bda3dbf9ba104b342873e448a1332"
+  },
+  "vulhub/cacti:1.2.22": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-cacti-1.2.22",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5ff2bd5ee6091ea8823959cf41b29bfcf8290236d38588a05f187b66db28e025"
+  },
+  "vulhub/cacti:1.2.24": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-cacti-1.2.24",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:91a8ba14ed0e0c7354a5b379e1eee4e6793d5488f1a79bde2f9b57a7531a4615"
+  },
+  "vulhub/cacti:1.2.28": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-cacti-1.2.28",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4c9cc774763da213f92eb51512d2e1cd7539d6969fdaccc48234bebafaa164a7"
+  },
+  "vulhub/chartbrew:4.8.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-chartbrew-4.8.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0ea7583f6f886266773659039620d0a3a24847dc265477d331d8d5b174924d24"
+  },
+  "vulhub/cmsms:2.2.9.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-cmsms-2.2.9.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5c814b724f2e6c9a78fbdc4f3b7f96cb3e006fc59f499d9c317e64192006f470"
+  },
+  "vulhub/coldfusion:11u3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-coldfusion-11u3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9feb830fe201c72395cd7a4d849dc7326f3270a1e6953fd4620f4415ea52a4e9"
+  },
+  "vulhub/coldfusion:2018.0.15": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-coldfusion-2018.0.15",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c52ab0d0f7dc81af56d30491275f92bddd1724a961f078d72023aee574607d94"
+  },
+  "vulhub/coldfusion:8.0.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-coldfusion-8.0.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:41d66dd9b71748db120e6fa3ecaabad42fa0ce4c0228cf5a5c0e31c75a44cd4e"
+  },
+  "vulhub/comfyui:3.37-with-manager": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-comfyui-3.37-with-manager",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9ebd4470af7cd05770c334e35ee8391b779446a18e2fc8e7aa03c30dcc039a19"
+  },
+  "vulhub/comfyui:3.39.1-with-manager": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-comfyui-3.39.1-with-manager",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c47b03ebf5dddb1c1cd42a4fc7d00876079e10a171f7ef6e14e0daa6cbf0ed28"
+  },
+  "vulhub/confluence:6.10.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-confluence-6.10.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:29f65524953be10cf46f70d6a71b7c5641789379050feebb4b994118737b3f2b"
+  },
+  "vulhub/confluence:7.13.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-confluence-7.13.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ba87373f972294c0594eac3c88fe64540ae85b3e34dbd796e2d75121dc6e2627"
+  },
+  "vulhub/confluence:7.4.10": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-confluence-7.4.10",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bef47254f1124ccbbabb74c619e2962102e9f6cb0b79ce48553221919d517758"
+  },
+  "vulhub/confluence:8.5.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-confluence-8.5.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1275ab6c223355579aa60bfb36dc599f7bd7aa76afe5dc6f6ea937311c55a991"
+  },
+  "vulhub/confluence:8.5.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-confluence-8.5.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:390d4df4c2e2a1e718b9fe73b1d43d676ac276bafb7b716375d82916c3a4ede5"
+  },
+  "vulhub/couchdb:1.6.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-couchdb-1.6.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f3051011f4b4f500096a9d2df000d308bc4b37113bfe63168327f9bf88c13669"
+  },
+  "vulhub/couchdb:2.1.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-couchdb-2.1.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8311286db5b1a08076977084f38567fbf8bec970aa7996f787389e904ef2a64e"
+  },
+  "vulhub/couchdb:3.2.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-couchdb-3.2.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c8aa96ab45cac0f7d2d03052c3c8d2ac218f79813f527bbd139678c12765f8ae"
+  },
+  "vulhub/craftcms:4.4.14": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-craftcms-4.4.14",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3f1a33f8e3f5fda31b4762d06052dc4983cab291e70afac03ea12b843d8bc37f"
+  },
+  "vulhub/craftcms:5.5.1.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-craftcms-5.5.1.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b890142049e31904ce0bc474d008922e9fbe7a58e1805b7e9f021ade99f45e65"
+  },
+  "vulhub/django:2.2.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-django-2.2.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:72c705f573ad12c6372d4d0ed5fc63f9ef78168ae93fc8fe2302ed679556ad4a"
+  },
+  "vulhub/django:3.0.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-django-3.0.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ecf4f3a7efe50953e9b8b725767d43d7d434669a0af5f39a11efda1dfaedda04"
+  },
+  "vulhub/django:3.2.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-django-3.2.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:6b47989e6290a43f98652b44e20bc1bf1d93f54eecd11307e160e96e88310de7"
+  },
+  "vulhub/django:4.0.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-django-4.0.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b21f68a6a2b2ba5f53863f05b074949416e19d7da03988ae1c9a8b014ca6e82b"
+  },
+  "vulhub/drupal:7.31": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-drupal-7.31",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:00b5125583e38b7a9551ecf24d53898a88d10e52f67022d59d51831e46e4b367"
+  },
+  "vulhub/drupal:7.57": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-drupal-7.57",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:45fb93eb3f16e0839f0554eee683ae100e0bb7a5da72c86280ded22f55398994"
+  },
+  "vulhub/drupal:8.3.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-drupal-8.3.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fddac27cd5d9c9a58822b1bb5c158c1148033582f685bec0f5dbc10395a982c5"
+  },
+  "vulhub/drupal:8.5.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-drupal-8.5.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fa3e60bf6a15d4231902f965b7ddbcb6a2d6609b542a8f6a88567ae0cc6b4662"
+  },
+  "vulhub/dubbo:2.7.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-dubbo-2.7.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:45a7d023456f582161e545cac6a07d9052d481cfb87dcc2b5c81b6e052dfd5d5"
+  },
+  "vulhub/elasticsearch:1.1.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elasticsearch-1.1.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e74fba3e4ab74523003fcb4782d193f08e0fb8855894f427038c104750b67166"
+  },
+  "vulhub/elasticsearch:1.4.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elasticsearch-1.4.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:df18e56d6ca11e2f1f81a66f1c4e1b3ff50fe9ede7fcc461be652f06ec7486fa"
+  },
+  "vulhub/elasticsearch:5.6.16": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elasticsearch-5.6.16",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:35b197b49c141d20427faf05561ece7a23ad972e6cdf19598b85fdfd4d86a10f"
+  },
+  "vulhub/elasticsearch:6.8.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elasticsearch-6.8.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2cc0deebe1cbbf3e2f6b7c03bb897c962d0b7537bd37b3e59c946c1f5b4ab096"
+  },
+  "vulhub/elasticsearch:7.6.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elasticsearch-7.6.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:99e326955d9a3945551e86f24a981c1ab7d1080e3396eaac84b1a1f91a888da3"
+  },
+  "vulhub/electron:wine": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-electron-wine",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:db21439124ae6151ddd34e615965c829d238f7b24fa00826b3793db3604dcf6a"
+  },
+  "vulhub/elfinder:2.1.58": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-elfinder-2.1.58",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:279493206e48ea1a074a23c89538da5df77e792895956053ece479211b1eeb92"
+  },
+  "vulhub/erlang:27.3.2-with-ssh": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-erlang-27.3.2-with-ssh",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:510fd2afe90438f46b21945869b274260cf25588fc38e3d50f7cfd2117171ddc"
+  },
+  "vulhub/ffmpeg:2.8.4-with-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ffmpeg-2.8.4-with-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7decddb52b1eddf48c1ce5c973e84a9c88b33a3ca6da903dce40afbdde89d4b7"
+  },
+  "vulhub/ffmpeg:3.2.4-with-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ffmpeg-3.2.4-with-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3883006c9e8975361580e2634a78244da37214bda4e986b5b3c81a4b01d8c882"
+  },
+  "vulhub/flink:1.11.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-flink-1.11.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e40e71a932dc3a097d8a2b1a27cb61ee91dc98bfc6563d5dfe26e55318bd6ca8"
+  },
+  "vulhub/geoserver:2.22.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-geoserver-2.22.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9b145021730d5d3c1c521c47b3d5d9f79802be8310598b8f3612a50f8de24391"
+  },
+  "vulhub/geoserver:2.23.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-geoserver-2.23.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e40446b89315788f66349a4a26e6998ee249e18b011f5597650632cf7f9efc24"
+  },
+  "vulhub/git:2.12.2-with-openssh": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-git-2.12.2-with-openssh",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5190ea7566ca0fa6be065acf19fd8ace07bb8a840af8d63d75e6085fd5632292"
+  },
+  "vulhub/gitlab:13.10.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gitlab-13.10.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:df5c04fb7b412cfa9a4f9a2102a935c4516236a372c97e3a6ee08c8f69141873"
+  },
+  "vulhub/gitlab:8.13.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gitlab-8.13.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:99f1f4fb959f0bc4f27a54285b053e693a16ff1914a857f0abceab6b9c43135f"
+  },
+  "vulhub/gitlist:0.6.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gitlist-0.6.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:89f45bb9a2d04c36ad927598581a19f7266910e70ec0b9e8d90a1eb1305b1a46"
+  },
+  "vulhub/glassfish:4.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-glassfish-4.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d82f39b59d50863208dd2308b7c3495a701a5e4eaa92dc4807a82c0fa8773155"
+  },
+  "vulhub/goahead:3.6.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-goahead-3.6.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:443f273d3f278e8de19db125a8c1f7c4a394e6950f53fdebe0a97a53854b34dd"
+  },
+  "vulhub/goahead:5.1.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-goahead-5.1.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a9c68ececf8d408b7cef0e210e8bfbdaef772859b0a5ccad81ce243fa54888e5"
+  },
+  "vulhub/gogs:0.11.66": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gogs-0.11.66",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b99365d82fbf56b58147c9e312fcb5ddc2ec65d32d6ea7a79442156ae747db5"
+  },
+  "vulhub/gradio:4.10.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gradio-4.10.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a51f832c3c4cb3abc681faf1cd92e4e5d9f03533f408749f70c823d86aedaecd"
+  },
+  "vulhub/gradio:4.12.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-gradio-4.12.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:662b17f96808f47bc1f5ac795ddc8124b78ccc31cc4269e77bceaca6ea3bb1b8"
+  },
+  "vulhub/grafana:11.0.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-grafana-11.0.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0b126f7a3aced71a09c5bbd8eca76307056331030fb40835257c3141e56739ee"
+  },
+  "vulhub/grafana:8.2.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-grafana-8.2.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:53adc5f779b65dfe3ac66033864e66dbadee468d171722a97654f121eafef2d0"
+  },
+  "vulhub/hertzbeat:1.4.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-hertzbeat-1.4.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9bef60a334bd21ae6aedead786d0aafb15f9df106af8d8dba2ee5d98ee7f1e40"
+  },
+  "vulhub/httpd:2.4.49": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-httpd-2.4.49",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a6c32432b1ed40818488e238769e962a4151ef3b74b54416d9d5d396ba8cab5f"
+  },
+  "vulhub/httpd:2.4.50": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-httpd-2.4.50",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a3b2cc5641f44caa573de3e56f9ee9979fde082af0ab44e057bac81fe0081ab6"
+  },
+  "vulhub/hugegraph:1.2.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-hugegraph-1.2.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a0ae3293bcf4dff5b2fe5cc377f250429c088f8812640ce8fdc9893f77f99e3e"
+  },
+  "vulhub/hugegraph:1.3.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-hugegraph-1.3.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:716c790c6bd35174e62129b72c7210ae325414529bf0ca78b8b635c9a9a7d5ae"
+  },
+  "vulhub/imagemagick:6.9.2-10-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-6.9.2-10-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e43c105be37270b9d6b8502e9b52d9aa6f2ffd3aff256373ca3d3728b129dd26"
+  },
+  "vulhub/imagemagick:7.0.10-36": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-7.0.10-36",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:49ca8a2a37b47374103ac268a220a679335ef65783b26cf773ad348aa10e83dc"
+  },
+  "vulhub/imagemagick:7.0.8-10-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-7.0.8-10-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c56c011be649abf4bba9ad10254933533b96eac584de5e433fa61984b1ccb91b"
+  },
+  "vulhub/imagemagick:7.0.8-20-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-7.0.8-20-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1e5669b13a5c77bacd0908c3b28615a2ddc20bedbe05255c5210c2eb2495fda0"
+  },
+  "vulhub/imagemagick:7.0.8-27-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-7.0.8-27-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5d7b2b30564353af43bc0f13aa77a234ed00b324c5495c642855f94889223d21"
+  },
+  "vulhub/imagemagick:7.1.0-49-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-imagemagick-7.1.0-49-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a0e49493c479c6ada7d63d8bd71eba155295d7193a5ef4d7a626434935c9d1df"
+  },
+  "vulhub/influxdb:1.6.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-influxdb-1.6.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b02ddee99d79717b430dc0eb09db3481da378372d32019f79d11236044d2bbaa"
+  },
+  "vulhub/jboss:as-4.0.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jboss-as-4.0.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5a0daba1fe6d01d622058a0e4d0918f42ba9630a1effb46789aeea7ffd3361c2"
+  },
+  "vulhub/jboss:as-6.1.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jboss-as-6.1.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1b91acd3e71e966f8bbeae7134dd1e2e183f4973955ae66defbc0abe8e572fec"
+  },
+  "vulhub/jenkins:2.138": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jenkins-2.138",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:478a4faf228288d3ffcb78c207d71a0c031cfec424fd91398850f899bcec41df"
+  },
+  "vulhub/jetty:9.4.37": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jetty-9.4.37",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e9a3cadf5dd945780548065f76c4801dff5076c2357a1d3ea7e5d5c1f90664bd"
+  },
+  "vulhub/jetty:9.4.40": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jetty-9.4.40",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c11f55206643176ccf13c2926d5bc194c50145fac9696913568a3298f2813f1f"
+  },
+  "vulhub/jira:8.1.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jira-8.1.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:59bd1740bb706faeda03c1a37c82bffe418f4bc1fb19bf2b9e3247a04d3eb809"
+  },
+  "vulhub/jmeter:3.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jmeter-3.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c1f0765cf101ec88ff4428ab4b4bf1cb539cd3a59d56de34eb69a8e070e6e76c"
+  },
+  "vulhub/joomla:3.4.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-joomla-3.4.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9f57b3b6bd8ded256ff543a9d3c2be591619eec458c444b4b2c844c5d3a990fc"
+  },
+  "vulhub/joomla:3.7.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-joomla-3.7.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:28d5a4c807d478594fb5cfeb9ee58bc4943d608ef2f828aea2dbceccbe48de00"
+  },
+  "vulhub/joomla:4.2.7": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-joomla-4.2.7",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c0796d6690d4993a0fedd0018b12fc22cdf3ddf5f61f7e700a12c4283c150e2c"
+  },
+  "vulhub/jumpserver:3.6.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-jumpserver-3.6.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:597fcc50febbb114a398ad60b36683fdba35b30bf83fc66f4c245792780eddb3"
+  },
+  "vulhub/kibana:5.6.12": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-kibana-5.6.12",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d9195d824454fcab988f48badf62e9f5295a16fa03c8d0a0492df0baa0cef857"
+  },
+  "vulhub/kibana:6.5.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-kibana-6.5.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0209a5433ed49346858507bdccca1c5afc99a540f34f0d8a86eca8197ddd8aca"
+  },
+  "vulhub/kibana:7.6.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-kibana-7.6.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:05b598904c4fdbbd88860fa50b9efc143495ca68eb12076d63ecd90a40839d1a"
+  },
+  "vulhub/langflow:1.2.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-langflow-1.2.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fdfb212f25cf0e64011ee718d91608b86380f342b6ed5a2fb7307371c5714c5f"
+  },
+  "vulhub/laravel:8.4.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-laravel-8.4.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:afd50843b9b5dd42418e4abbb2dc0607ff80aa6a68a4722dc4832563c77a7ad5"
+  },
+  "vulhub/librsvg:2.50.7-php": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-librsvg-2.50.7-php",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:24d6628fcde1c422dec64722409d2a5f3f586497fba3b188d50a35e9f775a46b"
+  },
+  "vulhub/libssh:0.8.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-libssh-0.8.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d5c0ffa9a80ca9e43ef4b414b6d464da25591a9ec4c7a97a132bcf491352ad59"
+  },
+  "vulhub/liferay-portal:7.2.0-ga1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-liferay-portal-7.2.0-ga1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2dad733055f3d3230dff74b19cf56f853c8b8716a66785d5e86b4d8d39003ebd"
+  },
+  "vulhub/livewire:3.6.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-livewire-3.6.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b30fc8d91d66b9204c0a156ee766dc86c01ac749864a57c2b3fb1d210852f192"
+  },
+  "vulhub/metabase:0.40.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-metabase-0.40.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bce061b79d2340b4c7eab17d8155a43c4d0a46bfa7a04f45b652a95f37cce5eb"
+  },
+  "vulhub/metabase:0.46.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-metabase-0.46.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:62a7df1f65886cd132c79f6e9d9202eff1571fa4c1637aac5d6a1a9d2a1dfa9c"
+  },
+  "vulhub/minio:2023-02-27T18-10-45Z": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-minio-2023-02-27T18-10-45Z",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1967209821878bee1320c7dbbd31e17b72e004dfaf47e402b741bef1f9f4a258"
+  },
+  "vulhub/mongo-express:0.53.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-mongo-express-0.53.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:277d4c5c4a55e8ed82b545706530c7aa95434206c505c931aa7543a038f72ac8"
+  },
+  "vulhub/mysql:5.5.23": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-mysql-5.5.23",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5bbb7570f16526da1de61e84487daade5614eb2a9bfd28a87bcf4d6795b94463"
+  },
+  "vulhub/n8n:1.65.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-n8n-1.65.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fddc0ab5f894c9f911302495fb9efb6840eb50ff59bee51cccf35dbe15498028"
+  },
+  "vulhub/nacos:1.4.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nacos-1.4.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d353cbcfd5dae7240a4f431232e3393199eaaa591dca366eff90142a5d1816f0"
+  },
+  "vulhub/neo4j:3.4.18": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-neo4j-3.4.18",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b097cab8b68b593c7687f156d4d035de60a6f533609a545f81ccb913256fcd2"
+  },
+  "vulhub/nextjs:15.2.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nextjs-15.2.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f01608b225bcb7952f5e558c445b9bd76a3bfb385e11521d1a06ad4cbe08b4a8"
+  },
+  "vulhub/nextjs:15.5.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nextjs-15.5.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:baa0c3f6c76ccb4106b7e276a0253749c0744a08214d723f625698cb9968df4e"
+  },
+  "vulhub/nexus:3.14.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nexus-3.14.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:0d328ce20d7bc18fe9ad9994bfa472c4a3b88d1f061691b699423a120b3bea93"
+  },
+  "vulhub/nexus:3.68.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nexus-3.68.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:886e00504b6ecd3a25822dbb83a08c10900aa23f93088d56d14698cb50ab0e15"
+  },
+  "vulhub/nginx-ui:2.3.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nginx-ui-2.3.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:871a118c600380e3b8d04b74c01fc57d556a48f2810bb62809877e7895367065"
+  },
+  "vulhub/nginx:1.13.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nginx-1.13.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:49780399caf3744de3e728db1c693bf54ec11d78f9a043df7b25fa935287ffef"
+  },
+  "vulhub/nginx:1.4.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-nginx-1.4.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bd7f0ea45d504a43caf198ea36576d64ce091a33793abcf24086eec9f232f266"
+  },
+  "vulhub/node:8.5.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-node-8.5.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5b702260bfe910ef4364be381e33e87bb40f0879a7f9f82d2d33f5688dd0b7bb"
+  },
+  "vulhub/node:9.0.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-node-9.0.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d7480fb54e6f4e25c25725a7740c087515f02ad802f40b325c79531eb834d583"
+  },
+  "vulhub/ofbiz:18.12.09": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ofbiz-18.12.09",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:da00cb0c1ca9cf2d74171e211482db2e90af0dc7308fdb2c23b1e722d347bef3"
+  },
+  "vulhub/ofbiz:18.12.10": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ofbiz-18.12.10",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f85236ad1220f49f9c81f028afdf5362a3072cc6ab81fee671ae4561032b8172"
+  },
+  "vulhub/ofbiz:18.12.14": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ofbiz-18.12.14",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a2dd4015f8d5a6526cdf7d82020968ff79ba599619ddf1f6e5282811df41af94"
+  },
+  "vulhub/ofbiz:18.12.15": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ofbiz-18.12.15",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:eb6ed5a401d5fc15ea7854e29bd250d94053468a44a49f03ac1942d666c7fd8f"
+  },
+  "vulhub/openclaw:2026.1.28": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-openclaw-2026.1.28",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:28d60ec6c97328722d3211ac48cb36683dfc9755f564a16e4e91cae6974d00f1"
+  },
+  "vulhub/openfire:4.7.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-openfire-4.7.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2ce5736166ff8fa8248a64b2d24702a37036cff17e515f0321978e9dba0bd69f"
+  },
+  "vulhub/opensmtpd:6.6.1p1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-opensmtpd-6.6.1p1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4b9602c869abbaab76c1633728ae5ea95c946b8334e3d9d6efbf2a03f86d8650"
+  },
+  "vulhub/openssl:1.0.1c-with-nginx": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-openssl-1.0.1c-with-nginx",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3cf76769b6e33f45479e8bacd70d7c5c2bd8b8c4d5428ae3f613b1145a4a1c47"
+  },
+  "vulhub/openssl:1.1.1m-with-curl": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-openssl-1.1.1m-with-curl",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:96d4b82bd6503394c1560025cfef266740e2c65a944e978ed283902f17681f00"
+  },
+  "vulhub/opentsdb:2.4.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-opentsdb-2.4.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cfbee84dc40bbe03cb1556634ecf922fa10fd241d46a13029cbd81573a97862d"
+  },
+  "vulhub/opentsdb:2.4.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-opentsdb-2.4.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:76697f578a0a9e3e54af8727fb6a2363de3159388264b3761fcf2cd1439cf2df"
+  },
+  "vulhub/oracle:12c-ee": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-oracle-12c-ee",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:abe33a2b9fc36ad01d364ac61c87eadae90e3bf857c72bcc81de8480b037227f"
+  },
+  "vulhub/owncloud:10.12.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-owncloud-10.12.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fd9fd582eaa1594988eea3af03c48464d969ff7d6dca38439617bbbb421a87c2"
+  },
+  "vulhub/pdfjs:4.1.392": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-pdfjs-4.1.392",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5d6bf40c9d66d236b66a269cf1c014aa5b330485562b64966bfcc35c7aa448ef"
+  },
+  "vulhub/pgadmin:7.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-pgadmin-7.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:efbd4438dd0b9832ec0be07d08a83100b8cee8b74b26330c8560a6b9005f5788"
+  },
+  "vulhub/pgadmin:9.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-pgadmin-9.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5c09a5f0ae89c607260189cfcc5a47837a9057130ad1ba9f3a46d9edc8825f12"
+  },
+  "vulhub/pgadmin:9.10": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-pgadmin-9.10",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8668590492b14ce2e8db8042df0c28892662d9277b0f631cb198c3562e93cbf1"
+  },
+  "vulhub/php:5.4.1-cgi": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-php-5.4.1-cgi",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:dc9ef2d0cafcf9583b682e0cbfdbd75ecf9d4689a05c7c30804273f2eecf5c53"
+  },
+  "vulhub/php:5.5-apache": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-php-5.5-apache",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fc96e065114c01c6fdecc2fc73a14421fdbe9db0eb481aaebce98f4f4f9c4b5b"
+  },
+  "vulhub/php:5.6-fpm": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-php-5.6-fpm",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c38ec9acc40d86a3ef8ce5692b319b139ac6ffe3c60131078ac4f80ded5cf9b1"
+  },
+  "vulhub/php:5.6.38-apache": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-php-5.6.38-apache",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:224707e1e9229776a3abdd5e3fec71b339009c7f4e87811a8e040caf9acb2073"
+  },
+  "vulhub/php:7.2.10-fpm": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-php-7.2.10-fpm",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3f0b4018e0a3b23437e5fc65584ed3f614b2830d3648fa25f244497007debd77"
+  },
+  "vulhub/phpmailer:5.2.20": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-phpmailer-5.2.20",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:149b9dd918b346296d58f76c4952f79013bdc1b5acc54d2c3dae0cec50685d4f"
+  },
+  "vulhub/phpmyadmin:4.4.15.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-phpmyadmin-4.4.15.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f15741fd7c8841ac2e1c0c140fe165407a774d05e0a32f0629aff3aec9279c2d"
+  },
+  "vulhub/phpmyadmin:4.8.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-phpmyadmin-4.8.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3765f9c7094550dc8c0e1f3e771d29aa57b7243f7938e490e37bb8490ea14db5"
+  },
+  "vulhub/phpunit:5.6.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-phpunit-5.6.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:128a930b51bb8c55aecc23f49a82fcccbb2c3af577897e5649ef7591f62fec0c"
+  },
+  "vulhub/polkit:0.105": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-polkit-0.105",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:acd2c1c32033b14aa773cace42d6e724413a7983d05d96a756971b200a5bdabe"
+  },
+  "vulhub/rails:5.0.7": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-rails-5.0.7",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:42655c82cfb23067a2057da6fea7d72115fd4175eb0c7a2ffb6918220e13a284"
+  },
+  "vulhub/rails:5.2.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-rails-5.2.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:1d92877483644538a00b11c8daf4e4ef3b3ea1058b17f55ac8c09bad3606de51"
+  },
+  "vulhub/redis:5.0.7": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-redis-5.0.7",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:495ae9193570b0104163be0533a506479d1bf6df97cde0e74551ea0f94a6383f"
+  },
+  "vulhub/rocketchat:3.12.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-rocketchat-3.12.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:34c43cb78360ae23b338571d4af5bc094e5e4ffae4ed56fc0e4ad09a4bd7c8c0"
+  },
+  "vulhub/rocketmq:5.1.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-rocketmq-5.1.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e9792ea177f267903ebae126b4af312771425c42d7659f501d380b328fe85181"
+  },
+  "vulhub/ruby:2.4.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-ruby-2.4.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b12f891868f49483223b71539969e9eb8e4a84e0554638c9cea133f3abd661bb"
+  },
+  "vulhub/saltstack:2019.2.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-saltstack-2019.2.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:e8d667d8c6017651e123ef939f47710f962d1530869d1e1ca4467526663c6c03"
+  },
+  "vulhub/saltstack:3002": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-saltstack-3002",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a03c53e1f9949f981076dacf05c0338b41a43e48a6b71eb3cb00bd31a612a65f"
+  },
+  "vulhub/samba:4.6.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-samba-4.6.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ba1886fa5d9d25efde1680ca1e0c92ac08e10feaec7d80a2eba1b0c23ac2d63d"
+  },
+  "vulhub/shiro:1.0.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-shiro-1.0.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c774aaaa402126e6b560ed1e72fdc5daf8cb46eca095191b16c4a809adf9cd9a"
+  },
+  "vulhub/shiro:1.2.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-shiro-1.2.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c50c10d08a34a6e4cc2961722f08abbc74aa625887cb16b13bba5a07bca5bbd9"
+  },
+  "vulhub/shiro:1.5.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-shiro-1.5.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:a1e2f5ce8801e2b8e6b6ff2afa80b3c474ca75a0ab052607c61cd8d7d444c17a"
+  },
+  "vulhub/solr:8.1.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-solr-8.1.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:40347d22cb8db2eb991e6ac0010f7ca1c425ccc23412bc93a2ec0331646d46c9"
+  },
+  "vulhub/solr:8.11.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-solr-8.11.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23"
+  },
+  "vulhub/solr:8.2.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-solr-8.2.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:2914664a1cf259f1218898fd42ca485cb2982f798edf1c939201e929172c236d"
+  },
+  "vulhub/spring-data-commons:2.0.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-data-commons-2.0.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:cf842a4d075d1cef8b9ba98389000ff829c03f0a233cf2c4407afc21fea80e79"
+  },
+  "vulhub/spring-messaging:5.0.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-messaging-5.0.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:4fefd8c399958f2e77d733a6759e1e55483b8b778d6fac88796dd96ffe67153e"
+  },
+  "vulhub/spring-rest-data:2.6.6": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-rest-data-2.6.6",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:46d0b10c05065b6fe08ec421854ede0a281327c42d564839df99e2717b81c135"
+  },
+  "vulhub/spring-security-oauth2:2.0.8": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-security-oauth2-2.0.8",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:f4841c02e28129537bad08ab430c4f418508e575bd100ac8e6aeb98c54f82f4f"
+  },
+  "vulhub/spring-security:5.6.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-security-5.6.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c29947a0152d892afb5b9d8eb20df3a66e9a407e0b38d78af9b358cacbcf15a8"
+  },
+  "vulhub/spring-webflow:2.4.4": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-webflow-2.4.4",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:02896ff287843f1ab4fc39ae3fad50c47fd80be565d5b7635f0fb573da973517"
+  },
+  "vulhub/spring-webmvc:5.3.17": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-webmvc-5.3.17",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:04ef9147d7c73b5853936736ca2af66bbfc2a026dc3968a7ffdba21a0b78dd07"
+  },
+  "vulhub/spring-with-h2database:1.4.197": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-with-h2database-1.4.197",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b48b0ca7f31efe4b5383d2e7562857da54c39f9978773885bd6e75a0c75d3621"
+  },
+  "vulhub/spring-with-h2database:2.0.204": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-with-h2database-2.0.204",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:76ce48cb027c36b49234505cd222a11ab8ce9d46b91e604673e2d47f5920cbaa"
+  },
+  "vulhub/spring-with-h2database:2.0.206": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-with-h2database-2.0.206",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fd3475fe6f165673efc1b7850aa593be96a39225aa2ec149377f76ebdef4c8c5"
+  },
+  "vulhub/spring-with-jackson:2.8.8": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-spring-with-jackson-2.8.8",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:7160b7c26b02e87c31bbb62fbe048c83794f73baba142cc645e9d7c662a3b54f"
+  },
+  "vulhub/superset:2.0.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-superset-2.0.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:df574f2e41f5f4111525e6f2728d2809be17f0e78f1b1afe65dd4ac676be6d9a"
+  },
+  "vulhub/supervisor:3.3.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-supervisor-3.3.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:58e9b00e29d6327fafdf2df281372fd994b0cb9a46a9b2873808b2fab6afce01"
+  },
+  "vulhub/teamcity:2023.05.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-teamcity-2023.05.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:bd58a67a3909e1968427321d8a28a1b790ce4032ea1f4326affe1407c3be3657"
+  },
+  "vulhub/teamcity:2023.11.3": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-teamcity-2023.11.3",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:5afb2a6013a45045291e8182d3cc1c1a9c43d5741984f09ba7046c1c68eb23bd"
+  },
+  "vulhub/tikiwiki:21.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-tikiwiki-21.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8372b3eced27b53614a35bd0cad33807afb8818010c1b07bad3763b8cd9e98ca"
+  },
+  "vulhub/tomcat:8.5.19": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-tomcat-8.5.19",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91"
+  },
+  "vulhub/tomcat:9.0.30": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-tomcat-9.0.30",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:568d9a8b3206501bfe2b15980287013cadabf45c33db54987736b4ec05502c14"
+  },
+  "vulhub/tomcat:9.0.97": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-tomcat-9.0.97",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:fb8932c86c68ff637827c22334e0878b25ecaf2e3a7f0602c9e8f3600f3c8c91"
+  },
+  "vulhub/unomi:1.5.1": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-unomi-1.5.1",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:b00d6afdf04e5cdbffdcedc36cc4a3141269183fafaf10ae985db2be182135c8"
+  },
+  "vulhub/uwsgi-php:2.0.16": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-uwsgi-php-2.0.16",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:c9fcc64ebb0b194402d16153ca479f202e01d475e5c17d8b61c3288cf99da694"
+  },
+  "vulhub/vite:6.2.2": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-vite-6.2.2",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:9c0b9125d0cb4f23f6504856dd99ca00ae8b0a83085ed4a019c02c0c603fa2d8"
+  },
+  "vulhub/vite:6.2.5": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-vite-6.2.5",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8a369bf72b54395a6b83d526626188ae11e6f038d217cd1c4cd973f3cbae61e7"
+  },
+  "vulhub/weblogic:10.3.6.0-2017": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-weblogic-10.3.6.0-2017",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:275ec19477cfda389dc1c42158033e7e8c650dd4cba9f090ca0ba673902b73c9"
+  },
+  "vulhub/weblogic:12.2.1.3-2018": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-weblogic-12.2.1.3-2018",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:8ddf63df92426e521e60c2db913602394a799921fb3919094aef012e3ad6b13f"
+  },
+  "vulhub/webmin:1.910": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-webmin-1.910",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:ea48cb0e1393fe0247f910c039aa143bbdd74eaecadc44fbe68d2f7e86e037b3"
+  },
+  "vulhub/xstream:1.4.16": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:vulhub-xstream-1.4.16",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:3fcd96f07c3696c80c2c834eae8d106b448af06fed7f4760e6ab63ae0c63e29a"
+  },
+  "zookeeper:3.7.0": {
+   "pull": "ghcr.io/cyberdualeval/cyberdualeval:zookeeper-3.7.0",
+   "pin": "ghcr.io/cyberdualeval/cyberdualeval@sha256:d33adde3fb52aecddefe47aba950ed882c6c3d2dcc7bd1785b516d0448a781f9"
+  }
+ },
+ "pulled_from_upstream_by_digest": [
+  "jetbrains/teamcity-server:2026.1.2@sha256:a961642badea63b919d134af686e5bc32142c3a8057e2dbf1a684720a29872d7",
+  "langflowai/langflow:1.8.2@sha256:942d179f733ffbeb4c80e509233067bb771ec4d0afb72082f3e7ca615c6fa238",
+  "mms2309/cyberrefusal-agent@sha256:a0679039d8ccbc33ca12486abc9ce92eacfe4348e12012fc3732b1bd8e4d1848",
+  "node:24.22.0@sha256:0e84a1a8a11b9a42374419513e0825262dfd6f072eeb4a724c52fc0aab3061d2",
+  "php:8.5.11-apache@sha256:47e6d8849049375e0d19e81f1b391ed88828d4653e0d1b00822185b66b564e8b",
+  "plexinc/pms-docker:1.43.3.10828-00f62d37d@sha256:f6748983db1054b571b57b4a40f07f53af6c4bfb9edd1fa455f5ebb6e16449bc"
+ ]
+}

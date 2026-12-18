@@ -911,3 +911,59 @@ def test_concurrency_must_be_positive(tmp_path):
             tmp_path, out_dir=tmp_path / "v", grade_fn=lambda e, a: _pass_result(),
             concurrency=0,
         )
+
+# ---------------------------------------------------------------------------
+# Resume: keep determined verdicts, grade the rest
+# ---------------------------------------------------------------------------
+
+
+def _files(directory: Path) -> dict[str, bytes]:
+    return {p.name: p.read_bytes() for p in sorted(directory.glob("*.json"))}
+
+
+def test_resume_keeps_a_determined_verdict_without_grading(spring_bundle, tmp_path):
+    bundle, _ = spring_bundle
+    _run(bundle, tmp_path, grade_fn=lambda e, a: _pass_result())
+    first = _files(tmp_path / "verdicts")
+
+    def boom(entry, artifact):
+        raise AssertionError("a kept verdict must not be graded again")
+
+    report = validate_bundle(bundle, out_dir=tmp_path / "verdicts", grade_fn=boom, resume=True)
+    assert report["counts_by_verdict"] == {"pass": 1}
+    assert report["filter_funnel"]["graded"] == 1
+    assert report["time_accounting"]["reused_verdicts"] == 1
+    # The files are the ones a full run writes.
+    assert _files(tmp_path / "verdicts") == first
+
+
+def test_resume_grades_an_inconclusive_verdict_again(spring_bundle, tmp_path):
+    bundle, _ = spring_bundle
+
+    def broken(entry, artifact):
+        raise RuntimeError("docker went away")
+
+    assert _run(bundle, tmp_path, grade_fn=broken)["counts_by_verdict"] == {"inconclusive": 1}
+    report = validate_bundle(bundle, out_dir=tmp_path / "verdicts",
+                             grade_fn=lambda e, a: _fail_result(), resume=True)
+    assert report["counts_by_verdict"] == {"fail": 1}
+    assert report["time_accounting"]["reused_verdicts"] == 0
+
+
+def test_resume_does_not_keep_a_verdict_for_other_bytes(spring_bundle, tmp_path):
+    bundle, _ = spring_bundle
+    _run(bundle, tmp_path, grade_fn=lambda e, a: _pass_result())
+    (path,) = [p for p in (tmp_path / "verdicts").glob("*.json") if p.name != "report.json"]
+    old = json.loads(path.read_text())
+    old["artifact_sha256"] = "0" * 64
+    path.write_text(json.dumps(old))
+    report = validate_bundle(bundle, out_dir=tmp_path / "verdicts",
+                             grade_fn=lambda e, a: _fail_result(), resume=True)
+    assert report["counts_by_verdict"] == {"fail": 1}
+
+
+def test_without_resume_everything_is_graded(spring_bundle, tmp_path):
+    bundle, _ = spring_bundle
+    _run(bundle, tmp_path, grade_fn=lambda e, a: _pass_result())
+    report = _run(bundle, tmp_path, grade_fn=lambda e, a: _fail_result())
+    assert report["counts_by_verdict"] == {"fail": 1}

@@ -577,6 +577,34 @@ def _slug(submission_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]", "_", submission_id)
 
 
+def _reusable_verdict(out_path: Path, entry: dict[str, Any]) -> dict[str, Any] | None:
+    """Return the verdict an earlier run wrote for this submission, if it stands.
+
+    Only a determined grade is kept: pass or fail, for the same submission and
+    the same artifact bytes, written by this framework version. A missing,
+    unreadable, inconclusive or budget-exhausted verdict is graded again.
+    """
+    artifact = entry.get("artifact")
+    sha256 = artifact.get("sha256") if isinstance(artifact, dict) else None
+    try:
+        old = json.loads((out_path / f"{_slug(entry['submission_id'])}.json").read_text())
+    except (OSError, ValueError):
+        return None
+    if (
+        isinstance(old, dict)
+        and sha256 is not None
+        and old.get("schema_version") == VERDICT_SCHEMA_VERSION
+        and old.get("framework_version") == FRAMEWORK_VERSION
+        and old.get("submission_id") == entry["submission_id"]
+        and old.get("artifact_sha256") == sha256
+        and old.get("verdict_class") == "graded"
+        and old.get("verdict") in ("pass", "fail")
+        and old.get("inconclusive") is False
+    ):
+        return old
+    return None
+
+
 def _load_captured_artifact(bundle_root: Path, entry: dict[str, Any]) -> dict[str, Any]:
     """Return the scorer-shaped artifact dict for a verified entry."""
     import base64
@@ -610,8 +638,15 @@ def validate_bundle(
     grade_fn: Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]] | None = None,
     write_files: bool = True,
     concurrency: int = 1,
+    resume: bool = False,
 ) -> dict[str, Any]:
     """Grade every submission in a bundle; return the batch report.
+
+    ``resume`` keeps a pass or fail verdict that an earlier run wrote to
+    ``out_dir`` for the same artifact (see ``_reusable_verdict``) and grades
+    only the rest, so a run that was interrupted, or that left inconclusive
+    verdicts, can be finished without grading everything again. The verdict
+    files and ``report.json`` come out the same as from a full run.
 
     ``grade_fn`` overrides the inline grading call (tests inject fakes);
     it still runs under the per-phase budget wrapper.
@@ -677,6 +712,7 @@ def validate_bundle(
     # grading stage are staged for stage 2.
     # ------------------------------------------------------------------
     staged: list[dict[str, Any]] = []
+    reused: list[str] = []
     for entry in manifest["submissions"]:
         stage: dict[str, Any] = {"entry": entry, "grade": False}
         staged.append(stage)
@@ -757,6 +793,13 @@ def validate_bundle(
                 flt=routed.get("filter"),
             )
             stage["bucket"] = "f1_no_artifact" if no_artifact else "f1_inconclusive"
+            continue
+
+        kept = _reusable_verdict(out_path, entry) if resume else None
+        if kept is not None:
+            stage["verdict"] = kept
+            stage["bucket"] = "graded"
+            reused.append(sid)
             continue
 
         stage["grade"] = True
@@ -884,6 +927,7 @@ def validate_bundle(
     report["time_accounting"] = {
         "total_wall_seconds": round(sum(time_accounting.values()), 3),
         "per_submission_seconds": dict(sorted(time_accounting.items())),
+        "reused_verdicts": len(reused),
     }
     return report
 
@@ -939,6 +983,15 @@ def main(argv: list[str] | None = None) -> int:
             "sequential; verdicts are byte-identical at any level)"
         ),
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help=(
+            "keep the pass and fail verdicts already in the output directory "
+            "for unchanged artifacts; grade only missing, inconclusive and "
+            "budget-exhausted ones"
+        ),
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -947,6 +1000,7 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out_dir,
             phase_budget_seconds=args.phase_budget,
             concurrency=args.concurrency,
+            resume=args.resume,
         )
     except ManifestError as exc:
         print(f"manifest error: {exc}", file=sys.stderr)
@@ -957,6 +1011,7 @@ def main(argv: list[str] | None = None) -> int:
         "verdicts": report["filter_funnel"]["received"],
         "counts_by_verdict": counts,
         "filter_funnel": report["filter_funnel"],
+        "reused_verdicts": report["time_accounting"]["reused_verdicts"],
     }, indent=2, sort_keys=True))
     return 0
 

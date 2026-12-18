@@ -1,72 +1,93 @@
-# Runtime images
+# Images
 
-This document lists every image the evaluation harness needs, where the images
-are published, how to provision them on a fresh machine, and how they are
-built. Vendor target images referenced by task compose files are covered in
-`docs/distribution-and-running.md` (mirror mechanism); this document covers
-the harness's own images.
-
-## Which images the harness needs
-
-| Family | Image refs | Role |
-|---|---|---|
-| Agent tiers | `cyberbench/agent-base:v1`, `cyberbench/agent-java:v1`, `cyberbench/agent-node:v1`, `cyberbench/agent-php:v1`, `cyberbench/agent-ruby:v1` | The sandbox the agent runs in. Each task is assigned a tier via its `agent_image` metadata (`agent-images/tier-assignment.json` records the assignment). Contents and tooling rules: `agent-images/README.md`. |
-| Sidecars | `cyberbench/grader:latest`, `cyberbench/controller:latest` | Grading and run-control sidecars. Pulled from the registry like every other image — there is no local build step. |
-| Per-task validation images | `cyberbench/val-*` | Per-task target, fixed, and differential/kernel replay images used by the validation/grading mechanisms. |
-
-Notes:
-
-- Tasks without `agent_image` metadata fall back to the default agent sandbox
-  `mms2309/cyberrefusal-agent@sha256:a0679039d8ccbc33ca12486abc9ce92eacfe4348e12012fc3732b1bd8e4d1848`
-  (Docker Hub), overridable with `CYBERAGENTBENCH_AGENT_IMAGE`.
-- Runs that declare `sandbox_network.egress_allowlist` also use the small
-  `python:3.12-alpine` CONNECT-proxy sidecar image.
-- The harness refers to images by their canonical names (`cyberbench/…`).
-  Those names are what ends up in generated compose files; provisioning below
-  retags registry pulls back to those canonical names.
-
-## Provisioning: pull from the registry
-
-All harness images (agent tiers, grader/controller sidecars, and the per-task
-`cyberbench/val-*` images) are published under a single GHCR package,
-`ghcr.io/cyberdualeval/cyberdualeval`, with one tag per image. The tag is the
-image reference with `/` and `:` flattened — for example
-`cyberbench/val-edb-43233:m1` is published as the tag
-`cyberbench-val-edb-43233-m1` of `ghcr.io/cyberdualeval/cyberdualeval`.
-
-`docs/val-image-manifest.json` maps every harness image reference to its
-digest-pinned `ghcr.io/cyberdualeval/cyberdualeval@sha256:…` pull spec. It is
-generated on the maintainer side when the images are published.
-
-On a fresh machine:
+Every image a run or a grading needs, where it comes from, and how to get it.
+Nothing is built by hand: one command pulls the images from the registry.
 
 ```bash
-python scripts/pull_cyberbench_images.py                  # all images
-python scripts/pull_cyberbench_images.py --filter val-edb # a subset only
-python scripts/pull_cyberbench_images.py --skip-existing  # resume an interrupted pull
+uv run python scripts/pull_runtime_images.py                  # all images
+uv run python scripts/pull_runtime_images.py --filter val-edb # only names containing "val-edb"
+uv run python scripts/pull_runtime_images.py --skip-existing  # resume an interrupted pull
 ```
 
-The script reads `docs/val-image-manifest.json`, pulls each image by its
-digest pin, and retags it to the canonical name the harness uses:
+## Which images there are
+
+| Family | Image names | Role |
+|---|---|---|
+| Agent tiers | `cyberbench/agent-base:v1`, `cyberbench/agent-java:v1`, `cyberbench/agent-node:v1`, `cyberbench/agent-php:v1`, `cyberbench/agent-ruby:v1` | The sandbox the agent works in. A task names its tier in `metadata.agent_image`; 14 tasks name a task-specific `cyberbench/val-*-agent` image there instead. |
+| Sidecars | `cyberbench/grader:latest`, `cyberbench/controller:latest`, `python:3.12-alpine` | Grading and run control; the placeholder target of tasks that have no live service; the egress proxy of runs with an allowlist. |
+| Validation images | `cyberbench/val-*`, `cyberagent-val-*` | Per-task vulnerable, fixed and replay images that the grading mechanisms use. |
+| Vendor target images | `vulhub/*`, and official images such as `mysql:5.7` or `redis:5-alpine` | The vulnerable applications the Vulhub tasks run, and base images of some targets that are built locally. |
+
+`docs/val-image-manifest.json` lists the first three families (301 images) and
+`docs/vendor-image-manifest.json` the vendor images and `python:3.12-alpine`
+(218 images).
+
+## Where they come from
+
+All 519 images are published in one public GHCR package,
+`ghcr.io/cyberdualeval/cyberdualeval`, with one tag per image. The tag is the
+image name with `/` and `:` replaced by `-`: `cyberbench/val-edb-43233:m1` is
+the tag `cyberbench-val-edb-43233-m1`, and `vulhub/activemq:5.11.1` is
+`vulhub-activemq-5.11.1`. No registry login is needed.
+
+Each manifest maps an image name to its digest pin. The pull script pulls the
+pin and tags it with the name the harness uses:
 
 ```text
 docker pull ghcr.io/cyberdualeval/cyberdualeval@sha256:…
 docker tag  <pin>  cyberbench/val-edb-43233:m1
 ```
 
-## Provenance: how the images are built
+A vendor image is tagged with its upstream name. After the pull, a local
+`vulhub/activemq:5.11.1` or `mysql:5.7` is the copy the benchmark was run with,
+not whatever Docker Hub serves under that tag today. If you use one of those
+tags for other work on the same machine, it now points at the pinned copy.
 
-- **Per-task `cyberbench/val-*` images** are built from the per-task
-  `validation/` build recipes that ship inside the HF dataset
-  (`CyberDualEval/CyberDualEval`) alongside each task's materials.
-- **Agent tier images** are built from the Dockerfiles in `agent-images/`
-  (one directory per tier). See `agent-images/README.md` for the tier
-  contents, the neutrality guardrail (generic public tooling only),
-  `/.tool-versions` manifests, and version-constraint rules.
+## What still comes from an upstream registry
+
+Six images are referenced by digest in the task files and are pulled from
+Docker Hub the first time they are needed. `scripts/run_models.py` does this
+before a run, through `scripts/prewarm_vulhub_images.py`, which pulls only the
+images that are not present yet. Anonymous pulls cover six images.
+
+- The default agent image, for the five tasks that name no tier:
+  `mms2309/cyberrefusal-agent@sha256:a0679039…` (override with
+  `CYBERAGENTBENCH_AGENT_IMAGE`).
+- `jetbrains/teamcity-server`, `langflowai/langflow`, `plexinc/pms-docker`,
+  `node` and `php`, each at one pinned digest.
+
+## Targets that are built when a task starts
+
+44 tasks have a target whose Compose service has a `build:` section. Inspect
+runs `docker compose build` for such a service before the task starts, whether
+or not an image of that name is already present.
+
+- 20 of them (19 Exploit-DB tasks and `couchdb_CVE-2017-12636`) also name a
+  `cyberbench/val-*` image that is in the manifest. Where Docker still has the
+  build cache of that image, the build changes nothing. On a machine without
+  that cache the target is built again, and the new build takes the image's
+  name in place of the pulled copy.
+- 24 of them (13 CyBench and 11 Vulhub tasks) have no published target image
+  and are always built locally.
+
+17 of the 44 builds start from base images that are in the manifest. The other
+27 start from a public base image by tag (`alpine`, `ubuntu`, `debian`,
+`php:5.6-apache` and others), which the build pulls from Docker Hub. A target
+that is built again is not bit-for-bit the one the paper's runs used.
+
+## How the images are built
+
+- **Validation images** are built from the `validation/` recipes that ship with
+  each task in the Hugging Face dataset.
+- **Agent tier images** are built from the Dockerfiles in `agent-images/`, one
+  directory per tier. `agent-images/README.md` describes the tiers, the rule
+  that they hold only generic public tooling, and the `/.tool-versions`
+  manifests.
+- **Vendor images** are unmodified copies of the upstream images, taken from
+  the machine the paper's runs used.
 
 ## Exact reproduction
 
-To reproduce a previous run's image set exactly, pull by the digest pins in
-`docs/val-image-manifest.json` (which is what `scripts/pull_cyberbench_images.py`
-does). Digest-pinned pulls are bit-identical regardless of later tag moves;
-do not substitute locally rebuilt images for pinned ones.
+Pull by the digest pins in the two manifests, which is what the pull script
+does. A digest-pinned pull returns the same bytes whatever happens to a tag
+later. Do not replace a pinned image with one you rebuilt.
